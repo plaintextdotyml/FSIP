@@ -57,7 +57,7 @@ reqwest = { workspace = true }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 opentelemetry = { version = "0.31", optional = true }
 opentelemetry_sdk = { version = "0.31", optional = true, features = ["rt-tokio"] }
-opentelemetry-otlp = { version = "0.31", optional = true, default-features = false, features = ["http-proto", "reqwest-client", "trace"] }
+opentelemetry-otlp = { version = "0.33", optional = true, default-features = false, features = ["http-proto", "reqwest-client", "trace"] }
 tracing-opentelemetry = { version = "0.32", optional = true }
 
 [target.'cfg(windows)'.dependencies]
