@@ -122,8 +122,20 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 
 // ---------------------------------------------------------------- inspector controls
 
+let rowSeq = 0;
+/**
+ * Field row. Only a single form control goes into a <label>: a label forwards
+ * every click inside it to its first control, which broke button groups
+ * (segmented controls, lists) by always picking their first button.
+ */
 function row(label, control, hint = "") {
-  return h("label", { class: "pb-field" }, h("span", { class: "pb-label" }, label), control, hint ? h("span", { class: "pb-hint" }, hint) : null);
+  const single = control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement;
+  const extra = hint ? h("span", { class: "pb-hint" }, hint) : null;
+  if (single)
+    return h("label", { class: "pb-field" }, h("span", { class: "pb-label" }, label), control, extra);
+  const id = `pb-l-${++rowSeq}`;
+  control.setAttribute("aria-labelledby", id);
+  return h("div", { class: "pb-field", role: "group", attrs: { "aria-labelledby": id } }, h("span", { class: "pb-label", attrs: { id } }, label), control, extra);
 }
 
 function textIn(obj, key, onChange, o = {}) {
