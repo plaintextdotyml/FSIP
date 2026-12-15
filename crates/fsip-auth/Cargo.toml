@@ -28,7 +28,7 @@ sha2.workspace = true
 rand_core.workspace = true
 zeroize.workspace = true
 url.workspace = true
-p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
 tokio = { workspace = true, features = ["net", "time", "io-util", "sync"] }
 reqwest = { workspace = true, optional = true }
 open = { version = "5", optional = true }
@@ -42,7 +42,7 @@ keyring = { version = "3", optional = true, features = ["apple-native"] }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "time"] }
-p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
 
 [lints]
 workspace = true
