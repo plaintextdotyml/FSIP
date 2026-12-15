@@ -57,7 +57,7 @@ postgres = { version = "0.19", optional = true }
 tokio-postgres-rustls = { version = "0.13", optional = true }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
 webpki-roots = { version = "1", optional = true }
-redis = { version = "0.32", default-features = false, features = ["script"], optional = true }
+redis = { version = "1.2", default-features = false, features = ["script"], optional = true }
 reqwest = { workspace = true, optional = true }
 clap = { version = "4", features = ["derive"], optional = true }
 
