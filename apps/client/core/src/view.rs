@@ -131,7 +131,7 @@ pub fn kind_supported(k: &ContentKind) -> bool {
 
 /// Cards and visibility for building a store page: in the client from library,
 /// markets and platform, simple in Studio's preview.
-pub trait CardSource {
+pub trait CardSource: Sync {
     /// Card of an entry.
     fn card(&self, e: &EntrySummary) -> Card;
     /// Visible (markets, matching only)?
