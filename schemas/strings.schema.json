@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:strings",
+  "title": "Translations (strings/{hash}.json)",
+  "description": "Translations of one language for `t:` keys (spec §6); structure assumed. No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "language": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/language"
+    },
+    "strings": {
+      "type": "object",
+      "description": "Key `t:...` -> text.",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/stringKey"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "language",
+    "strings"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  }
+}

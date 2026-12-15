@@ -1,0 +1,431 @@
+{
+  "fsip_profile": "country@1",
+  "code": "IT",
+  "name": {
+    "de": "Italien",
+    "it": "Italia",
+    "en": "Italy"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [
+    "EU"
+  ],
+  "summary": {
+    "de": "Wie EU, zusätzlich: Partita IVA auf der Startseite, Informationen mindestens auf Italienisch, Einwilligungsalter 14."
+  },
+  "languages": {
+    "required": [
+      "it"
+    ],
+    "level": "must",
+    "confidence": "likely",
+    "note": {
+      "de": "Verbraucherinformationen mindestens auf Italienisch (Art. 9 Codice del consumo)."
+    },
+    "sources": [
+      "it-cdc"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered",
+        "note": "Registro imprese / REA"
+      },
+      {
+        "field": "legal.operator.capital",
+        "level": "must",
+        "when": "company",
+        "note": "Art. 2250 Codice civile"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=it_piva]",
+        "level": "must",
+        "when": "commercial",
+        "note": "Partita IVA auf der Startseite"
+      },
+      {
+        "field": "legal.operator.supervisory_authority",
+        "level": "must",
+        "when": "regulated_activity"
+      }
+    ],
+    "sources": [
+      "it-70",
+      "it-piva"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "it": "Ordine con obbligo di pagare"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "it": "Abbonati con obbligo di pagare"
+      },
+      "get_free": {
+        "it": "Ottieni gratis"
+      },
+      "request_approval": {
+        "it": "Invia per approvazione"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "consent_text": {
+          "it": "Acconsento espressamente all’esecuzione immediata e prendo atto che perdo il diritto di recesso."
+        },
+        "basis": "art. 59 lett. o) Codice del consumo"
+      },
+      "withdrawal_function": {
+        "level": "must",
+        "since": "2026-06-19",
+        "two_step": true,
+        "label": {
+          "it": "Recedere dal contratto qui"
+        },
+        "confirm_label": {
+          "it": "Conferma recesso"
+        },
+        "label_confidence": "unclear",
+        "note": "Stand und Wortlaut der italienischen Umsetzung nicht geprüft."
+      }
+    },
+    "confidence": "sure",
+    "sources": [
+      "it-cdc",
+      "eu-2023-2673"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "renewal_reminder": {
+      "level": "must",
+      "days_before_cancel_deadline": 30,
+      "basis": "art. 65-bis Codice del consumo (L. 214/2023)",
+      "confidence": "likely"
+    },
+    "confidence": "likely",
+    "sources": [
+      "it-cdc"
+    ]
+  },
+  "tax": {
+    "name": {
+      "it": "IVA"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "it": "IVA inclusa"
+    },
+    "standard_rate": "22",
+    "reduced_rates": {
+      "ebook": "4"
+    },
+    "seller_tax_id": {
+      "scheme": "it_piva",
+      "label": {
+        "it": "P. IVA"
+      },
+      "pattern": "^(IT)?[0-9]{11}$"
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "sure",
+    "sources": [
+      "it-piva",
+      "eu-vat"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "PEGI",
+      "IT-FILM"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "PEGI": {
+        "levels": [
+          "3",
+          "7",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "advisory",
+        "note": "AGCOM-Regelung zur Klassifizierung von Videospielen und Web-Inhalten (delibera 359/19/CONS) stützt sich auf PEGI – Bindungswirkung nicht geprüft"
+      },
+      "IT-FILM": {
+        "levels": [
+          "T",
+          "6+",
+          "14+",
+          "18+"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 14,
+    "confidence": "likely",
+    "sources": [
+      "pegi",
+      "it-privacy"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "GDPR",
+      "Codice privacy"
+    ],
+    "children": {
+      "consent_age": 14
+    },
+    "confidence": "sure",
+    "sources": [
+      "it-privacy"
+    ]
+  },
+  "accessibility": {
+    "law": "D.Lgs. 82/2022",
+    "statement": {
+      "level": "must"
+    },
+    "note": "Zusätzlich Erklärung nach Legge Stanca für Unternehmen mit über 500 Mio. EUR Umsatz.",
+    "confidence": "likely",
+    "sources": [
+      "it-acc"
+    ]
+  },
+  "rules": [
+    {
+      "id": "it.info",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Name, Sitz, Kontakt, REA/Registernummer und Partita IVA anzeigen.",
+        "en": "Show name, seat, contact, REA/register number and Partita IVA."
+      },
+      "basis": "art. 7 D.Lgs. 70/2003; art. 35 DPR 633/1972",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "it-70",
+        "it-piva"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.tax_ids"
+      ],
+      "hint": {
+        "en": "If you offer commercially in Italy, you need to show name, registered office, contact, register number and VAT number (Partita IVA).",
+        "learn_more": [
+          "it-70",
+          "it-piva"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "it.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf «Ordine con obbligo di pagare».",
+        "en": "Order button «Ordine con obbligo di pagare»."
+      },
+      "basis": "art. 51 c. 2 Codice del consumo",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "it-cdc"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Italy, you need the order button «Ordine con obbligo di pagare».",
+        "learn_more": [
+          "it-cdc"
+        ]
+      }
+    },
+    {
+      "id": "it.language",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Pflichtinformationen mindestens auf Italienisch.",
+        "en": "Required information at least in Italian."
+      },
+      "basis": "art. 9 Codice del consumo",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "it-cdc"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Italy, you need the required information at least in Italian.",
+        "learn_more": [
+          "it-cdc"
+        ]
+      }
+    },
+    {
+      "id": "it.renewal",
+      "area": "subscription",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Vor stillschweigender Verlängerung rechtzeitig erinnern (30 Tage vor Ende der Kündigungsfrist).",
+        "en": "Remind in time before a tacit renewal (30 days before the notice period ends)."
+      },
+      "basis": "art. 65-bis Codice del consumo",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "it-cdc"
+      ],
+      "when": "subscriptions",
+      "hint": {
+        "en": "If you sell subscriptions in Italy, you need to remind customers in time before a tacit renewal.",
+        "learn_more": [
+          "it-cdc"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "it.q.piva",
+      "ask": {
+        "de": "Partita IVA und REA-Nummer?",
+        "en": "Partita IVA and REA number?"
+      },
+      "fields": [
+        "legal.operator.tax_ids",
+        "legal.operator.register"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "it-cdc",
+      "title": "Codice del consumo (D.Lgs. 206/2005), art. 9, 49, 51, 59, 65-bis",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206",
+      "checked": false,
+      "official": true,
+      "publisher": "Normattiva",
+      "lang": "it"
+    },
+    {
+      "id": "it-70",
+      "title": "D.Lgs. 70/2003, art. 7",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70",
+      "checked": false,
+      "official": true,
+      "publisher": "Normattiva",
+      "lang": "it"
+    },
+    {
+      "id": "it-piva",
+      "title": "DPR 633/1972, art. 35 (partita IVA nella home page)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633",
+      "checked": false,
+      "official": true,
+      "publisher": "Normattiva",
+      "lang": "it"
+    },
+    {
+      "id": "eu-2023-2673",
+      "title": "Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art. 11a VRRL; anzuwenden ab 19.06.2026)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-vat",
+      "title": "Richtlinie 2006/112/EG (MwSt), Art. 58, 369a ff. (OSS); DVO (EU) 282/2011 Art. 24a-24f",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "pegi",
+      "title": "PEGI, Alterskennzeichen 3/7/12/16/18",
+      "url": "https://pegi.info/",
+      "checked": false,
+      "official": false,
+      "publisher": "pegi.info",
+      "lang": "en"
+    },
+    {
+      "id": "it-privacy",
+      "title": "Codice privacy (D.Lgs. 196/2003), art. 2-quinquies (14 anni); Garante, linee guida cookie 2021",
+      "url": "https://www.garanteprivacy.it/",
+      "checked": false,
+      "official": true,
+      "publisher": "Garante Privacy",
+      "lang": "it"
+    },
+    {
+      "id": "it-acc",
+      "title": "D.Lgs. 82/2022 (EAA); L. 4/2004 (legge Stanca)",
+      "url": "https://www.agid.gov.it/it/design-servizi/accessibilita",
+      "checked": false,
+      "official": true,
+      "publisher": "AgID",
+      "lang": "it"
+    }
+  ]
+}

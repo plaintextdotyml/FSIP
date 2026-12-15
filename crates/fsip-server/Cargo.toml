@@ -1,0 +1,88 @@
+[package]
+name = "fsip-server"
+description = "FSIP server SDK: secure-by-default axum building blocks per profile, storage backends (SQLite, Postgres, Redis, S3) and server conformance tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+default = ["sqlite", "jwks-http", "conformance"]
+## SQLite storage (rusqlite, bundled SQLite).
+sqlite = ["dep:rusqlite"]
+## Fetch the issuer's JWKS over HTTPS (reqwest).
+jwks-http = ["dep:reqwest"]
+## Server conformance tests (D3) as a library and the `fsip-conformance-server` binary.
+conformance = ["dep:reqwest", "dep:clap"]
+## Shared state in PostgreSQL (all stores; multiple instances).
+postgres = ["dep:postgres", "dep:tokio-postgres-rustls", "dep:rustls", "dep:webpki-roots"]
+## Short-lived shared state and live notices via Redis/Valkey.
+redis = ["dep:redis"]
+## Files from S3-compatible object storage (streaming, range, redirect, upload).
+s3 = ["dep:reqwest", "reqwest/stream"]
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+fsip-keyfile.workspace = true
+fsip-admin.workspace = true
+fsip-inspect.workspace = true
+fsip-delivery.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_with.workspace = true
+thiserror.workspace = true
+time.workspace = true
+base64.workspace = true
+hex.workspace = true
+sha2.workspace = true
+rand_core.workspace = true
+zeroize.workspace = true
+url.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "original-uri"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tower-http = { version = "0.6", default-features = false, features = ["fs", "set-header"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+ring = "0.17"
+hmac = "0.12"
+argon2 = { version = "0.5", features = ["std"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+rusqlite = { version = "0.37", features = ["bundled"], optional = true }
+postgres = { version = "0.19", optional = true }
+tokio-postgres-rustls = { version = "0.13", optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+webpki-roots = { version = "1", optional = true }
+redis = { version = "0.32", default-features = false, features = ["script"], optional = true }
+reqwest = { workspace = true, optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
+
+[dev-dependencies]
+fsip-trust = { workspace = true, features = ["testkit"] }
+tempfile.workspace = true
+# Only the tests write log lines (tests/common).
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
+
+[[bin]]
+name = "fsip-conformance-server"
+path = "src/bin/fsip-conformance-server.rs"
+required-features = ["conformance"]
+
+[lints]
+workspace = true
+
+[[test]]
+name = "conformance"
+required-features = ["conformance", "sqlite"]
+
+[[test]]
+name = "flows"
+required-features = ["conformance"]
+
+[[test]]
+name = "multi_instance"
+required-features = ["conformance", "postgres", "redis"]

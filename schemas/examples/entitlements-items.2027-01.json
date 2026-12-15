@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "item": "de.firma.tool",
+      "state": "active",
+      "grant": [
+        "download"
+      ],
+      "source": "org_role",
+      "channels": [
+        "stable",
+        "beta"
+      ],
+      "valid_until": null,
+      "on_revoke": "remove"
+    },
+    {
+      "item": "edu.uni.matlab",
+      "state": "active",
+      "grant": [
+        "download"
+      ],
+      "source": "course",
+      "valid_until": "2027-03-31T23:59:59Z",
+      "seat": {
+        "license_url": "flexlm://lic.uni.de:27000"
+      }
+    },
+    {
+      "item": "de.indie.game",
+      "state": "ended",
+      "grant": [],
+      "source": "purchase",
+      "ended_reason": "refunded",
+      "ended_at": "2026-12-10T14:03:00Z",
+      "on_revoke": "keep"
+    }
+  ]
+}

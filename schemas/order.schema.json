@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:order",
+  "title": "Order (GET {me}/orders/{id})",
+  "description": "Order status (spec §8).",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "Order ID."
+    },
+    "status": {
+      "description": "State.",
+      "enum": [
+        "created",
+        "pending_payment",
+        "processing",
+        "paid",
+        "fulfilled",
+        "failed",
+        "expired",
+        "canceled",
+        "refunded",
+        "disputed",
+        "pending_approval"
+      ]
+    },
+    "summary": {
+      "$ref": "urn:fsip:schema:2027-01:order-create-response#/$defs/summary"
+    },
+    "summary_digest": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+    },
+    "created_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "updated_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "expires_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "withdrawable_until": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Withdrawal period (assumption)."
+    },
+    "withdrawal": {
+      "type": "object",
+      "description": "Status of the right of withdrawal (change 2027-01-I)",
+      "properties": {
+        "right": {
+          "type": "boolean"
+        },
+        "until": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        },
+        "lost": {
+          "type": "boolean"
+        },
+        "lost_reason": {
+          "type": "string"
+        },
+        "received_at": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        }
+      },
+      "required": [
+        "right"
+      ]
+    }
+  },
+  "required": [
+    "order_id",
+    "status"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

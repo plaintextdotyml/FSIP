@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake userdel.
+f="$SIM/state/users"
+[ -f "$f" ] && grep -vx "$1" "$f" > "$f.new"; mv "$f.new" "$f" 2>/dev/null
+exit 0

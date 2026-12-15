@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fake id: the login user looks like uid $FAKE_UID; the service user exists after useradd.
+case "$*" in
+  "-u") echo "${FAKE_UID:-0}" ;;
+  "-un") /usr/bin/id -un ;;
+  "-u "*)
+    if grep -qx "$2" "$SIM/state/users" 2>/dev/null; then echo 999; else echo "id: '$2': no such user" >&2; exit 1; fi ;;
+  *) exec /usr/bin/id "$@" ;;
+esac

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake useradd: records the user (last argument).
+for last in "$@"; do :; done
+mkdir -p "$SIM/state"
+echo "$last" >> "$SIM/state/users"

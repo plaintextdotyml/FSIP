@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "item": "de.firma.tool",
+      "grant": [
+        "download",
+        "run"
+      ],
+      "source": "org_role",
+      "channels": [
+        "stable",
+        "beta"
+      ],
+      "valid_until": null,
+      "on_revoke": "lock"
+    },
+    {
+      "item": "edu.uni.matlab",
+      "grant": [
+        "download",
+        "run"
+      ],
+      "source": "course",
+      "valid_until": "2027-03-31T23:59:59Z",
+      "seat": {
+        "license_url": "flexlm://lic.uni.de:27000"
+      }
+    }
+  ]
+}

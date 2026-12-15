@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:search-request",
+  "title": "Search request (GET {pub}/search?q=&filter=&sort=&cursor=&limit=)",
+  "description": "Search query parameters as an object (spec §6), all optional. `filter` is the filter as compact JSON in UTF-8, base64url without padding; decoded it MUST match `common#/$defs/filter` (checked by `validate.py`). The same parameters resolve the layout's `query` sources. Invalid parameters: `400 invalid_request`.",
+  "type": "object",
+  "properties": {
+    "q": {
+      "type": "string",
+      "description": "Free search text."
+    },
+    "filter": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/base64url",
+      "description": "base64url(JSON of the filter)."
+    },
+    "sort": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/sortKey"
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Count, 1 to 100, default 20.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    },
+    "cursor": {
+      "type": "string",
+      "description": "`next_cursor` of the previous response; opaque to the client.",
+      "minLength": 1
+    }
+  },
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": false
+}

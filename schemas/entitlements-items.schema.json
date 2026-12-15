@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:entitlements-items",
+  "title": "Entitlements list (GET {me}/entitlements/items/{hash})",
+  "description": "List of entitlements for the signed head; bound only via `items_hash` (spec §8).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "Entitlements.",
+      "items": {
+        "type": "object",
+        "description": "An entitlement (spec §8).",
+        "properties": {
+          "item": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          },
+          "grant": {
+            "type": "array",
+            "description": "Rights.",
+            "items": {
+              "description": "Law.",
+              "anyOf": [
+                {
+                  "enum": [
+                    "view",
+                    "download",
+                    "stream"
+                  ]
+                },
+                {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+                }
+              ]
+            }
+          },
+          "source": {
+            "description": "Origin.",
+            "anyOf": [
+              {
+                "enum": [
+                  "free",
+                  "purchase",
+                  "subscription",
+                  "org_role",
+                  "course",
+                  "trial",
+                  "gift",
+                  "redeem",
+                  "family"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "description": "Allowed channels.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "valid_until": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+              }
+            ],
+            "description": "End; `null` = unlimited."
+          },
+          "on_revoke": {
+            "description": "Behavior at the end of the right (spec §8): `keep` (default) or `remove` (request to remove). The former value `lock` and unknown values count as `keep`.",
+            "enum": [
+              "keep",
+              "remove"
+            ]
+          },
+          "seat": {
+            "type": "object",
+            "properties": {
+              "license_url": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+                "description": "External license server."
+              }
+            },
+            "required": [
+              "license_url"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true
+          },
+          "state": {
+            "description": "`active` (default) or `ended`.",
+            "enum": [
+              "active",
+              "ended"
+            ]
+          },
+          "ended_reason": {
+            "description": "Reason for the end (MUST with `ended`).",
+            "anyOf": [
+              {
+                "enum": [
+                  "subscription_ended",
+                  "refunded",
+                  "chargeback",
+                  "role_removed",
+                  "course_ended",
+                  "trial_ended",
+                  "expired",
+                  "revoked"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "ended_at": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+            "description": "Time of the end (MUST with `ended`)."
+          }
+        },
+        "required": [
+          "item",
+          "grant",
+          "source"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "ended"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "required": [
+                "ended_reason",
+                "ended_at"
+              ],
+              "properties": {
+                "grant": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "description": "An entitlement (spec §8).",
+      "properties": {
+        "item": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+        },
+        "grant": {
+          "type": "array",
+          "description": "Rights.",
+          "items": {
+            "description": "Law.",
+            "anyOf": [
+              {
+                "enum": [
+                  "view",
+                  "download",
+                  "stream"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          }
+        },
+        "source": {
+          "description": "Origin.",
+          "anyOf": [
+            {
+              "enum": [
+                "free",
+                "purchase",
+                "subscription",
+                "org_role",
+                "course",
+                "trial",
+                "gift",
+                "redeem",
+                "family"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "channels": {
+          "type": "array",
+          "description": "Allowed channels.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "valid_until": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+            }
+          ],
+          "description": "End; `null` = unlimited."
+        },
+        "on_revoke": {
+          "description": "Behavior at the end of the right (spec §8): `keep` (default) or `remove` (request to remove). The former value `lock` and unknown values count as `keep`.",
+          "enum": [
+            "keep",
+            "remove"
+          ]
+        },
+        "seat": {
+          "type": "object",
+          "properties": {
+            "license_url": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+              "description": "External license server."
+            }
+          },
+          "required": [
+            "license_url"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "state": {
+          "description": "`active` (default) or `ended`.",
+          "enum": [
+            "active",
+            "ended"
+          ]
+        },
+        "ended_reason": {
+          "description": "Reason for the end (MUST with `ended`).",
+          "anyOf": [
+            {
+              "enum": [
+                "subscription_ended",
+                "refunded",
+                "chargeback",
+                "role_removed",
+                "course_ended",
+                "trial_ended",
+                "expired",
+                "revoked"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "ended_at": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+          "description": "Time of the end (MUST with `ended`)."
+        }
+      },
+      "required": [
+        "item",
+        "grant",
+        "source"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "ended"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "ended_reason",
+              "ended_at"
+            ],
+            "properties": {
+              "grant": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

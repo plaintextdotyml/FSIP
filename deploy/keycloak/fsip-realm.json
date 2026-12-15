@@ -1,0 +1,126 @@
+{
+  "realm": "fsip",
+  "displayName": "FSIP Referenz-Server",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "verifyEmail": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "failureFactor": 10,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 2592000,
+  "ssoSessionMaxLifespan": 2592000,
+  "offlineSessionIdleTimeout": 2592000,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "defaultSignatureAlgorithm": "ES256",
+  "webAuthnPolicyPasswordlessRpEntityName": "FSIP",
+  "webAuthnPolicyPasswordlessSignatureAlgorithms": ["ES256", "RS256"],
+  "webAuthnPolicyPasswordlessAttestationConveyancePreference": "not specified",
+  "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+  "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+  "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+  "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+  "webAuthnPolicyRpEntityName": "FSIP",
+  "webAuthnPolicySignatureAlgorithms": ["ES256", "RS256"],
+  "webAuthnPolicyUserVerificationRequirement": "preferred",
+  "requiredActions": [
+    {"alias": "webauthn-register-passwordless", "name": "Webauthn Register Passwordless",
+     "providerId": "webauthn-register-passwordless", "enabled": true, "defaultAction": false, "priority": 80},
+    {"alias": "webauthn-register", "name": "Webauthn Register",
+     "providerId": "webauthn-register", "enabled": true, "defaultAction": false, "priority": 70},
+    {"alias": "VERIFY_EMAIL", "name": "Verify Email", "providerId": "VERIFY_EMAIL",
+     "enabled": true, "defaultAction": false, "priority": 50},
+    {"alias": "UPDATE_PASSWORD", "name": "Update Password", "providerId": "UPDATE_PASSWORD",
+     "enabled": true, "defaultAction": false, "priority": 30}
+  ],
+  "clientScopes": [
+    {
+      "name": "fsip",
+      "description": "Access to the FSIP server; sets aud to its base address (RFC 8707)",
+      "protocol": "openid-connect",
+      "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "false"},
+      "protocolMappers": [
+        {
+          "name": "fsip-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "http://localhost:8080",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "false",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "acr",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-acr-mapper",
+          "config": {"access.token.claim": "true", "id.token.claim": "true", "introspection.token.claim": "true"}
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "urn:fsip:client",
+      "name": "FSIP clients (public)",
+      "description": "All FSIP clients: public client, authorization code with PKCE (S256), loopback redirect with any port (RFC 8252 section 7.3), DPoP-bound tokens.",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": false,
+      "consentRequired": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://127.0.0.1/callback",
+        "http://[::1]/callback"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "dpop.bound.access.tokens": "true",
+        "oauth2.device.authorization.grant.enabled": "true",
+        "use.refresh.tokens": "true",
+        "client_credentials.use_refresh_token": "false",
+        "access.token.lifespan": "900",
+        "post.logout.redirect.uris": "http://127.0.0.1/callback##http://[::1]/callback"
+      },
+      "defaultClientScopes": ["fsip", "profile", "email"],
+      "optionalClientScopes": ["offline_access"]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo",
+      "enabled": true,
+      "email": "demo@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Konto",
+      "credentials": [{"type": "password", "value": "demo", "temporary": false}],
+      "attributes": {"note": ["For local development only; delete before production."]}
+    }
+  ]
+}

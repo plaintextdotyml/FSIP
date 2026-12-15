@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <!-- Chunks travel verified from the store to the computer; original design (CC0) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1e8"/>
+      <stop offset="1" stop-color="#ffe0ec"/>
+    </linearGradient>
+    <linearGradient id="chunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a4d"/>
+      <stop offset="1" stop-color="#ff5a7a"/>
+    </linearGradient>
+    <linearGradient id="chunk2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc24d"/>
+      <stop offset="1" stop-color="#ff8a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="40" fill="url(#bg)"/>
+  <path d="M220 300 C420 120 760 480 980 280" fill="none" stroke="#ff5a7a" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g transform="translate(120 190)">
+    <rect width="200" height="220" rx="30" fill="#2a1630"/>
+    <rect x="28" y="34" width="144" height="16" rx="8" fill="#ff8fb0"/>
+    <rect x="28" y="66" width="104" height="16" rx="8" fill="#ffd2a1" opacity="0.8"/>
+    <rect x="28" y="98" width="124" height="16" rx="8" fill="#ffd2a1" opacity="0.5"/>
+    <circle cx="100" cy="170" r="22" fill="#5fe0a8"/>
+    <path d="M89 170 l8 8 l15 -16" fill="none" stroke="#1a0f22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="410" y="150" width="96" height="96" rx="22" fill="url(#chunk)" transform="rotate(-8 458 198)"/>
+    <rect x="540" y="250" width="96" height="96" rx="22" fill="url(#chunk2)" transform="rotate(6 588 298)"/>
+    <rect x="670" y="190" width="96" height="96" rx="22" fill="url(#chunk)" opacity="0.85" transform="rotate(-4 718 238)"/>
+    <g fill="#fff" opacity="0.9">
+      <rect x="432" y="186" width="52" height="8" rx="4" transform="rotate(-8 458 198)"/>
+      <rect x="432" y="204" width="36" height="8" rx="4" transform="rotate(-8 458 198)"/>
+      <rect x="562" y="286" width="52" height="8" rx="4" transform="rotate(6 588 298)"/>
+      <rect x="692" y="226" width="52" height="8" rx="4" transform="rotate(-4 718 238)"/>
+      <rect x="692" y="244" width="30" height="8" rx="4" transform="rotate(-4 718 238)"/>
+    </g>
+  </g>
+  <g transform="translate(860 170)">
+    <rect width="240" height="170" rx="22" fill="#ffffff" stroke="#2a1630" stroke-opacity="0.12" stroke-width="3"/>
+    <rect x="18" y="18" width="204" height="110" rx="12" fill="#2a1630"/>
+    <path d="M44 56 l20 14 l-20 14" fill="none" stroke="#ffd2a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="76" width="40" height="9" rx="4.5" fill="#ff8fb0"/>
+    <rect x="80" y="170" width="80" height="30" rx="8" fill="#2a1630" opacity="0.85"/>
+    <rect x="50" y="198" width="140" height="12" rx="6" fill="#2a1630" opacity="0.7"/>
+  </g>
+</svg>

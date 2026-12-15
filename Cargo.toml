@@ -1,0 +1,97 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/fsip-protocol",
+    "crates/fsip-trust",
+    "crates/fsip-delivery",
+    "crates/fsip-inspect",
+    "crates/fsip-policy",
+    "crates/fsip-ffi",
+    "crates/fsip-auth",
+    "crates/fsip-install",
+    "crates/fsip-keyfile",
+    "crates/fsip-admin",
+    "crates/fsip-cli",
+    "crates/fsip-server",
+    "crates/fsip-serverd",
+    "crates/fsip-conformance",
+    "crates/fsip-e2e",
+    "crates/fsip-provision",
+    "crates/fsip-look",
+    "crates/fsip-profiles",
+    "apps/client/core",
+    "apps/studio/core",
+    "examples/custom-server",
+]
+# The Tauri apps are separate workspaces (they need the system WebView libraries).
+exclude = ["apps/client/src-tauri", "apps/studio/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/plaintextdotyml/FSIP"
+authors = ["The FSIP Authors"]
+homepage = "https://github.com/plaintextdotyml/FSIP"
+
+[workspace.dependencies]
+fsip-protocol = { path = "crates/fsip-protocol", version = "0.1.0" }
+fsip-trust = { path = "crates/fsip-trust", version = "0.1.0" }
+fsip-delivery = { path = "crates/fsip-delivery", version = "0.1.0" }
+fsip-policy = { path = "crates/fsip-policy", version = "0.1.0" }
+fsip-auth = { path = "crates/fsip-auth", version = "0.1.0" }
+fsip-install = { path = "crates/fsip-install", version = "0.1.0" }
+fsip-keyfile = { path = "crates/fsip-keyfile", version = "0.1.0" }
+fsip-inspect = { path = "crates/fsip-inspect", version = "0.1.0" }
+fsip-server = { path = "crates/fsip-server", version = "0.1.0", default-features = false }
+fsip-ffi = { path = "crates/fsip-ffi", version = "0.1.0" }
+fsip-admin = { path = "crates/fsip-admin", version = "0.1.0" }
+fsip-conformance = { path = "crates/fsip-conformance", version = "0.1.0" }
+fsip-look = { path = "crates/fsip-look", version = "0.1.0" }
+fsip-profiles = { path = "crates/fsip-profiles", version = "0.1.0" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_with = { version = "3", default-features = false, features = ["macros"] }
+thiserror = "2"
+time = { version = "0.3", features = ["serde", "parsing", "formatting", "macros"] }
+base64 = "0.22"
+hex = "0.4"
+sha2 = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+hkdf = "0.12"
+aes-gcm = "0.10"
+zeroize = "1"
+zstd = { version = "0.13", default-features = false }
+tokio = { version = "1", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+url = "2"
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0
+
+# Argon2id (sealed key files) is very slow without optimisation; build it optimised
+# in debug builds too (tests, C examples).
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

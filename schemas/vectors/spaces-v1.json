@@ -1,0 +1,38 @@
+{
+  "server_id": "sha256:abababababababababababababababababababababababababababababababab",
+  "space": "s-5b0e9c41d07a3b4e55a0c1d2e3f4a5b6",
+  "sealed": {
+    "key": "1111111111111111111111111111111111111111111111111111111111111111",
+    "epoch": 2,
+    "plaintext": "{\"hello\":\"space\"}",
+    "aad": "fsip space v1|abababababababababababababababababababababababababababababababab|s-5b0e9c41d07a3b4e55a0c1d2e3f4a5b6|2",
+    "nonce": "95e5bc8cb8354895c479c0ef",
+    "sealed": "465350310000000295e5bc8cb8354895c479c0ef919948931b2f04f8bc52fa1b4bc971c230c17157fd5baf79fbdd7c533c5e26a189",
+    "sealed_sha256": "b8a016a9fca4d2881439aa147965f178238949ac4fa2d4f652acbfaf06b6de25"
+  },
+  "link": {
+    "secret": "2222222222222222222222222222222222222222222222222222222222222222",
+    "secret_text": "s1.IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI",
+    "locator": "6f7d4ee113b0f5005bafadab0c73c8d1",
+    "seal_key": "2ea9728cf3fd29f1a1f8869f72bc23f186ca31454a61ec3c327e4f38c2b6839d",
+    "nonce": "070707070707070707070707",
+    "aad": "fsip link v1|abababababababababababababababababababababababababababababababab|6f7d4ee113b0f5005bafadab0c73c8d1",
+    "payload": "{\"space\":\"s-5b0e9c41d07a3b4e55a0c1d2e3f4a5b6\",\"keys\":[{\"epoch\":1,\"key\":\"MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzM=\"}]}",
+    "sealed_b64": "TOaJ82ueVEQJI+CTqZFV7jay7J8Q2v2kqSicVnzcL6bNFjywCw5lWY88xeyz03Sb7cVeBj6cBLVsgEyH3kIUngvEtvT5oHkKBq5V6lwiKT4A0GAUX7Md5gINuHZVYhXr74z3aNDO4RROgFp50+Stm/0IXgjfpIEcVcGB7gkxCLgsfrqMAnBuXQ=="
+  },
+  "link_passphrase": {
+    "passphrase_input": "ｃｏｒｒｅｃｔ horse battery",
+    "passphrase_nfkc": "correct horse battery",
+    "kdf": {
+      "alg": "argon2id",
+      "salt": "BQUFBQUFBQUFBQUFBQUFBQ==",
+      "m_kib": 19456,
+      "t": 2,
+      "p": 1
+    },
+    "argon2id": "53c5d76e49c0cdbcfba868c3101111eaf016f1ef370e0361766483dca09305ae",
+    "seal_key": "e58127c835287b865fdcfe21950ea00425ff216a7e308aaa54264a90ffb33f44",
+    "nonce": "070707070707070707070707",
+    "sealed_b64": "YStBTjqTU6/dQbIQfEQ7VRPSm0iCrwlJnH5IwFDel2vwZIXoWeVs1yNGHYxiLi86myI+Rhq9rBu4AhRViekspiCFtxtcAcHdgnuajEBOsPV6g2tG1Nd6cuNa3XPLll1y/24o/+9k9MmVPL4we6MuEOGRM2BYagJMSNoMsOw0kTW6h2Q5e8Aqyg=="
+  }
+}

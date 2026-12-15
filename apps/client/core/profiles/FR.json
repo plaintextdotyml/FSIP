@@ -1,0 +1,601 @@
+{
+  "fsip_profile": "country@1",
+  "code": "FR",
+  "name": {
+    "de": "Frankreich",
+    "fr": "France",
+    "en": "France"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [
+    "EU"
+  ],
+  "summary": {
+    "de": "Wie EU, zusätzlich: Französisch-Pflicht (Loi Toubon), Angabe des Hosters und des Directeur de la publication, Verbrauchermediator, Online-Kündigung in drei Klicks, Kryptografie-Erklärung bei der ANSSI."
+  },
+  "languages": {
+    "required": [
+      "fr"
+    ],
+    "level": "must",
+    "confidence": "sure",
+    "note": {
+      "de": "Angebot, Beschreibung, Gebrauchsanleitung, Garantiebedingungen, Rechnungen und Quittungen müssen auf Französisch vorliegen; weitere Sprachen dürfen daneben stehen. Geschützte Marken sind ausgenommen."
+    },
+    "sources": [
+      "fr-toubon"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.form",
+        "level": "must",
+        "when": "legal_person"
+      },
+      {
+        "field": "legal.operator.capital",
+        "level": "must",
+        "when": "company"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered",
+        "note": "RCS/RNE, SIREN"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=eu_vat]",
+        "level": "must",
+        "when": "has_vat_id"
+      },
+      {
+        "field": "legal.publication_director",
+        "level": "must",
+        "when": "always"
+      },
+      {
+        "field": "legal.hosting_provider",
+        "level": "must",
+        "when": "always",
+        "note": "Name, Anschrift, Telefon des Hosters"
+      },
+      {
+        "field": "legal.dispute_resolution.mediator",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "médiateur de la consommation mit Kontaktdaten"
+      },
+      {
+        "field": "legal.cancel_url",
+        "level": "must",
+        "when": "subscriptions"
+      }
+    ],
+    "sources": [
+      "fr-lcen",
+      "fr-conso"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "fr": "Commande avec obligation de paiement"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "fr": "S’abonner avec obligation de paiement"
+      },
+      "get_free": {
+        "fr": "Obtenir gratuitement"
+      },
+      "request_approval": {
+        "fr": "Envoyer pour validation"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "consent_text": {
+          "fr": "Je demande expressément l’exécution immédiate du contrat et je reconnais perdre mon droit de rétractation."
+        },
+        "basis": "art. L221-28 13° C. conso."
+      },
+      "withdrawal_function": {
+        "level": "must",
+        "since": "2026-06-19",
+        "two_step": true,
+        "label": {
+          "fr": "Se rétracter du contrat"
+        },
+        "confirm_label": {
+          "fr": "Confirmer la rétractation"
+        },
+        "label_confidence": "unclear",
+        "note": "Stand und Wortlaut der französischen Umsetzung der RL (EU) 2023/2673 nicht geprüft."
+      }
+    },
+    "confidence": "sure",
+    "sources": [
+      "fr-conso",
+      "eu-2023-2673"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "must",
+      "label": {
+        "fr": "Résilier votre contrat"
+      },
+      "confirm_label": {
+        "fr": "Notification de la résiliation"
+      },
+      "since": "2023-06-01",
+      "max_clicks": 3,
+      "basis": "art. L215-1-1 C. conso., décret n° 2023-417"
+    },
+    "renewal_reminder": {
+      "level": "must",
+      "window": "frühestens 3 Monate, spätestens 1 Monat vor Ablauf der Kündigungsfrist",
+      "basis": "art. L215-1"
+    },
+    "confidence": "likely",
+    "sources": [
+      "fr-conso"
+    ]
+  },
+  "tax": {
+    "name": {
+      "fr": "TVA"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "fr": "TTC"
+    },
+    "standard_rate": "20",
+    "reduced_rates": {
+      "ebook": "5.5",
+      "press": "2.1"
+    },
+    "seller_tax_id": {
+      "scheme": "eu_vat",
+      "label": {
+        "fr": "N° TVA intracommunautaire"
+      },
+      "pattern": "^FR[0-9A-Z]{2}[0-9]{9}$"
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "sure",
+    "sources": [
+      "eu-vat"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "PEGI",
+      "CNC",
+      "ARCOM"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "PEGI": {
+        "levels": [
+          "3",
+          "7",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "legal",
+        "note": "Signalétique für Spiele gesetzlich vorgeschrieben (loi n° 98-468 art. 32, PEGI staatlich anerkannt); Reichweite für reine Downloads unklar"
+      },
+      "CNC": {
+        "levels": [
+          "TP",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      },
+      "ARCOM": {
+        "levels": [
+          "10",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 15,
+    "confidence": "likely",
+    "sources": [
+      "pegi",
+      "fr-cnil"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "RGPD",
+      "Loi Informatique et Libertés"
+    ],
+    "children": {
+      "consent_age": 15,
+      "joint_consent_below": true
+    },
+    "telemetry": {
+      "consent": "opt_in",
+      "note": "CNIL: reine Reichweitenmessung unter engen Bedingungen einwilligungsfrei"
+    },
+    "confidence": "sure",
+    "sources": [
+      "fr-cnil",
+      "eu-gdpr"
+    ]
+  },
+  "accessibility": {
+    "law": "Loi n° 2023-171 art. 16; décret n° 2023-931",
+    "statement": {
+      "level": "must"
+    },
+    "note": "Zusätzlich RGAA-Erklärung für Unternehmen ab 250 Mio. EUR Umsatz in Frankreich.",
+    "confidence": "likely",
+    "sources": [
+      "eu-eaa"
+    ]
+  },
+  "export_control": {
+    "note": {
+      "de": "Frankreich verlangt für die Lieferung („fourniture“) und Einfuhr von Kryptografie-Mitteln eine Erklärung bei der ANSSI; die Nutzung ist frei. Ausnahmen stehen in Anhang 1 des Dekrets 2007-663 (u. a. reine Authentisierung/Signatur). Ob ein Client mit AES-GCM-Inhaltsverschlüsselung und TLS darunter fällt, ist zu prüfen."
+    },
+    "confidence": "unclear",
+    "sources": [
+      "fr-crypto",
+      "fr-lcen"
+    ]
+  },
+  "rules": [
+    {
+      "id": "fr.mentions",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Mentions légales mit Directeur de la publication und Hoster.",
+        "en": "Mentions légales with the directeur de la publication and the hosting provider."
+      },
+      "basis": "LCEN art. 1-1, 19",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "fr-lcen"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.publication_director",
+        "legal.hosting_provider"
+      ],
+      "hint": {
+        "en": "If you offer commercially in France, you need an imprint page that names the publication director and your hosting provider.",
+        "learn_more": [
+          "fr-lcen"
+        ],
+        "do": {
+          "en": "Enter the publication director under Legal details."
+        },
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "fr.language",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Produktseite, Angebot, Rechtstexte und Belege auf Französisch.",
+        "en": "Product page, offer, legal texts and receipts in French."
+      },
+      "basis": "Loi Toubon art. 2",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "fr-toubon"
+      ],
+      "fields": [
+        "item.languages"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in France, you need the product page, offer, terms and receipts in French.",
+        "learn_more": [
+          "fr-toubon"
+        ],
+        "go": "item.languages"
+      }
+    },
+    {
+      "id": "fr.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf « Commande avec obligation de paiement ».",
+        "en": "Order button « Commande avec obligation de paiement »."
+      },
+      "basis": "art. L221-14 C. conso.",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "fr-conso"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in France, you need the order button « Commande avec obligation de paiement ».",
+        "learn_more": [
+          "fr-conso"
+        ]
+      }
+    },
+    {
+      "id": "fr.cancel",
+      "area": "subscription",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Online-Kündigung « Résilier votre contrat », höchstens drei Schritte.",
+        "en": "Online cancellation « Résilier votre contrat », at most three steps."
+      },
+      "basis": "art. L215-1-1 C. conso.",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "fr-conso"
+      ],
+      "when": "subscriptions",
+      "fields": [
+        "legal.cancel_url"
+      ],
+      "hint": {
+        "en": "If you sell subscriptions in France, you need online cancellation (« Résilier votre contrat ») in at most three steps.",
+        "learn_more": [
+          "fr-conso"
+        ],
+        "go": "legal.cancel_url"
+      }
+    },
+    {
+      "id": "fr.mediator",
+      "area": "dispute",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Verbrauchermediator benennen.",
+        "en": "Name the consumer mediator."
+      },
+      "basis": "art. L616-1 C. conso.",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "fr-conso"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.dispute_resolution.mediator"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in France, you need to name a consumer mediator.",
+        "learn_more": [
+          "fr-conso"
+        ],
+        "do": {
+          "en": "Enter your consumer mediator under Legal details."
+        },
+        "go": "legal.dispute_resolution.mediator"
+      }
+    },
+    {
+      "id": "fr.crypto",
+      "area": "export_control",
+      "level": "should",
+      "actor": "operator",
+      "text": {
+        "de": "Prüfen, ob eine ANSSI-Erklärung für gelieferte Kryptografie nötig ist.",
+        "en": "Check whether an ANSSI declaration is needed for the cryptography supplied."
+      },
+      "basis": "LCEN art. 30; décret 2007-663",
+      "confidence": "unclear",
+      "client_action": "none",
+      "sources": [
+        "fr-crypto"
+      ],
+      "hint": {
+        "en": "If you supply software with cryptography in France, check whether a declaration to ANSSI applies to you.",
+        "learn_more": [
+          "fr-crypto"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "fr.q.host",
+      "ask": {
+        "de": "Wer hostet deinen Server? (Name, Anschrift, Telefon)",
+        "en": "Who hosts your server? (name, address, phone)"
+      },
+      "fields": [
+        "legal.hosting_provider"
+      ]
+    },
+    {
+      "id": "fr.q.director",
+      "ask": {
+        "de": "Wer ist Directeur de la publication?",
+        "en": "Who is the directeur de la publication?"
+      },
+      "fields": [
+        "legal.publication_director"
+      ]
+    },
+    {
+      "id": "fr.q.mediator",
+      "ask": {
+        "de": "Welcher médiateur de la consommation ist zuständig?",
+        "en": "Which médiateur de la consommation is responsible?"
+      },
+      "fields": [
+        "legal.dispute_resolution.mediator"
+      ]
+    },
+    {
+      "id": "fr.q.lang",
+      "ask": {
+        "de": "Liegen Produkttexte und Rechtstexte auf Französisch vor?",
+        "en": "Are product texts and legal texts available in French?"
+      },
+      "fields": [
+        "item.languages"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fr-toubon",
+      "title": "Loi n° 94-665 du 4 août 1994 (loi Toubon), art. 2",
+      "url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005616341",
+      "checked": false,
+      "official": true,
+      "publisher": "Légifrance",
+      "lang": "fr"
+    },
+    {
+      "id": "fr-lcen",
+      "title": "Loi n° 2004-575 (LCEN), art. 1-1 (ex 6 III), 19, 30",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164",
+      "checked": false,
+      "official": true,
+      "publisher": "Légifrance",
+      "lang": "fr"
+    },
+    {
+      "id": "fr-conso",
+      "title": "Code de la consommation, art. L221-5, L221-14, L221-28 13°, L215-1, L215-1-1, L616-1",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069565",
+      "checked": false,
+      "official": true,
+      "publisher": "Légifrance",
+      "lang": "fr"
+    },
+    {
+      "id": "eu-2023-2673",
+      "title": "Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art. 11a VRRL; anzuwenden ab 19.06.2026)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-vat",
+      "title": "Richtlinie 2006/112/EG (MwSt), Art. 58, 369a ff. (OSS); DVO (EU) 282/2011 Art. 24a-24f",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "pegi",
+      "title": "PEGI, Alterskennzeichen 3/7/12/16/18",
+      "url": "https://pegi.info/",
+      "checked": false,
+      "official": false,
+      "publisher": "pegi.info",
+      "lang": "en"
+    },
+    {
+      "id": "fr-cnil",
+      "title": "CNIL, lignes directrices cookies et autres traceurs; loi Informatique et Libertés art. 45 (15 ans), art. 82",
+      "url": "https://www.cnil.fr/fr/cookies-et-autres-traceurs",
+      "checked": false,
+      "official": true,
+      "publisher": "CNIL",
+      "lang": "fr"
+    },
+    {
+      "id": "eu-gdpr",
+      "title": "Verordnung (EU) 2016/679 (DSGVO), Art. 8, 12-22, 27",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-eaa",
+      "title": "Richtlinie (EU) 2019/882 (European Accessibility Act), Art. 2, 4, 13, Anhang I und V",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "fr-crypto",
+      "title": "ANSSI, Contrôle réglementaire sur la cryptographie (décret n° 2007-663)",
+      "url": "https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/controles-reglementaires-cryptographie/controle-moyen-de-cryptologie/controle-rglementaire-cryptographie-demarches/",
+      "checked": true,
+      "official": true,
+      "publisher": "ANSSI",
+      "lang": "fr"
+    }
+  ]
+}

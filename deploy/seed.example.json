@@ -1,0 +1,39 @@
+{
+  "offers": [
+    {
+      "offer": {
+        "id": "game-std",
+        "item": "de.indie.game",
+        "name": {"de": "Standard-Edition"},
+        "price": {"amount": "19.99", "currency": "EUR", "price_type": "gross"},
+        "tax_note": {"de": "inkl. 19 % USt."},
+        "seller": {"name": "Indie Studio UG", "address": "Weg 2, 54321 Stadt, DE",
+                   "email": "shop@indie.example", "role": "merchant"},
+        "consumer": true,
+        "legal": [{"type": "link", "url": "https://indie.example/terms", "text": "Terms"}]
+      },
+      "tax_rate": "19",
+      "grants": ["download"]
+    },
+    {
+      "offer": {
+        "id": "demo-free",
+        "item": "de.indie.demo",
+        "name": {"de": "Demo"},
+        "price": {"amount": "0.00", "currency": "EUR", "price_type": "gross"},
+        "seller": {"name": "Indie Studio UG", "address": "Weg 2, 54321 Stadt, DE",
+                   "email": "shop@indie.example", "role": "merchant"},
+        "consumer": true,
+        "legal": []
+      },
+      "tax_rate": "19",
+      "grants": ["download"]
+    }
+  ],
+  "redeem_codes": [
+    {"code": "DEMO-1234-5678",
+     "entitlement": {"item": "de.indie.game", "grant": ["download"], "source": "redeem"}}
+  ],
+  "entitlements": [],
+  "content_keys": []
+}

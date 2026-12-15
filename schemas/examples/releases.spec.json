@@ -1,0 +1,44 @@
+{
+  "item": "de.firma.tool",
+  "version": 87,
+  "default_channel": "stable",
+  "releases": [
+    {
+      "seq": 42,
+      "version": "2.3.1",
+      "channel": "stable",
+      "released_at": "2026-12-10T09:00:00Z",
+      "update_policy": {
+        "type": "required_by",
+        "deadline": "2026-12-24T00:00:00Z"
+      },
+      "rollout": {
+        "percent": 100
+      },
+      "targets": [
+        {
+          "os": "windows",
+          "arch": "x64",
+          "min_os": "10.0.19045",
+          "manifest": "sha256:f37c620a3ac1c5b25e84f2acb937856ea19a41ff0074da3ab59e5219474ef9ef"
+        }
+      ],
+      "changelog": [
+        {
+          "category": "security",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": {
+                "de": "Sicherheitsluecke behoben."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "revoked": [
+    39
+  ]
+}

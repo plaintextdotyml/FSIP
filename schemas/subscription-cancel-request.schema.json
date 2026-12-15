@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:subscription-cancel-request",
+  "title": "Cancel subscription (body)",
+  "description": "POST {me}/subscriptions/{id}/cancel with Idempotency-Key (change 2027-01-I). `immediate` only with `reason`.",
+  "type": "object",
+  "properties": {
+    "effective": {
+      "enum": [
+        "period_end",
+        "immediate"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": true
+}

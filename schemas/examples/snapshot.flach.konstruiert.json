@@ -1,0 +1,31 @@
+{
+  "version": 12,
+  "expires": "2026-12-18T00:00:00Z",
+  "fanout": [],
+  "files": {
+    "catalog/0": {
+      "hash": "sha256:122c597083bd438b7f6d72af75d025948899647711b806bdd2cd82fa69713db3",
+      "version": 3
+    },
+    "items/de.indie.game": {
+      "hash": "sha256:26a3482d50cfc162cc8950b9845bdf564d54a2e95eb5d597a68dfc7a88ddedc4",
+      "version": 5
+    },
+    "releases/de.indie.game": {
+      "hash": "sha256:5a5000a3f3ff868603876ea774d1d272912a4949e738597a944cfc6050b8d097",
+      "version": 9
+    },
+    "layout": {
+      "hash": "sha256:360cdbba702f58890c261b2c4ec7d6cc3c214850a584ed74deaa7700cdefe07a",
+      "version": 2
+    },
+    "strings/de": {
+      "hash": "sha256:d7b8581a68887047ce18cb02f099d8b3a9ad980dc2f5c98d4657f8d3d7f7a5f9",
+      "version": 1
+    },
+    "search-index": {
+      "hash": "sha256:97a62ad21d79c01cceb7767952acec4fec86bfe909b06e5f3f6963365cf91ab8",
+      "version": 4
+    }
+  }
+}

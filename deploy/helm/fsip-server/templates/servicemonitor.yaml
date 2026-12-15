@@ -1,0 +1,14 @@
+{{- if .Values.metrics.serviceMonitor }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "fsip.fullname" . }}
+  labels: {{- include "fsip.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels: {{- include "fsip.selector" . | nindent 6 }}
+  endpoints:
+    - port: ops
+      path: /metrics
+      interval: 30s
+{{- end }}

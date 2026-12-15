@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:search-response",
+  "title": "Search result (GET {pub}/search)",
+  "description": "IDs and `next_cursor` (spec §6). Name `ids` assumed.",
+  "type": "object",
+  "properties": {
+    "ids": {
+      "type": "array",
+      "description": "Hits.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cursor; `null` at the end."
+    },
+    "total": {
+      "type": "integer",
+      "description": "Total count (optional).",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "ids"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

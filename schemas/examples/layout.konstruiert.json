@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "style": {
+    "accent": "#0055AA",
+    "logo": "sha256:3598ce6f965b2481fe26316c06b30950c46ac7f8e7229f104aa78f579997668d"
+  },
+  "tabs": [
+    {
+      "id": "start",
+      "title": {
+        "de": "Start"
+      },
+      "blocks": [
+        {
+          "type": "hero",
+          "source": {
+            "ids": [
+              "de.firma.tool"
+            ]
+          }
+        },
+        {
+          "type": "row",
+          "title": "t:row.new",
+          "source": {
+            "query": {
+              "filter": {
+                "kind": "app",
+                "facet": {
+                  "os": "windows"
+                }
+              },
+              "sort": "updated",
+              "limit": 10
+            }
+          }
+        },
+        {
+          "type": "grid",
+          "title": "Kurs-Software",
+          "source": {
+            "query": {
+              "filter": [
+                {
+                  "tag": "statistik"
+                },
+                {
+                  "category": "lehre"
+                }
+              ],
+              "sort": "title"
+            }
+          }
+        },
+        {
+          "type": "category_tiles",
+          "source": {
+            "facet": "category"
+          }
+        }
+      ]
+    }
+  ]
+}

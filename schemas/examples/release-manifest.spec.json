@@ -1,0 +1,46 @@
+{
+  "item": "de.firma.tool",
+  "seq": 42,
+  "target": {
+    "os": "windows",
+    "arch": "x64"
+  },
+  "size": 734003200,
+  "parts": [
+    {
+      "hash": "sha256:fbe5a2594fb5dc3b665daba42f50764d76f76028b50d8b41a228a4c41de9b501",
+      "bucket": 197
+    },
+    {
+      "hash": "sha256:e66f4a9a8157881262e4cf8d6a1ad93efa5e0ddbb5e4a0f83a4129ae9b08ea99",
+      "bucket": 223
+    }
+  ],
+  "launch": [
+    {
+      "id": "default",
+      "label": {
+        "de": "Starten"
+      },
+      "exec": "bin/tool.exe",
+      "args": [],
+      "workdir": ".",
+      "env": {
+        "DE_FIRMA_TOOL_MODE": "normal"
+      }
+    }
+  ],
+  "save_paths": [
+    {
+      "base": "user_data",
+      "path": "Firma/Tool"
+    }
+  ],
+  "install_steps": [
+    {
+      "type": "shortcut",
+      "launch": "default"
+    }
+  ],
+  "chunking": "fastcdc"
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fake journalctl.
+tail -n 15 "$SIM/state/fsip-serverd.log" 2>/dev/null
+exit 0

@@ -1,0 +1,48 @@
+[package]
+name = "fsip-auth"
+description = "FSIP sign-in for clients: OIDC authorization code + PKCE in the system browser with loopback redirect, discovery, refresh rotation, DPoP, OS keychain storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+default = ["http", "os-keyring", "system-browser"]
+## HTTP via reqwest (rustls).
+http = ["dep:reqwest"]
+## OS keychain via `keyring`.
+os-keyring = ["dep:keyring"]
+## System browser via `open`.
+system-browser = ["dep:open"]
+
+[dependencies]
+fsip-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+sha2.workspace = true
+rand_core.workspace = true
+zeroize.workspace = true
+url.workspace = true
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+tokio = { workspace = true, features = ["net", "time", "io-util", "sync"] }
+reqwest = { workspace = true, optional = true }
+open = { version = "5", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", optional = true, features = ["sync-secret-service", "crypto-rust"] }
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", optional = true, features = ["windows-native"] }
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", optional = true, features = ["apple-native"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "time"] }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,462 @@
+{
+  "fsip_profile": "country@1",
+  "code": "JP",
+  "name": {
+    "de": "Japan",
+    "ja": "日本",
+    "en": "Japan"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [],
+  "summary": {
+    "de": "Pflichtseite „特定商取引法に基づく表記“ mit Anbieter-, Preis-, Zahlungs-, Liefer- und Rückgabeangaben, Pflichtangaben auf der letzten Bestätigungsseite, Bruttopreise (税込), Verbrauchsteuer 10 % mit Plattform-Besteuerung seit 01.04.2025, CERO-Stufen."
+  },
+  "languages": {
+    "required": [
+      "ja"
+    ],
+    "level": "should",
+    "confidence": "likely",
+    "note": {
+      "de": "Keine ausdrückliche Sprachvorschrift; die Pflichtangaben müssen für Verbraucher in Japan verständlich sein, praktisch Japanisch."
+    },
+    "sources": [
+      "jp-tokusho"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.legal_representatives",
+        "level": "must",
+        "when": "legal_person",
+        "note": "Vertreter oder Verantwortlicher für den Verkauf"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "advertises_by_email"
+      },
+      {
+        "field": "legal.local_office",
+        "level": "must",
+        "when": "foreign_company_with_office_in_jp"
+      },
+      {
+        "field": "legal.commerce_disclosure_url",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "特定商取引法に基づく表記"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=jp_invoice]",
+        "level": "should",
+        "when": "registered_for_tax",
+        "note": "Rechnungsnummer T + 13 Ziffern"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data"
+      }
+    ],
+    "omission_note": "Einige Angaben dürfen entfallen, wenn sie auf Anfrage unverzüglich mitgeteilt werden; Einzelunternehmer können unter Bedingungen Anschrift/Telefon einer Plattform nennen.",
+    "sources": [
+      "jp-tokusho"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "ja": "注文を確定する"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "ja": "申し込みを確定する"
+      },
+      "get_free": {
+        "ja": "無料で入手"
+      },
+      "request_approval": {
+        "ja": "承認を依頼"
+      }
+    },
+    "label_statutory": false,
+    "label_must_not_mislead": true,
+    "commerce_disclosure": [
+      "price_incl_tax",
+      "additional_charges",
+      "payment_timing_and_method",
+      "delivery_timing",
+      "application_period_if_any",
+      "withdrawal_and_return_terms",
+      "seller_name_address_phone",
+      "representative",
+      "defect_liability_terms",
+      "software_operating_environment",
+      "recurring_purchase_terms",
+      "special_conditions"
+    ],
+    "final_confirmation_screen": [
+      "quantity_or_term",
+      "price_incl_tax",
+      "payment_timing_and_method",
+      "delivery_timing",
+      "application_period_if_any",
+      "withdrawal_and_return_terms"
+    ],
+    "withdrawal": {
+      "right": false,
+      "note": "kein Cooling-off im Versandhandel; gesetzliches Rückgaberecht von 8 Tagen nur für Waren und bestimmte Rechte und nur, wenn keine Rückgaberegel angezeigt wurde – Rückgaberegel deshalb immer anzeigen"
+    },
+    "minors": {
+      "note": "Verträge Minderjähriger (unter 18) ohne Zustimmung der Eltern sind anfechtbar; üblich sind Altersabfrage und Ausgabengrenzen"
+    },
+    "confidence": "sure",
+    "sources": [
+      "jp-tokusho"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "must_show": [
+      "that_it_is_recurring",
+      "each_charge_and_total",
+      "term",
+      "how_and_when_to_cancel"
+    ],
+    "where": "commerce_disclosure_and_final_confirmation",
+    "confidence": "sure",
+    "sources": [
+      "jp-tokusho"
+    ]
+  },
+  "tax": {
+    "name": {
+      "ja": "消費税",
+      "en": "Consumption tax"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "ja": "税込"
+    },
+    "standard_rate": "10",
+    "registration": {
+      "note": "Auslandsanbieter elektronischer Dienste an Verbraucher sind selbst steuerpflichtig; läuft der Verkauf über eine benannte Plattform (über 5 Mrd. JPY solcher Umsätze), schuldet seit 01.04.2025 die Plattform die Steuer"
+    },
+    "seller_tax_id": {
+      "scheme": "jp_invoice",
+      "label": {
+        "ja": "登録番号"
+      },
+      "pattern": "^T[0-9]{13}$"
+    },
+    "currency": "JPY",
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "jp-jct-pf"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "CERO",
+      "EIRIN"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "CERO": {
+        "levels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "Z"
+        ],
+        "min_ages": {
+          "A": 0,
+          "B": 12,
+          "C": 15,
+          "D": 17,
+          "Z": 18
+        },
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "advisory",
+        "note": "Z nur an Erwachsene; Selbstregulierung, teils durch Präfektur-Verordnungen gestützt"
+      },
+      "EIRIN": {
+        "levels": [
+          "G",
+          "PG12",
+          "R15+",
+          "R18+"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "advisory"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": null,
+    "note": {
+      "de": "„Kompu Gacha“ ist verboten; Gewinnwahrscheinlichkeiten bei Zufallskäufen werden nach Branchenregeln offengelegt."
+    },
+    "confidence": "likely",
+    "sources": [
+      "jp-cero"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "APPI",
+      "Telecommunications Business Act (Regel zur externen Übermittlung, seit 16.06.2023)"
+    ],
+    "privacy_url": "must",
+    "telemetry": {
+      "consent": "notice_or_opt_in",
+      "note": "Übermittlung von Nutzerdaten an Dritte ist mindestens mitzuteilen oder zu veröffentlichen; FSIP-Opt-in genügt"
+    },
+    "rights_links": [
+      "disclosure",
+      "correction",
+      "cessation_of_use",
+      "deletion"
+    ],
+    "third_country_transfers": "consent_with_country_information",
+    "data_locations": "should",
+    "children": {
+      "note": "kein gesetzliches Alter; Praxis der Aufsicht: Elternzustimmung etwa bis 15; Reform in Arbeit"
+    },
+    "confidence": "likely",
+    "sources": [
+      "jp-appi"
+    ]
+  },
+  "accessibility": {
+    "law": "Gesetz zur Beseitigung der Diskriminierung von Menschen mit Behinderung (angemessene Vorkehrungen für Unternehmen seit 01.04.2024)",
+    "statement": {
+      "level": "may"
+    },
+    "standard": "JIS X 8341-3",
+    "confidence": "likely",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "note": {
+      "de": "Marktplätze: Gesetz über Handelsplattformen (2022) – Verkäufer identifizieren, Auskunft an Verbraucher (Bemühenspflichten)."
+    },
+    "confidence": "likely",
+    "sources": []
+  },
+  "rules": [
+    {
+      "id": "jp.tokusho",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Seite „特定商取引法に基づく表記“ mit allen Pflichtangaben verlinken.",
+        "en": "Link the page “特定商取引法に基づく表記” with all required details."
+      },
+      "basis": "特定商取引法 第11条",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "jp-tokusho"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.commerce_disclosure_url",
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.phone"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Japan, you need a page “特定商取引法に基づく表記” with all required details, linked from the purchase.",
+        "learn_more": [
+          "jp-tokusho"
+        ],
+        "do": {
+          "en": "Enter the address of your 特定商取引法に基づく表記 page under Legal details."
+        },
+        "go": "legal.commerce_disclosure_url"
+      }
+    },
+    {
+      "id": "jp.final",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Letzte Bestätigungsseite zeigt Menge/Laufzeit, Preis, Zahlung, Lieferzeit, Rückgabe- und Kündigungsregeln; nichts Irreführendes.",
+        "en": "The final confirmation page shows quantity or term, price, payment, delivery time, return and cancellation rules; nothing misleading."
+      },
+      "basis": "特定商取引法 第12条の6",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "jp-tokusho"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Japan, you need a final confirmation that shows quantity or term, price, payment, delivery time and return rules.",
+        "learn_more": [
+          "jp-tokusho"
+        ]
+      }
+    },
+    {
+      "id": "jp.price",
+      "area": "price",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Preise einschließlich Verbrauchsteuer anzeigen (総額表示).",
+        "en": "Show prices including consumption tax (総額表示)."
+      },
+      "basis": "消費税法 第63条",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "jp-jct-pf"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in Japan, you need prices that include consumption tax (総額表示).",
+        "learn_more": [
+          "jp-jct-pf"
+        ]
+      }
+    },
+    {
+      "id": "jp.sysreq",
+      "area": "product_info",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Bei Software die Betriebsumgebung angeben.",
+        "en": "State the operating environment for software."
+      },
+      "basis": "特定商取引法 第11条, 施行規則",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "jp-tokusho"
+      ],
+      "when": "kind_app",
+      "fields": [
+        "item.requirements"
+      ],
+      "hint": {
+        "en": "If you sell software in Japan, you need to state the operating environment it requires.",
+        "learn_more": [
+          "jp-tokusho"
+        ],
+        "go": "item.requirements"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "jp.q.tokusho",
+      "ask": {
+        "de": "Adresse der Seite „特定商取引法に基づく表記“?",
+        "en": "Address of the page “特定商取引法に基づく表記”?"
+      },
+      "fields": [
+        "legal.commerce_disclosure_url"
+      ]
+    },
+    {
+      "id": "jp.q.return",
+      "ask": {
+        "de": "Welche Rückgabe-/Stornoregel gilt (auch „keine Rückgabe nach Download“ muss angezeigt werden)?",
+        "en": "Which return or cancellation rule applies (“no returns after download” must also be shown)?"
+      },
+      "fields": [
+        "offer.legal"
+      ]
+    },
+    {
+      "id": "jp.q.tax",
+      "ask": {
+        "de": "Für japanische Verbrauchsteuer registriert (T-Nummer) oder Verkauf über benannte Plattform/Merchant of Record?",
+        "en": "Registered for Japanese consumption tax (T number), or selling through a designated platform or merchant of record?"
+      },
+      "fields": [
+        "legal.operator.tax_ids"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "jp-tokusho",
+      "title": "消費者庁 特定商取引法ガイド 通信販売 (法第11条, 第12条の6, 第15条の3)",
+      "url": "https://www.no-trouble.caa.go.jp/what/mailorder/",
+      "checked": true,
+      "official": true,
+      "publisher": "Consumer Affairs Agency",
+      "lang": "ja"
+    },
+    {
+      "id": "jp-jct-pf",
+      "title": "NTA, Overview of Platform Taxation (ab 01.04.2025)",
+      "url": "https://www.nta.go.jp/english/taxes/consumption_tax/05.htm",
+      "checked": true,
+      "official": true,
+      "publisher": "National Tax Agency",
+      "lang": "ja"
+    },
+    {
+      "id": "jp-cero",
+      "title": "CERO, Altersstufen A/B/C/D/Z",
+      "url": "https://www.cero.gr.jp/en/publics/index/17/",
+      "checked": false,
+      "official": false,
+      "publisher": "cero.gr.jp",
+      "lang": "ja"
+    },
+    {
+      "id": "jp-appi",
+      "title": "PPC, Act on the Protection of Personal Information",
+      "url": "https://www.ppc.go.jp/en/legal/",
+      "checked": false,
+      "official": true,
+      "publisher": "Personal Information Protection Commission",
+      "lang": "ja"
+    }
+  ]
+}

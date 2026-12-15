@@ -1,0 +1,21 @@
+{
+  "subscriptions": [
+    {
+      "id": "ord_42",
+      "offer": "plus-monthly",
+      "name": {
+        "de": "Plus monatlich"
+      },
+      "status": "active",
+      "current_period_end": "2027-01-13T10:00:00Z",
+      "next_charge": {
+        "amount": "4.99",
+        "currency": "EUR",
+        "at": "2027-01-13T10:00:00Z"
+      },
+      "cancel": {
+        "method": "in_client"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:feeds",
+  "title": "Personal list (GET {me}/feeds/{id})",
+  "description": "Personal list, IDs only (spec §3). Field names assumed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Feed ID."
+    },
+    "title": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+    },
+    "items": {
+      "type": "array",
+      "description": "Content IDs.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "items"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

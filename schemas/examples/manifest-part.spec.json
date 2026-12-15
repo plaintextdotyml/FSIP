@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "type": "file",
+      "path": "bin/tool.exe",
+      "size": 5242880,
+      "exec": true,
+      "chunks": [
+        {
+          "hash": "sha256:0b2ace5def2ecf1234ae0db2a062b83fe40dd330121844b37bc8bdfb6b2f3ea5",
+          "plain_hash": "sha256:a14d511b5d8b444da7ea5ab52feb71271a46bb8374ab24f5251701b23bef4276",
+          "size": 4194304,
+          "stored_size": 1834001,
+          "encoding": "zstd+aes256gcm",
+          "key_id": "k3"
+        },
+        {
+          "hash": "sha256:f7088d7f354fadfc6fe69df2f0a9f2057a715e9a62672258a88ee200e72f1c22",
+          "plain_hash": "sha256:0ad657d5744632fa1cc96b6fee089ad9c81071ffc58719c07b7a9ca82b4a74e4",
+          "size": 1048576,
+          "stored_size": 409600,
+          "encoding": "zstd+aes256gcm",
+          "key_id": "k3"
+        }
+      ]
+    }
+  ]
+}

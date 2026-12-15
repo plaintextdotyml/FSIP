@@ -1,0 +1,8 @@
+{
+  "payment_option": "psp",
+  "consents": [
+    "withdrawal_waiver"
+  ],
+  "summary_digest": "sha256:0e000e24a0d828678b17d6b1ec2597fdc3e6165ada12d08a804aaec841d8ee70",
+  "return_to": "http://127.0.0.1:49152/callback"
+}

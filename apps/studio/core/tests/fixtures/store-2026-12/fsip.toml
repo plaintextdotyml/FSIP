@@ -1,0 +1,45 @@
+# FSIP-Projekt (fsip-cli). Server-ID, Schlüssel und Zustand liegen daneben.
+[server]
+name = "Compat Store"
+publisher = "Example"
+origins = ["store.example.test"]
+access = "public"
+languages = [
+    "de",
+    "en",
+]
+
+[endpoints]
+pub = "/fsip/pub"
+chunks = ["/fsip/chunks"]
+
+[root]
+expires_days = 365
+
+[expiry]
+timestamp_days = 7
+snapshot_days = 30
+
+[snapshot]
+fanout = [16]
+max_deltas = 32
+
+[chunks]
+min_size = 262144
+avg_size = 1048576
+max_size = 4194304
+zstd_level = 9
+
+[keys.kdf]
+m_cost_kib = 64
+t_cost = 1
+p_cost = 1
+
+[poll]
+min_seconds = 300
+max_seconds = 900
+background_seconds = 21600
+
+[online]
+timestamp = "server"
+snapshot = "local"

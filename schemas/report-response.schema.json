@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:report-response",
+  "title": "Report status (response to POST / GET {pub}/reports/{id})",
+  "description": "`report_id` and receipt (spec §10). `received_at`, `status` and status values assumed.",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "description": "Report ID."
+    },
+    "received_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "status": {
+      "description": "Status (assumption).",
+      "enum": [
+        "received",
+        "in_review",
+        "action_taken",
+        "rejected",
+        "closed"
+      ]
+    },
+    "decision": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+    },
+    "updated_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "report_id",
+    "received_at"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

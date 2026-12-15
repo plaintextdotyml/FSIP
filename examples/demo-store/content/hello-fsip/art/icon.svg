@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- hello-fsip: command line with a greeting, original design for the FSIP demo (CC0) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a4d"/>
+      <stop offset="0.55" stop-color="#ff5a7a"/>
+      <stop offset="1" stop-color="#c2368f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1630"/>
+      <stop offset="1" stop-color="#1a0f22"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <g opacity="0.18" stroke="#fff" stroke-width="2">
+    <path d="M0 420 C120 380 200 470 512 380" fill="none"/>
+    <path d="M0 450 C140 410 220 500 512 410" fill="none"/>
+  </g>
+  <rect x="88" y="132" width="336" height="248" rx="44" fill="url(#screen)"/>
+  <rect x="88" y="132" width="336" height="248" rx="44" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="3"/>
+  <circle cx="132" cy="172" r="9" fill="#ff7a6b"/>
+  <circle cx="160" cy="172" r="9" fill="#ffc24d"/>
+  <circle cx="188" cy="172" r="9" fill="#5fe0a8"/>
+  <path d="M136 246 L184 278 L136 310" fill="none" stroke="#ffd2a1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="210" y="296" width="76" height="20" rx="10" fill="#ff8fb0"/>
+  <g transform="translate(300 214) rotate(-14)">
+    <path d="M0 26 c0-20 14-30 30-30 s30 10 30 30 v34 c0 14-10 24-24 24 h-12 c-14 0-24-10-24-24z" fill="#ffd2a1"/>
+    <rect x="4" y="-30" width="11" height="44" rx="5.5" fill="#ffd2a1"/>
+    <rect x="18" y="-40" width="11" height="52" rx="5.5" fill="#ffd2a1"/>
+    <rect x="32" y="-36" width="11" height="48" rx="5.5" fill="#ffd2a1"/>
+    <rect x="46" y="-24" width="11" height="40" rx="5.5" fill="#ffd2a1"/>
+  </g>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round">
+    <path d="M392 104 l14 -14"/><path d="M408 126 l20 -2"/><path d="M372 92 l-2 -20"/>
+  </g>
+</svg>

@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:problem",
+  "title": "Error (problem details)",
+  "description": "Error format per RFC 9457, `application/problem+json` (spec §9).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Error URI, e.g. `urn:fsip:error:entitlement-expired`.",
+      "format": "uri-reference"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short text."
+    },
+    "status": {
+      "type": "integer",
+      "description": "HTTP status.",
+      "minimum": 400,
+      "maximum": 599
+    },
+    "detail": {
+      "type": "string",
+      "description": "Explanation."
+    },
+    "instance": {
+      "type": "string",
+      "description": "Occurrences.",
+      "format": "uri-reference"
+    },
+    "fsip_code": {
+      "description": "FSIP error code.",
+      "anyOf": [
+        {
+          "enum": [
+            "version_unsupported",
+            "invalid_request",
+            "auth_required",
+            "insufficient_user_authentication",
+            "forbidden",
+            "entitlement_expired",
+            "region_blocked",
+            "not_found",
+            "already_owned",
+            "price_changed",
+            "save_conflict",
+            "precondition_required",
+            "order_expired",
+            "payment_failed",
+            "rate_limited",
+            "maintenance"
+          ]
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+        }
+      ]
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "Retrying makes sense."
+    },
+    "user_action": {
+      "description": "What the client offers.",
+      "anyOf": [
+        {
+          "enum": [
+            "login",
+            "step_up",
+            "renew",
+            "purchase",
+            "update_client",
+            "retry",
+            "contact_support"
+          ]
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+        }
+      ]
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "W3C Trace Context trace-id.",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "current": {
+      "type": "object",
+      "description": "With `save_conflict`: state on the server (spec §11).",
+      "properties": {
+        "etag": {
+          "type": "string",
+          "description": "ETag of the slot on the server.",
+          "minLength": 1
+        },
+        "manifest": {
+          "$ref": "urn:fsip:schema:2027-01:cloud-saves"
+        }
+      },
+      "required": [
+        "etag",
+        "manifest"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "rejected": {
+      "$ref": "urn:fsip:schema:2027-01:cloud-saves",
+      "description": "With `save_conflict`: the rejected manifest (spec §11)."
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "fsip_code"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "version_unsupported"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 400
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "invalid_request"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 400
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "auth_required"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 401
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "insufficient_user_authentication"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 401
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "forbidden"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 403
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "entitlement_expired"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 403
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "region_blocked"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 403
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "not_found"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 404
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "already_owned"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 409
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "price_changed"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 409
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "save_conflict"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 409
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "precondition_required"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 428
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "order_expired"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 410
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "payment_failed"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 402
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "rate_limited"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 429
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "maintenance"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": 503
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fsip_code": {
+            "const": "save_conflict"
+          }
+        },
+        "required": [
+          "fsip_code"
+        ]
+      },
+      "then": {
+        "required": [
+          "current",
+          "rejected"
+        ]
+      }
+    }
+  ]
+}

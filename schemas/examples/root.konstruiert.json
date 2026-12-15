@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "expires": "2027-12-11T00:00:00Z",
+  "keys": {
+    "2955b8b0208ade6744987cf3ba30cb141e9451afe1d31a536e3615b9d21fd30d": {
+      "alg": "ed25519",
+      "public": "qhham4eSmRDLt1VxWFCn7iZtw4wS9cXo/EnTg9/b+LQ="
+    },
+    "6bb7a7dbe10457e2c3a3111e1b26f8c3dd4bffa8a53d9ad8140548c43bdd9226": {
+      "alg": "ed25519",
+      "public": "ariSYynlPGIDu+zyXcEMxqOL4OirOJQ1aheO0QAWPqE="
+    },
+    "40f2cf5aed81f16e42bcc7735a183b70e72dd984745841ba1ca8857ed72b4521": {
+      "alg": "ed25519",
+      "public": "+h2ZkzEK4RnMK0hJeGdv3S9Mzga5XUpVGOtThSmWGuQ="
+    },
+    "f4e65724a2dcc31d876f2262d32cb5f80f7042303547efacfbbdb2c60491f676": {
+      "alg": "ed25519",
+      "public": "/DyYInbBATGkGKXyQKsntQD0VIZaSjZD/4Wrat/NBVE="
+    },
+    "1ad58c9d3e79eeb6f416c10818aae2697aae2b569e295824750f9c263584fe36": {
+      "alg": "ed25519",
+      "public": "/8ekTNJP0jwDvFVzivK2O5X5xApO4eEGVF1ugaYMR08="
+    },
+    "303f1e2904065842a3492a3122750b654e9a1e0b69f2c28df293893dc7e00f36": {
+      "alg": "ed25519",
+      "public": "DpXBMZYuTAfpLJah5AgpPKFfyECOuzdb2nt6E0YPvCM="
+    }
+  },
+  "roles": {
+    "root": {
+      "keyids": [
+        "2955b8b0208ade6744987cf3ba30cb141e9451afe1d31a536e3615b9d21fd30d",
+        "6bb7a7dbe10457e2c3a3111e1b26f8c3dd4bffa8a53d9ad8140548c43bdd9226",
+        "40f2cf5aed81f16e42bcc7735a183b70e72dd984745841ba1ca8857ed72b4521"
+      ],
+      "threshold": 2
+    },
+    "targets": {
+      "keyids": [
+        "f4e65724a2dcc31d876f2262d32cb5f80f7042303547efacfbbdb2c60491f676"
+      ],
+      "threshold": 1
+    },
+    "snapshot": {
+      "keyids": [
+        "1ad58c9d3e79eeb6f416c10818aae2697aae2b569e295824750f9c263584fe36"
+      ],
+      "threshold": 1
+    },
+    "timestamp": {
+      "keyids": [
+        "1ad58c9d3e79eeb6f416c10818aae2697aae2b569e295824750f9c263584fe36"
+      ],
+      "threshold": 1
+    },
+    "entitlements": {
+      "keyids": [
+        "1ad58c9d3e79eeb6f416c10818aae2697aae2b569e295824750f9c263584fe36"
+      ],
+      "threshold": 1
+    }
+  },
+  "delegations": [
+    {
+      "name": "Indie Studio",
+      "items": [
+        "de.indie.game"
+      ],
+      "keyids": [
+        "303f1e2904065842a3492a3122750b654e9a1e0b69f2c28df293893dc7e00f36"
+      ],
+      "threshold": 1
+    }
+  ],
+  "origins": [
+    "firma.de",
+    "apps.firma.de"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:withdraw-response",
+  "title": "Receipt of the withdrawal",
+  "description": "Response to POST {me}/orders/{id}/withdraw: time of receipt and text of the declaration (change 2027-01-I).",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "received_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "receipt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order_id",
+    "status",
+    "received_at",
+    "receipt"
+  ],
+  "additionalProperties": true
+}

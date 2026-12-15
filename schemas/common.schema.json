@@ -1,0 +1,965 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:common",
+  "title": "FSIP common types",
+  "description": "Common types for all FSIP 2027-01 schemas (spec §1, spec §6, spec §8, spec §10).",
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 in JSON: `sha256:` plus 64 lowercase hex characters (spec §1)."
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 as plain hex characters, as in paths and in in-toto digests (spec §1, spec §11)."
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|z|[+-]00:00)$",
+      "description": "Point in time per RFC 3339 in UTC (spec §1)."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{3}){0,3}(-[A-Za-z]{4})?(-([A-Za-z]{2}|[0-9]{3}))?(-([A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(-[0-9A-WY-Za-wy-z](-[A-Za-z0-9]{2,8})+)*(-[xX](-[A-Za-z0-9]{1,8})+)?$",
+      "description": "Language tag per BCP 47 (simplified check)."
+    },
+    "languageMap": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Language object: BCP 47 tag -> text. The key `default` serves as the last fallback of the chain `de-AT -> de -> default` (spec §6).",
+      "propertyNames": {
+        "anyOf": [
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/language"
+          },
+          {
+            "const": "default"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "localizedText": {
+      "description": "Localized text: a plain string (also a translation key `t:...` from `strings/<language>`) or a language object (spec §6).",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/languageMap"
+        }
+      ]
+    },
+    "stringKey": {
+      "type": "string",
+      "pattern": "^t:.+",
+      "description": "Translation key `t:...` (spec §6)."
+    },
+    "itemId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "Stable content ID, freely chosen; reverse DNS like `de.company.tool` is recommended (spec §1)."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Absolute URL."
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "HTTPS URL (spec §1: transport is HTTPS)."
+    },
+    "uriReference": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Absolute URL or path relative to the server (base addresses, spec §3)."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address."
+    },
+    "xName": {
+      "type": "string",
+      "pattern": "^x-[a-z0-9]+-[a-z0-9._-]+$",
+      "description": "Experimental or vendor name with an `x-<vendor>-` prefix (spec §11)."
+    },
+    "countryCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "Country code per ISO 3166-1 alpha-2."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Currency per ISO 4217."
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+      "description": "Amount as a decimal string with a dot, without thousands separators, with as many decimal places as the currency has (spec §8). A string instead of a number so that JCS and rounding are unambiguous."
+    },
+    "inlineText": {
+      "description": "Text in description blocks: plain text with light markup (bold, italic, link), never HTML (spec §6). The spec does not define the markup syntax.",
+      "allOf": [
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        }
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Release sequence number: integer, unique per item and increasing across all channels. The client MUST reject a release whose `seq` is lower than the highest seen in the same channel (spec §7)."
+    },
+    "fileVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sequential version of a signed file; MUST NOT decrease (spec §4)."
+    },
+    "keyId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Key ID: SHA-256 of the raw 32 bytes of the Ed25519 public key as plain hex, 64 lowercase characters, without prefix (spec §1)."
+    },
+    "base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+      "description": "Base64 (standard alphabet)."
+    },
+    "aesKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{43}=$",
+      "description": "AES-256 key (32 bytes) in Base64, standard alphabet with padding (spec §8)."
+    },
+    "fileRef": {
+      "type": "object",
+      "description": "Entry in the snapshot: hash and version of a `targets` file (spec §6).",
+      "properties": {
+        "hash": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+        },
+        "version": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+        }
+      },
+      "required": [
+        "hash",
+        "version"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": true
+      },
+      "additionalProperties": true
+    },
+    "logicalName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Logical name of a `targets` file, e.g. `catalog/0`, `items/<id>`, `releases/<id>`, `layout`, `strings/<language>`, `search-index` (spec §6)."
+    },
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "^/"
+          },
+          {
+            "pattern": "^[A-Za-z]:"
+          },
+          {
+            "pattern": "(^|/)\\.\\.(/|$)"
+          },
+          {
+            "pattern": "\\\\"
+          }
+        ]
+      },
+      "description": "Relative path with `/`; no `..`, no absolute path, no drive letter (spec §7)."
+    },
+    "os": {
+      "enum": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "any"
+      ],
+      "description": "Operating system (spec §7)."
+    },
+    "arch": {
+      "enum": [
+        "x64",
+        "arm64",
+        "x86",
+        "universal",
+        "any"
+      ],
+      "description": "Architecture (spec §7)."
+    },
+    "filter": {
+      "description": "Filter for layout source `query` and profile `search` (spec §6): fixed form `{\"tag\"}`, `{\"kind\"}`, `{\"category\"}`, `{\"facet\": {\"<name>\": \"<value>\"}}`; one object or a list of such objects; several keys and several objects combine as AND. In the query string of `search` it appears as base64url-encoded JSON (spec §6).",
+      "oneOf": [
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/filterTerm"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/filterTerm"
+          }
+        }
+      ]
+    },
+    "filterTerm": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "Filter details; only `tag`, `kind`, `category`, `facet` (spec §6).",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Content kind (spec §6)."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facet": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Facet name -> value.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "base64url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "base64url without padding (RFC 4648, section 5)."
+    },
+    "sortKey": {
+      "enum": [
+        "title",
+        "updated",
+        "released",
+        "price",
+        "popularity"
+      ],
+      "description": "Sort order (spec §6): `title` ascending, all others descending."
+    },
+    "serverId": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Server ID: `sha256:` plus SHA-256 of the content of `root/1.json` (spec §4)."
+    },
+    "xFields": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them.",
+      "patternProperties": {
+        "^x-[a-z0-9]+-": true
+      }
+    },
+    "descriptionBlock": {
+      "type": "object",
+      "description": "Description block (spec §6): `heading`, `paragraph`, `list`, `image`, `video`, `table`, `code`, `notice`, `link`. The client skips unknown types. Field names within the blocks are assumptions; the spec only names the types.",
+      "properties": {
+        "type": {
+          "description": "Block type.",
+          "anyOf": [
+            {
+              "enum": [
+                "heading",
+                "paragraph",
+                "list",
+                "image",
+                "video",
+                "table",
+                "code",
+                "notice",
+                "link"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "heading"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "heading"
+              },
+              "text": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              },
+              "text": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "list"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "list"
+              },
+              "ordered": {
+                "type": "boolean"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "image"
+              },
+              "asset": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+              },
+              "alt": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+              },
+              "caption": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              }
+            },
+            "required": [
+              "type",
+              "asset",
+              "alt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "video"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "video"
+              },
+              "asset": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+              },
+              "poster": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+              },
+              "alt": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+              },
+              "caption": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "table"
+              },
+              "header": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "rows"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "code"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "code"
+              },
+              "code": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "code"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "notice"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "notice"
+              },
+              "level": {
+                "enum": [
+                  "info",
+                  "warning",
+                  "critical"
+                ]
+              },
+              "text": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "link"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "const": "link"
+              },
+              "url": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+              },
+              "text": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ]
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": true
+      },
+      "additionalProperties": true
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/descriptionBlock"
+      },
+      "description": "List of description blocks."
+    },
+    "price": {
+      "type": "object",
+      "description": "Price with currency and `price_type` (spec §8, spec §10).",
+      "properties": {
+        "amount": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+        },
+        "currency": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/currency"
+        },
+        "price_type": {
+          "description": "Gross or net; to consumers it MUST be gross (spec §8, spec §10).",
+          "enum": [
+            "gross",
+            "net"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "price_type"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "seller": {
+      "type": "object",
+      "description": "Seller (spec §8). If it differs from the operator, name, address and contact MUST be given (spec §10).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the seller."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address."
+        },
+        "email": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone."
+        },
+        "contact": {
+          "type": "string",
+          "description": "Further contact (URL or similar)."
+        },
+        "role": {
+          "description": "Role of the seller (spec §8).",
+          "enum": [
+            "merchant",
+            "reseller_of_record"
+          ]
+        },
+        "vat_id": {
+          "type": "string",
+          "description": "VAT ID."
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "email"
+          ]
+        },
+        {
+          "required": [
+            "phone"
+          ]
+        },
+        {
+          "required": [
+            "contact"
+          ]
+        }
+      ]
+    },
+    "ageRating": {
+      "type": "object",
+      "description": "Age rating (spec §10).",
+      "properties": {
+        "system": {
+          "description": "Rating system (spec §10).",
+          "anyOf": [
+            {
+              "enum": [
+                "usk",
+                "pegi",
+                "esrb",
+                "iarc"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "rating": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Level, e.g. `12` or `T`."
+        },
+        "descriptors": {
+          "type": "array",
+          "description": "Descriptors.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adult_only": {
+          "type": "boolean",
+          "description": "Adults only (spec §10)."
+        },
+        "label": {
+          "type": "object",
+          "description": "Display (spec §10, server guide §6): text required; optionally the official label as an image. The former field `icon` is dropped.",
+          "properties": {
+            "text": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+            },
+            "badge": {
+              "type": "object",
+              "description": "PNG (at most 512 x 512, 256 KiB) under `assets/`; only with `source.method` authority/iarc with a certificate.",
+              "properties": {
+                "asset": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 512
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 512
+                },
+                "alt": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                }
+              },
+              "required": [
+                "asset",
+                "width",
+                "height",
+                "alt"
+              ]
+            }
+          },
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "system",
+        "rating"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "cnf": {
+      "type": "object",
+      "description": "Key binding as in the token (spec §5, spec §8).",
+      "properties": {
+        "jkt": {
+          "type": "string",
+          "description": "JWK thumbprint (RFC 7638) of the DPoP key."
+        },
+        "x5t#S256": {
+          "type": "string",
+          "description": "Certificate thumbprint with `mtls` (RFC 8705)."
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "minProperties": 1
+    },
+    "chunk": {
+      "type": "object",
+      "description": "Chunk (spec §7). No `offset`: the position follows from the order and the sizes before it. Encrypted chunks MUST carry `key_id` (assumption from spec §7).",
+      "properties": {
+        "hash": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "SHA-256 of the transferred bytes; the client checks it before decompressing/decrypting (spec §7)."
+        },
+        "plain_hash": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "SHA-256 after decryption and decompression; the first 12 bytes are the GCM nonce (spec §7)."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Decompressed size in bytes; at most 16 MiB (spec §7).",
+          "minimum": 0,
+          "maximum": 16777216
+        },
+        "stored_size": {
+          "type": "integer",
+          "description": "Size as transferred.",
+          "minimum": 0
+        },
+        "encoding": {
+          "description": "Encoding: compress first, then encrypt (spec §7).",
+          "enum": [
+            "identity",
+            "zstd",
+            "zstd+aes256gcm"
+          ]
+        },
+        "key_id": {
+          "type": "string",
+          "description": "Name of the content key (key epoch); keys via `GET {me}/keys/{item}` or `license_wrapped_keys` (spec §7, spec §8).",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "hash",
+        "plain_hash",
+        "size",
+        "encoding"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "if": {
+        "properties": {
+          "encoding": {
+            "const": "zstd+aes256gcm"
+          }
+        },
+        "required": [
+          "encoding"
+        ]
+      },
+      "then": {
+        "required": [
+          "key_id"
+        ]
+      }
+    },
+    "platformTarget": {
+      "type": "object",
+      "description": "Target platform (spec §7). Assumption: `arch` is required, `any` covers all.",
+      "properties": {
+        "os": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/os"
+        },
+        "arch": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/arch"
+        },
+        "min_os": {
+          "type": "string",
+          "description": "Minimum operating system version."
+        }
+      },
+      "required": [
+        "os",
+        "arch"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "mediaItem": {
+      "type": "object",
+      "description": "Image or video (spec §6).",
+      "properties": {
+        "type": {
+          "description": "Media type.",
+          "anyOf": [
+            {
+              "enum": [
+                "image",
+                "video"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "asset": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "File at `{pub}/assets/{hash}`."
+        },
+        "poster": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+        },
+        "alt": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText",
+          "description": "Alt text; MUST for images (spec §6)."
+        },
+        "caption": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        }
+      },
+      "required": [
+        "type",
+        "asset"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "if": {
+        "properties": {
+          "type": {
+            "const": "image"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "alt"
+        ]
+      }
+    },
+    "attestationRef": {
+      "description": "Attestation: DSSE envelope with an in-toto statement (spec §11).",
+      "$ref": "urn:fsip:schema:2027-01:dsse-envelope"
+    }
+  }
+}

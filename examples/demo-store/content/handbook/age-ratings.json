@@ -1,0 +1,21 @@
+[
+  {
+    "system": "x-fsip-self",
+    "regions": [
+      "*"
+    ],
+    "type": "exempt",
+    "value": "0",
+    "min_age": 0,
+    "binding": "advisory",
+    "source": {
+      "method": "self"
+    },
+    "label": {
+      "text": {
+        "de": "Info- und Lehrprogramm, ohne Altersbeschränkung",
+        "en": "Informational and educational, no age restriction"
+      }
+    }
+  }
+]

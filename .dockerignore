@@ -1,0 +1,10 @@
+# Keep the build context small (target/ can be many GB).
+target
+**/target
+.git
+**/node_modules
+apps/client/src-tauri
+deploy/secrets
+deploy/public
+deploy/cluster/secrets
+deploy/cluster/public

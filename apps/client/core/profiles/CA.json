@@ -1,0 +1,553 @@
+{
+  "fsip_profile": "country@1",
+  "code": "CA",
+  "name": {
+    "de": "Kanada",
+    "en": "Canada",
+    "fr": "Canada"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [],
+  "summary": {
+    "de": "Verbraucherrecht ist Provinzrecht. Für Stores wichtig: Offenlegungspflichten bei Internet-Verträgen, Steuern je Provinz (GST/HST, QST, PST), Französisch-Pflicht in Québec, CASL-Zustimmung beim Installieren von Programmen und Québecs Datenschutzgesetz („Loi 25“)."
+  },
+  "subdivision_required": true,
+  "languages": {
+    "required": [],
+    "regional": {
+      "CA-QC": [
+        "fr"
+      ]
+    },
+    "level": "must",
+    "confidence": "likely",
+    "note": {
+      "de": "Québec: Handelsveröffentlichungen, Verträge mit vorformulierten Bedingungen (zuerst französische Fassung) und Software einschließlich Spielen müssen auf Französisch verfügbar sein, Software nur, soweit eine französische Fassung existiert (Art. 52.1). Reichweite für Anbieter ohne Niederlassung in Québec ist umstritten."
+    },
+    "sources": [
+      "ca-charte"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.refund_policy_url",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "Kündigungs-, Rückgabe- und Erstattungsregeln"
+      },
+      {
+        "field": "legal.privacy_officer",
+        "level": "must",
+        "when": "processes_personal_data",
+        "note": "PIPEDA: verantwortliche Person; Québec: Titel und Kontakt veröffentlichen"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=ca_gst|ca_qst]",
+        "level": "should",
+        "when": "registered_for_tax"
+      }
+    ],
+    "sources": [
+      "ca-on-cpa",
+      "ca-qc-lpc",
+      "ca-pipeda",
+      "ca-law25"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "en": "Place order and pay",
+        "fr": "Passer la commande et payer"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "en": "Subscribe and pay",
+        "fr": "S’abonner et payer"
+      },
+      "get_free": {
+        "en": "Get",
+        "fr": "Obtenir"
+      },
+      "request_approval": {
+        "en": "Send for approval",
+        "fr": "Envoyer pour approbation"
+      }
+    },
+    "label_statutory": false,
+    "pre_contract_info": [
+      "seller_identity_and_contacts",
+      "description",
+      "itemised_price",
+      "total_and_currency",
+      "additional_charges",
+      "delivery",
+      "cancellation_return_refund_policy"
+    ],
+    "express_accept_or_decline": true,
+    "correct_errors_before_submit": true,
+    "copy_of_agreement_within_days": 15,
+    "withdrawal": {
+      "right": false,
+      "note": "kein allgemeines Widerrufsrecht; Kündigungsrecht (Ontario: 7 Tage nach Erhalt der Vertragskopie, Québec ähnlich), wenn Pflichtangaben oder Vertragskopie fehlen"
+    },
+    "price_must_include_mandatory_fees": true,
+    "confidence": "likely",
+    "sources": [
+      "ca-on-cpa",
+      "ca-qc-lpc",
+      "ca-comp"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "renewal_reminder": {
+      "level": "should"
+    },
+    "note": {
+      "de": "Québec verbietet, nach einer Gratisphase ohne Zutun des Kunden kostenpflichtig weiterzuliefern (Art. 230 LPC) – Details prüfen."
+    },
+    "confidence": "unclear",
+    "sources": [
+      "ca-qc-lpc"
+    ]
+  },
+  "tax": {
+    "name": {
+      "en": "GST/HST",
+      "fr": "TPS/TVH"
+    },
+    "consumer_price": "net_plus_tax_at_checkout",
+    "standard_rate": null,
+    "rate_source": "server",
+    "rates_by_region": {
+      "federal_gst": "5",
+      "hst": {
+        "CA-ON": "13",
+        "CA-NB": "15",
+        "CA-NL": "15",
+        "CA-PE": "15",
+        "CA-NS": "14"
+      },
+      "qst": {
+        "CA-QC": "9.975"
+      },
+      "pst": {
+        "CA-BC": "7",
+        "CA-SK": "6",
+        "CA-MB": "7"
+      }
+    },
+    "rates_note": "Sätze vor Übernahme prüfen (Nova Scotia seit 01.04.2025 14 %)",
+    "registration": {
+      "threshold": "30.000 CAD in 12 Monaten (vereinfachte Registrierung für Auslandsanbieter seit 01.07.2021); Québec, BC, Saskatchewan und Manitoba mit eigenen Registrierungen"
+    },
+    "customer_location_evidence": {
+      "pieces": 2,
+      "note": "gewöhnlicher Aufenthaltsort anhand zweier Indikatoren"
+    },
+    "client_collects": [
+      "country",
+      "region",
+      "postal_code"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "ca-gst",
+      "ca-qst"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "ESRB"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "ESRB": {
+        "levels": [
+          "E",
+          "E10+",
+          "T",
+          "M",
+          "AO",
+          "RP"
+        ],
+        "min_ages": {
+          "E": 0,
+          "E10+": 10,
+          "T": 13,
+          "M": 17,
+          "AO": 18
+        },
+        "content_kinds": [
+          "game",
+          "app"
+        ],
+        "binding": "advisory",
+        "note": "einzelne Provinzen machen ESRB-Stufen im Ladenverkauf verbindlich; Filmfreigaben sind Provinzsache"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": null,
+    "digital_consent_age_regional": {
+      "CA-QC": 14
+    },
+    "confidence": "likely",
+    "sources": [
+      "us-esrb",
+      "ca-law25"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "PIPEDA",
+      "Québec Loi 25 (P-39.1)",
+      "Alberta/BC PIPA",
+      "CASL"
+    ],
+    "privacy_url": "must",
+    "telemetry": {
+      "consent": "opt_in",
+      "note": "Québec: Funktionen zur Identifizierung, Ortung oder Profilbildung müssen standardmäßig aus sein; Nutzer ist vorab zu informieren"
+    },
+    "rights_links": [
+      "access",
+      "rectification",
+      "withdraw_consent",
+      "complaint_authority",
+      "portability(QC)",
+      "deindexing(QC)"
+    ],
+    "data_locations": "must_disclose_if_outside_quebec",
+    "privacy_officer": "must",
+    "children": {
+      "consent_age_regional": {
+        "CA-QC": 14
+      }
+    },
+    "install_consent": {
+      "level": "must",
+      "note": "CASL s. 8: Installation eines Programms auf fremdem Rechner im Geschäftsverkehr nur mit ausdrücklicher Zustimmung; installiert der Nutzer selbst, ist das unkritisch, bei stillen Updates und Zusatzkomponenten aber zu beachten. Bei bestimmten Funktionen (Datenerhebung, Änderung von Einstellungen) gesonderte Hinweise (s. 10)."
+    },
+    "confidence": "likely",
+    "sources": [
+      "ca-pipeda",
+      "ca-law25",
+      "ca-casl"
+    ]
+  },
+  "accessibility": {
+    "law": "Provinzrecht, z. B. AODA (Ontario, Organisationen ab 50 Beschäftigten)",
+    "statement": {
+      "level": "may"
+    },
+    "confidence": "unclear",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "confidence": "likely",
+    "sources": []
+  },
+  "rules": [
+    {
+      "id": "ca.disclosure",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Vor Vertragsschluss Name, Anschrift, Telefon, E-Mail, Preisaufschlüsselung und Rückgaberegeln zeigen; Vertragskopie binnen 15 Tagen.",
+        "en": "Before the contract: name, address, phone, email, price breakdown and return rules; a copy of the contract within 15 days."
+      },
+      "basis": "Ontario CPA 2002, O. Reg. 17/05; Québec LPC art. 54.4; BC BPCPA",
+      "confidence": "likely",
+      "client_action": "block_purchase",
+      "sources": [
+        "ca-on-cpa",
+        "ca-qc-lpc"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.phone",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Canada, you need to give name, address, phone, email, the price breakdown and return rules before the contract, and a copy afterwards.",
+        "learn_more": [
+          "ca-on-cpa",
+          "ca-qc-lpc"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "ca.qc.french",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Für Nutzer in Québec: Oberfläche, Produkttexte, Vertrag und – soweit vorhanden – die Software auf Französisch.",
+        "en": "For users in Québec: interface, product texts, contract and, where it exists, the software in French."
+      },
+      "basis": "Charte de la langue française art. 51–55",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "ca-charte"
+      ],
+      "fields": [
+        "item.languages"
+      ],
+      "regions": [
+        "CA-QC"
+      ],
+      "hint": {
+        "en": "If you sell to users in Québec, you need the interface, product texts and contract in French, and the software where a French version exists.",
+        "learn_more": [
+          "ca-charte"
+        ],
+        "go": "item.languages"
+      }
+    },
+    {
+      "id": "ca.tax",
+      "area": "tax",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Steuern nach Provinz berechnen und je Steuerart ausweisen (z. B. TPS und TVQ).",
+        "en": "Calculate taxes by province and show each tax separately (e.g. GST and QST)."
+      },
+      "basis": "Excise Tax Act; Loi sur la taxe de vente du Québec",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "ca-gst",
+        "ca-qst"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in Canada, you need to calculate taxes by province and show each tax separately.",
+        "learn_more": [
+          "ca-gst",
+          "ca-qst"
+        ]
+      }
+    },
+    {
+      "id": "ca.casl.install",
+      "area": "install",
+      "level": "should",
+      "actor": "client",
+      "text": {
+        "de": "Vor Installation und vor automatischen Updates klar sagen, was installiert wird, und zustimmen lassen.",
+        "en": "Before installing and before automatic updates, say clearly what is installed and get consent."
+      },
+      "basis": "CASL s. 8, 10",
+      "confidence": "likely",
+      "client_action": "none",
+      "sources": [
+        "ca-casl"
+      ],
+      "hint": {
+        "en": "If you install or auto-update software in Canada, you should say clearly what is installed and get consent first.",
+        "learn_more": [
+          "ca-casl"
+        ]
+      }
+    },
+    {
+      "id": "ca.qc.privacy",
+      "area": "privacy",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Verantwortliche Person für Datenschutz mit Kontakt veröffentlichen; Profiling/Ortung standardmäßig aus.",
+        "en": "Publish the person responsible for privacy with contact details; profiling and location off by default."
+      },
+      "basis": "Loi 25 art. 3.1, 8.1, 9.1",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "ca-law25"
+      ],
+      "when": "processes_personal_data",
+      "fields": [
+        "legal.privacy_officer"
+      ],
+      "regions": [
+        "CA-QC"
+      ],
+      "hint": {
+        "en": "If you process personal data of people in Québec, you need to publish who is responsible for privacy and keep profiling off by default.",
+        "learn_more": [
+          "ca-law25"
+        ],
+        "go": "legal.privacy_officer"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "ca.q.qc",
+      "ask": {
+        "de": "Verkaufst du an Nutzer in Québec? Dann französische Texte und QST-Registrierung prüfen.",
+        "en": "Do you sell to users in Québec? Then check French texts and QST registration."
+      },
+      "sets": "targets_quebec"
+    },
+    {
+      "id": "ca.q.tax",
+      "ask": {
+        "de": "GST/HST- und QST-Nummer oder Merchant of Record?",
+        "en": "GST/HST and QST numbers, or a merchant of record?"
+      },
+      "fields": [
+        "legal.operator.tax_ids"
+      ]
+    },
+    {
+      "id": "ca.q.privacy",
+      "ask": {
+        "de": "Wer ist für den Datenschutz verantwortlich (Name/Titel, Kontakt)?",
+        "en": "Who is responsible for privacy (name or title, contact)?"
+      },
+      "fields": [
+        "legal.privacy_officer"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ca-charte",
+      "title": "Charte de la langue française (C-11), art. 51, 52, 52.1, 55",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+      "checked": false,
+      "official": true,
+      "publisher": "LégisQuébec",
+      "lang": "fr"
+    },
+    {
+      "id": "ca-on-cpa",
+      "title": "Ontario Consumer Protection Act, 2002 und O. Reg. 17/05 (internet agreements)",
+      "url": "https://www.ontario.ca/laws/statute/02c30",
+      "checked": false,
+      "official": true,
+      "publisher": "Government of Ontario",
+      "lang": "en"
+    },
+    {
+      "id": "ca-qc-lpc",
+      "title": "Québec, Loi sur la protection du consommateur (P-40.1), art. 54.1 ff., 224",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-40.1",
+      "checked": false,
+      "official": true,
+      "publisher": "LégisQuébec",
+      "lang": "fr"
+    },
+    {
+      "id": "ca-pipeda",
+      "title": "PIPEDA (S.C. 2000, c. 5)",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+      "checked": false,
+      "official": true,
+      "publisher": "Justice Laws Website",
+      "lang": "en"
+    },
+    {
+      "id": "ca-law25",
+      "title": "Québec, Loi sur la protection des renseignements personnels dans le secteur privé (P-39.1, « Loi 25 »)",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+      "checked": false,
+      "official": true,
+      "publisher": "LégisQuébec",
+      "lang": "fr"
+    },
+    {
+      "id": "ca-comp",
+      "title": "Competition Act, s. 74.01(1.1) (drip pricing)",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/C-34/",
+      "checked": false,
+      "official": true,
+      "publisher": "Justice Laws Website",
+      "lang": "en"
+    },
+    {
+      "id": "ca-gst",
+      "title": "CRA, GST/HST for digital-economy businesses (seit 01.07.2021)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy.html",
+      "checked": true,
+      "official": true,
+      "publisher": "Government of Canada",
+      "lang": "en"
+    },
+    {
+      "id": "ca-qst",
+      "title": "Revenu Québec, QST registration for suppliers outside Québec (specified system)",
+      "url": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/special-cases-gsthst-and-qst/suppliers-outside-quebec/",
+      "checked": false,
+      "official": true,
+      "publisher": "Revenu Québec",
+      "lang": "fr"
+    },
+    {
+      "id": "us-esrb",
+      "title": "ESRB Ratings Guide",
+      "url": "https://www.esrb.org/ratings-guide/",
+      "checked": false,
+      "official": false,
+      "publisher": "esrb.org",
+      "lang": "en"
+    },
+    {
+      "id": "ca-casl",
+      "title": "Canada's Anti-Spam Legislation (S.C. 2010, c. 23), s. 6, 8, 10",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/",
+      "checked": false,
+      "official": true,
+      "publisher": "Justice Laws Website",
+      "lang": "en"
+    }
+  ]
+}

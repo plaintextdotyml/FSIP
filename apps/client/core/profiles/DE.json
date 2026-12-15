@@ -1,0 +1,733 @@
+{
+  "fsip_profile": "country@1",
+  "code": "DE",
+  "name": {
+    "de": "Deutschland",
+    "en": "Germany"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [
+    "EU"
+  ],
+  "summary": {
+    "de": "Strengstes Profil im Startumfang: Impressum, Button-Lösung, Widerrufs- und Kündigungsschaltfläche, verbindliche USK/FSK-Kennzeichen."
+  },
+  "languages": {
+    "required": [
+      "de"
+    ],
+    "level": "should",
+    "confidence": "likely",
+    "note": {
+      "de": "Kein allgemeines Sprachgesetz; Pflichtinformationen müssen klar und verständlich sein, bei Ausrichtung auf Deutschland praktisch Deutsch."
+    },
+    "sources": [
+      "de-312j"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.form",
+        "level": "must",
+        "when": "legal_person"
+      },
+      {
+        "field": "legal.operator.legal_representatives",
+        "level": "must",
+        "when": "legal_person",
+        "note": "Vertretungsberechtigte"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial",
+        "note": "ladungsfähige Anschrift"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "should",
+        "when": "commercial",
+        "note": "zweiter schneller Kontaktweg neben E-Mail"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=eu_vat|de_widnr]",
+        "level": "must",
+        "when": "has_vat_id"
+      },
+      {
+        "field": "legal.operator.supervisory_authority",
+        "level": "must",
+        "when": "regulated_activity"
+      },
+      {
+        "field": "legal.editorial_responsible",
+        "level": "must",
+        "when": "journalistic_content",
+        "note": "Blogs, Feeds, Nachrichten: Name und Anschrift eines Verantwortlichen"
+      },
+      {
+        "field": "legal.youth_protection_officer",
+        "level": "must",
+        "when": "commercial_and_content_16plus",
+        "note": "Jugendschutzbeauftragter, § 7 JMStV"
+      },
+      {
+        "field": "legal.dispute_resolution",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "Hinweis, ob Teilnahme an Verbraucherschlichtung (ab 11 Beschäftigten Pflicht; OS-Plattform-Link seit 20.07.2025 entfallen)"
+      },
+      {
+        "field": "legal.cancel_url",
+        "level": "must",
+        "when": "subscriptions"
+      },
+      {
+        "field": "legal.accessibility_statement_url",
+        "level": "must",
+        "when": "sells_to_consumers_and_not_microenterprise"
+      }
+    ],
+    "sources": [
+      "de-ddg",
+      "de-mstv",
+      "de-jmstv",
+      "de-vsbg",
+      "de-312k",
+      "de-bfsg"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "de": "Zahlungspflichtig bestellen"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "de": "Kostenpflichtig abonnieren"
+      },
+      "get_free": {
+        "de": "Kostenlos erhalten"
+      },
+      "request_approval": {
+        "de": "Zur Freigabe senden"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "label_note": {
+      "de": "§ 312j Abs. 3 BGB: „zahlungspflichtig bestellen“ oder entsprechend eindeutige Formulierung; sonst kommt kein Vertrag zustande (Abs. 4)."
+    },
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "consent_text": {
+          "de": "Ich stimme ausdrücklich zu, dass mit der Bereitstellung vor Ablauf der Widerrufsfrist begonnen wird. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere."
+        },
+        "needs": [
+          "express_consent",
+          "acknowledgement_of_loss",
+          "confirmation_on_durable_medium"
+        ],
+        "basis": "§ 356 Abs. 5 BGB"
+      },
+      "withdrawal_function": {
+        "level": "must",
+        "since": "2026-06-19",
+        "two_step": true,
+        "label": {
+          "de": "Vertrag widerrufen"
+        },
+        "confirm_label": {
+          "de": "Widerruf bestätigen"
+        },
+        "may_ask": [
+          "name",
+          "contract_identification",
+          "receipt_channel"
+        ],
+        "must_not_ask_reason": true,
+        "receipt": "durable_medium_with_timestamp",
+        "basis": "§ 356a BGB"
+      }
+    },
+    "confidence": "sure",
+    "confidence_note": "§ 356a BGB: Inhalt nach IHK-Darstellung; amtliche Fundstelle vor Übernahme prüfen (likely).",
+    "sources": [
+      "de-312j",
+      "de-356",
+      "de-356a"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "must",
+      "label": {
+        "de": "Verträge hier kündigen"
+      },
+      "confirm_label": {
+        "de": "jetzt kündigen"
+      },
+      "confirmation_page_fields": [
+        "kind_of_termination",
+        "reason_if_extraordinary",
+        "identification",
+        "contract",
+        "date",
+        "receipt_channel"
+      ],
+      "receipt": "immediate_electronic",
+      "without_login": true,
+      "note": {
+        "de": "§ 312k BGB gilt für Webseiten, über die Verbraucher entgeltliche Dauerschuldverhältnisse schließen können. Ob ein Desktop-Client „Webseite“ ist, ist offen – der Betreiber braucht die Schaltfläche auf seiner Webseite, der Client SOLL sie zusätzlich anbieten oder dorthin verlinken."
+      }
+    },
+    "max_initial_term": "P2Y",
+    "after_renewal_notice": "P1M",
+    "basis_terms": "§ 309 Nr. 9 BGB",
+    "confidence": "sure",
+    "confidence_note": "Anwendung auf Nicht-Webseiten unklar.",
+    "sources": [
+      "de-312k"
+    ]
+  },
+  "tax": {
+    "name": {
+      "de": "USt."
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "de": "inkl. MwSt."
+    },
+    "standard_rate": "19",
+    "reduced_rates": {
+      "ebook": "7"
+    },
+    "seller_tax_id": {
+      "scheme": "eu_vat",
+      "label": {
+        "de": "USt-IdNr."
+      },
+      "pattern": "^DE[0-9]{9}$"
+    },
+    "alt_tax_id": {
+      "scheme": "de_widnr",
+      "label": {
+        "de": "Wirtschafts-IdNr."
+      }
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "sure",
+    "sources": [
+      "de-pangv",
+      "eu-vat"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "USK",
+      "FSK"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "USK": {
+        "levels": [
+          "0",
+          "6",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game",
+          "app"
+        ],
+        "binding": "legal"
+      },
+      "FSK": {
+        "levels": [
+          "0",
+          "6",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      }
+    },
+    "unrated_min_age": 18,
+    "display": "prominent_without_click",
+    "show_descriptors": true,
+    "digital_consent_age": 16,
+    "note": {
+      "de": "§ 14a JuSchG (Kennzeichnungspflicht für Film- und Spielplattformen) greift erst ab einer Million Nutzern in Deutschland. Unabhängig davon verlangt § 5 JMStV, dass entwicklungsbeeinträchtigende Inhalte von den betroffenen Altersstufen üblicherweise nicht wahrgenommen werden (technisches Mittel, Zeitgrenze oder Alterskennzeichnung für Jugendschutzprogramme). Der 6. MÄStV (in Kraft 01.12.2025) verpflichtet Betriebssystem-Anbieter zu einer Jugendschutzvorrichtung, die Altersangaben von Apps ausliest; die Pflicht greift nach Feststellung durch die KJM mit Übergangsfrist (voraussichtlich ab Ende 2027)."
+    },
+    "confidence": "likely",
+    "sources": [
+      "de-juschg",
+      "de-jmstv"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "DSGVO",
+      "BDSG",
+      "TDDDG § 25"
+    ],
+    "children": {
+      "consent_age": 16
+    },
+    "confidence": "sure",
+    "sources": [
+      "eu-gdpr",
+      "de-tdddg"
+    ]
+  },
+  "accessibility": {
+    "law": "BFSG",
+    "statement": {
+      "level": "must",
+      "content": "Anlage 3 Nr. 1 BFSG, in den AGB oder gleichwertig; zuständige Marktüberwachungsbehörde nennen (MLBF, Magdeburg)"
+    },
+    "confidence": "sure",
+    "sources": [
+      "de-bfsg"
+    ]
+  },
+  "rules": [
+    {
+      "id": "de.imprint",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Impressum: Name, Rechtsform, Vertretungsberechtigte, Anschrift, E-Mail, Register, USt-IdNr.",
+        "en": "Imprint: name, legal form, representatives, address, email, register, VAT ID."
+      },
+      "basis": "§ 5 DDG",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "de-ddg"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you offer commercially in Germany, you need an imprint with name, company form, representatives, address, email, register and VAT ID.",
+        "learn_more": [
+          "de-ddg"
+        ],
+        "do": {
+          "en": "Complete the imprint under Legal details."
+        },
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "de.price",
+      "area": "price",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Gesamtpreis einschließlich USt. mit Hinweis „inkl. MwSt.“; bei Preisermäßigungen der niedrigste Preis der letzten 30 Tage.",
+        "en": "Total price including VAT with the note “inkl. MwSt.”; for discounts the lowest price of the last 30 days."
+      },
+      "basis": "§§ 3, 6, 11 PAngV",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "de-pangv"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in Germany, you need total prices including VAT, and for discounts the lowest price of the last 30 days.",
+        "learn_more": [
+          "de-pangv"
+        ]
+      }
+    },
+    {
+      "id": "de.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf „Zahlungspflichtig bestellen“; Pflichtangaben unmittelbar darüber.",
+        "en": "Order button “Zahlungspflichtig bestellen”; the required details directly above it."
+      },
+      "basis": "§ 312j Abs. 2, 3 BGB",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "de-312j"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Germany, you need the order button “Zahlungspflichtig bestellen” with the key details directly above it.",
+        "learn_more": [
+          "de-312j"
+        ]
+      }
+    },
+    {
+      "id": "de.withdraw.button",
+      "area": "withdrawal",
+      "level": "must",
+      "actor": "client+server",
+      "text": {
+        "de": "„Vertrag widerrufen“ in der Bestellhistorie, danach „Widerruf bestätigen“; Eingangsbestätigung mit Datum und Uhrzeit.",
+        "en": "“Vertrag widerrufen” in the order history, then “Widerruf bestätigen”; a receipt with date and time."
+      },
+      "basis": "§ 356a BGB",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "de-356a-bgb",
+        "eu-2023-2673",
+        "de-356a"
+      ],
+      "hint": {
+        "en": "If you sell to customers in Germany who have a right of withdrawal, you need the button “Vertrag widerrufen” and a confirmation step with a dated receipt.",
+        "learn_more": [
+          "de-356a-bgb",
+          "eu-2023-2673",
+          "de-356a"
+        ]
+      }
+    },
+    {
+      "id": "de.cancel.button",
+      "area": "subscription",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Kündigungsschaltfläche „Verträge hier kündigen“ → Bestätigungsseite → „jetzt kündigen“.",
+        "en": "Cancellation button “Verträge hier kündigen” → confirmation page → “jetzt kündigen”."
+      },
+      "basis": "§ 312k BGB",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "de-312k"
+      ],
+      "when": "subscriptions",
+      "fields": [
+        "legal.cancel_url"
+      ],
+      "hint": {
+        "en": "If you sell subscriptions in Germany, you need the cancellation button “Verträge hier kündigen” that is easy to reach at all times.",
+        "learn_more": [
+          "de-312k"
+        ],
+        "do": {
+          "en": "Enter your cancellation page under Legal details."
+        },
+        "go": "legal.cancel_url"
+      }
+    },
+    {
+      "id": "de.age",
+      "area": "age_rating",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "USK/FSK vor IARC; ohne Einstufung wie ab 18; Kennzeichen ohne Klick sichtbar.",
+        "en": "USK/FSK before IARC; without a rating treat as 18; the label visible without a click."
+      },
+      "basis": "§§ 12, 14, 14a JuSchG; § 5 JMStV",
+      "confidence": "likely",
+      "client_action": "filter",
+      "sources": [
+        "de-juschg",
+        "de-jmstv"
+      ],
+      "hint": {
+        "en": "If you offer games or films in Germany, you need an age rating shown without a click; without one the client treats the item as 18.",
+        "learn_more": [
+          "de-juschg",
+          "de-jmstv"
+        ],
+        "do": {
+          "en": "Add an age rating to each game or film under Age rating."
+        }
+      }
+    },
+    {
+      "id": "de.report",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "„Inhalt melden“ bei Stores mit Inhalten Dritter.",
+        "en": "“Report content” for stores with third-party content."
+      },
+      "basis": "Art. 16 DSA",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "eu-dsa"
+      ],
+      "when": "hosting",
+      "hint": {
+        "en": "If you host content from others in your store in Germany, you need a “Report content” function.",
+        "learn_more": [
+          "eu-dsa"
+        ]
+      }
+    },
+    {
+      "id": "de.news.editorial",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "news_feed",
+      "basis": "§ 18 Abs. 2 MStV",
+      "text": {
+        "de": "Journalistisch-redaktionelle Angebote nennen einen Verantwortlichen mit Anschrift.",
+        "en": "Journalistic and editorial content names a responsible person with address."
+      },
+      "sources": [
+        "de-mstv"
+      ],
+      "fields": [
+        "legal.editorial_responsible"
+      ],
+      "hint": {
+        "en": "If you publish journalistic or editorial news in Germany, you need to name a responsible person with an address.",
+        "learn_more": [
+          "de-mstv"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "de.q.editorial",
+      "ask": {
+        "de": "Enthält dein Store journalistisch-redaktionelle Inhalte (Blog, Nachrichten-Feed)? Dann Verantwortlichen nach § 18 MStV nennen.",
+        "en": "Does your store contain journalistic or editorial content (blog, news feed)? Then name the person responsible (§ 18 MStV)."
+      },
+      "sets": "journalistic_content",
+      "fields": [
+        "legal.editorial_responsible"
+      ]
+    },
+    {
+      "id": "de.q.16plus",
+      "ask": {
+        "de": "Bietest du Inhalte ab 16 oder ab 18 an? Dann Jugendschutzbeauftragten und Schutzmaßnahme (Altersprüfung, Kennzeichnung) angeben.",
+        "en": "Do you offer content rated 16 or 18? Then name a youth protection officer and a safeguard (age check, labelling)."
+      },
+      "sets": "content_16plus",
+      "fields": [
+        "legal.youth_protection_officer"
+      ]
+    },
+    {
+      "id": "de.q.subs",
+      "ask": {
+        "de": "Verkaufst du Abos? Dann Adresse der Kündigungsschaltfläche angeben.",
+        "en": "Do you sell subscriptions? Then give the address of the cancellation button."
+      },
+      "sets": "subscriptions",
+      "fields": [
+        "legal.cancel_url"
+      ]
+    },
+    {
+      "id": "de.q.adr",
+      "ask": {
+        "de": "Nimmst du an einem Verbraucherschlichtungsverfahren teil? (Angabe ist Pflicht, die Teilnahme meist nicht.)",
+        "en": "Do you take part in consumer dispute resolution? (Stating it is required, taking part usually is not.)"
+      },
+      "fields": [
+        "legal.dispute_resolution"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "de-312j",
+      "title": "BGB § 312j (Button-Loesung)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312j.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-ddg",
+      "title": "Digitale-Dienste-Gesetz, § 5",
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-mstv",
+      "title": "Medienstaatsvertrag, § 18 Abs. 2 (Verantwortlicher bei journalistisch-redaktionellen Angeboten)",
+      "url": "https://www.die-medienanstalten.de/service/rechtsgrundlagen/",
+      "checked": false,
+      "official": true,
+      "publisher": "Die Medienanstalten",
+      "lang": "de"
+    },
+    {
+      "id": "de-jmstv",
+      "title": "Jugendmedienschutz-Staatsvertrag i. d. F. des 6. MAeStV (in Kraft 01.12.2025)",
+      "url": "https://www.revosax.sachsen.de/vorschrift/21375-Sechster-Medienaenderungsstaatsvertrag",
+      "checked": false,
+      "official": true,
+      "publisher": "REVOSax",
+      "lang": "de"
+    },
+    {
+      "id": "de-vsbg",
+      "title": "Verbraucherstreitbeilegungsgesetz, § 36",
+      "url": "https://www.gesetze-im-internet.de/vsbg/__36.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-312k",
+      "title": "BGB § 312k (Kuendigungsschaltflaeche)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__312k.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-bfsg",
+      "title": "Barrierefreiheitsstaerkungsgesetz, §§ 1, 3, 14, Anlage 3",
+      "url": "https://www.gesetze-im-internet.de/bfsg/",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-356",
+      "title": "BGB § 356 Abs. 5 (Erloeschen bei digitalen Inhalten)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__356.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "de-356a",
+      "title": "IHK Braunschweig, Widerrufsbutton (§ 356a BGB, seit 19.06.2026)",
+      "url": "https://www.ihk.de/braunschweig/beratung-und-service/rechtsthemen/wirtschaftsrecht-von-a-bis-z/internet-und-recht2/widerrufs-button-verpflichtend-seit-juni-2026-7103310",
+      "checked": true,
+      "official": false,
+      "publisher": "ihk.de",
+      "lang": "de"
+    },
+    {
+      "id": "de-pangv",
+      "title": "Preisangabenverordnung (PAngV 2022), §§ 3, 6, 11",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "eu-vat",
+      "title": "Richtlinie 2006/112/EG (MwSt), Art. 58, 369a ff. (OSS); DVO (EU) 282/2011 Art. 24a-24f",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "de-juschg",
+      "title": "Jugendschutzgesetz, §§ 12, 14, 14a",
+      "url": "https://www.gesetze-im-internet.de/juschg/",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "eu-gdpr",
+      "title": "Verordnung (EU) 2016/679 (DSGVO), Art. 8, 12-22, 27",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "de-tdddg",
+      "title": "TDDDG § 25 (Einwilligung bei Endgeraetezugriff)",
+      "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
+      "checked": false,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    },
+    {
+      "id": "eu-dsa",
+      "title": "Verordnung (EU) 2022/2065 (DSA), Art. 11-17, 20, 29-32",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "de-356a-bgb",
+      "title": "§ 356a BGB (Widerrufsfunktion)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__356a.html",
+      "checked": true,
+      "official": true,
+      "publisher": "Gesetze im Internet",
+      "lang": "de"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+/* FSIP design tokens (docs/ui-design.md), shared by the client and FSIP Studio.
+   Light is the default; dark follows the system or the setting. Components use
+   tokens only. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/AtkinsonHyperlegibleMono-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Spacing: 4 px steps */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Type: Inter, one scale (12/13/15/20/28/34), tabular numbers */
+  --font: "Inter", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --t-xs: 12px;
+  --t-s: 13px;
+  --t-m: 13px;
+  --t-l: 15px;
+  --t-xl: 20px;
+  --t-2xl: 28px;
+  --t-3xl: 34px;
+  --lh-xs: 16px;
+  --lh-s: 18px;
+  --lh-m: 18px;
+  --lh-l: 22px;
+  --lh-xl: 26px;
+  --lh-2xl: 34px;
+  --lh-3xl: 40px;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-strong: 600;
+  --w-heavy: 700;
+
+  /* Shape: 8 controls, 12 objects and menus, 20 large surfaces; 4 for tiny marks */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --r-4: 20px;
+  --r-full: 999px;
+  --line: 1px;
+
+  /* Control heights */
+  --h-s: 26px;
+  --h-m: 30px;
+  --h-l: 36px;
+
+  /* Icons */
+  --i-s: 16px;
+  --i-m: 18px;
+  --i-l: 24px;
+
+  /* Layout */
+  --sidebar: 216px;
+  --sidebar-min: 56px;
+  --page-max: 1120px;
+
+  /* Neutrals, light */
+  --c-bg: #ffffff;
+  --c-sunken: #f6f6f7;
+  --c-raised: #ffffff;
+  --c-hover: #f1f1f3;
+  --c-active: #e9e9ec;
+  --c-line: #ececef;
+  --c-line-strong: #dcdde1;
+  --c-control: #c3c5cb;
+  --c-text: #1a1b1f;
+  --c-text-2: #63656d;
+  --c-text-3: #8a8c93;
+  --c-ink: #1a1b1f;
+  --c-on-ink: #ffffff;
+  --c-focus: #2c63d6;
+
+  /* Status: text colour and a light tint */
+  --c-ok: #1a7f45;
+  --c-ok-bg: #eaf5ee;
+  --c-warn: #9a5b00;
+  --c-warn-bg: #fdf3e2;
+  --c-danger: #c4271d;
+  --c-danger-bg: #fdeceb;
+  --c-info: #2c63d6;
+  --c-info-bg: #edf2fd;
+
+  /* Accent: the store colour in the client (dom.js setAccent), blue in Studio */
+  --accent: #3b3e46;
+  --on-accent: #ffffff;
+
+  /* Elevation: only floating things (menus, toasts, dialogs) */
+  --e-1: 0 0 0 1px rgb(16 18 24 / 0.06), 0 8px 24px rgb(16 18 24 / 0.12);
+  --e-2: 0 0 0 1px rgb(16 18 24 / 0.06), 0 24px 64px rgb(16 18 24 / 0.22);
+  --scrim: rgb(16 18 24 / 0.28);
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --slow: 240ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #1c1c1f;
+  --c-sunken: #18181a;
+  --c-raised: #242428;
+  --c-hover: #2a2a2f;
+  --c-active: #323238;
+  --c-line: #2d2d32;
+  --c-line-strong: #3c3c43;
+  --c-control: #55575f;
+  --c-text: #ececee;
+  --c-text-2: #a3a5ac;
+  --c-text-3: #7c7e86;
+  --c-ink: #ececee;
+  --c-on-ink: #1c1c1f;
+  --c-focus: #7ea4f6;
+  --c-ok: #6fcf97;
+  --c-ok-bg: #1b2a21;
+  --c-warn: #e8b562;
+  --c-warn-bg: #2f2718;
+  --c-danger: #f29a92;
+  --c-danger-bg: #36201f;
+  --c-info: #8fb0f7;
+  --c-info-bg: #1e2638;
+  --accent: #8d919c;
+  --on-accent: #111214;
+  --e-1: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.40);
+  --e-2: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 64px rgb(0 0 0 / 0.55);
+  --scrim: rgb(0 0 0 / 0.5);
+}

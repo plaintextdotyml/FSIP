@@ -1,0 +1,9 @@
+{
+  "type": "urn:fsip:error:entitlement-expired",
+  "title": "Lizenz abgelaufen",
+  "status": 403,
+  "fsip_code": "entitlement_expired",
+  "retryable": false,
+  "user_action": "renew",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736"
+}

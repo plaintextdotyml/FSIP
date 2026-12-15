@@ -1,0 +1,35 @@
+{
+  "order_id": "ord_123",
+  "status": "fulfilled",
+  "summary": {
+    "currency": "EUR",
+    "price_type": "gross",
+    "lines": [
+      {
+        "offer": "game-std",
+        "item": "de.indie.game",
+        "name": {
+          "de": "Standard-Edition"
+        },
+        "quantity": 2,
+        "unit_price": "19.99",
+        "tax_rate": "19",
+        "line_total": "39.98"
+      }
+    ],
+    "totals": {
+      "net": "33.60",
+      "tax": "6.38",
+      "gross": "39.98"
+    },
+    "seller": {
+      "name": "Indie Studio UG",
+      "address": "Weg 2, 54321 Stadt, DE",
+      "email": "shop@indie.de",
+      "role": "merchant"
+    }
+  },
+  "summary_digest": "sha256:0e000e24a0d828678b17d6b1ec2597fdc3e6165ada12d08a804aaec841d8ee70",
+  "created_at": "2026-12-11T10:00:00Z",
+  "updated_at": "2026-12-11T10:02:00Z"
+}

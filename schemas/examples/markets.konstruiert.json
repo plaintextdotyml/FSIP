@@ -1,0 +1,41 @@
+{
+  "rules": [
+    {
+      "regions": [
+        "JP"
+      ],
+      "allow": {
+        "price": "free",
+        "kinds": [
+          "document",
+          "demo"
+        ]
+      }
+    },
+    {
+      "regions": [
+        "EU"
+      ],
+      "sell": false,
+      "exclude_items": [
+        "de.firma.erp"
+      ]
+    },
+    {
+      "regions": [
+        "US"
+      ],
+      "allow": {
+        "editions": [
+          "demo"
+        ]
+      },
+      "include_items": [
+        "de.firma.handbuch"
+      ]
+    }
+  ],
+  "unlocked": [
+    "RU"
+  ]
+}

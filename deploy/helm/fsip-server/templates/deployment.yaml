@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "fsip.fullname" . }}
+  labels: {{- include "fsip.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "fsip.selector" . | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: {{- include "fsip.selector" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with .Values.podAnnotations }}{{ toYaml . | nindent 8 }}{{- end }}
+    spec:
+      # Otherwise Kubernetes sets variables such as FSIP_SERVER_PORT, which fsip-serverd
+      # would read as an (unknown) setting.
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ add .Values.config.shutdown.drainSecs .Values.config.shutdown.graceSecs 10 }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {{- include "fsip.selector" . | nindent 14 }}
+      containers:
+        - name: fsip-serverd
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["run"]
+          env:
+            - name: FSIP_SERVERD_CONFIG
+              value: /etc/fsip/fsip-serverd.toml
+            - name: FSIP_SERVERD_PASSPHRASE
+              valueFrom:
+                secretKeyRef: { name: {{ include "fsip.secretName" . }}, key: passphrase, optional: true }
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: ops, containerPort: 9090 }
+          startupProbe:
+            httpGet: { path: /livez, port: ops }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: /livez, port: ops }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /readyz, port: ops }
+            periodSeconds: 2
+            failureThreshold: 2
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - { name: config, mountPath: /etc/fsip, readOnly: true }
+            - { name: secrets, mountPath: /run/secrets/fsip, readOnly: true }
+            - { name: data, mountPath: /var/lib/fsip }
+            {{- if not .Values.config.blobs.enabled }}
+            - { name: store, mountPath: {{ .Values.config.staticDir }}, readOnly: true }
+            {{- end }}
+      volumes:
+        - name: config
+          configMap: { name: {{ include "fsip.fullname" . }} }
+        - name: secrets
+          secret:
+            secretName: {{ include "fsip.secretName" . }}
+            defaultMode: 0440
+        - name: data
+          emptyDir: { sizeLimit: 64Mi }
+        {{- if not .Values.config.blobs.enabled }}
+        - name: store
+          {{- toYaml (required "storeVolume is required without blobs" .Values.storeVolume) | nindent 10 }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}

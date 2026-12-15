@@ -1,0 +1,39 @@
+{
+  "format": "fsipbundle",
+  "fsip": "2027-01",
+  "server_id": "sha256:4e9ad5ff532e171da475f6b468c4a8e5c8121ed94c6584d66452dc80a816dba6",
+  "created": "2026-12-11T10:00:00Z",
+  "roots": [
+    "root/1.json",
+    "root/2.json"
+  ],
+  "server_manifest": "fsip.json",
+  "timestamp": "timestamp.json",
+  "snapshot": "snapshot/a4db69f5592dcedffd95966e19af75e54fef088d5a300e57e5db297e9d66f98d.json",
+  "snapshot_nodes": [
+    "sha256:6d1849548875f038b0181065b658e40ab6345c360f394c5e7c77f3957e880e40",
+    "sha256:cd7164e99711a4afd6d9788c5026034f0f080fe18091588708d71b26f8357b05"
+  ],
+  "releases": {
+    "de.firma.tool": "releases/c041271545f73f49f455f0216ce23614861c49e63a78ded6b136996ae81d2d03.json"
+  },
+  "manifests": [
+    "sha256:f37c620a3ac1c5b25e84f2acb937856ea19a41ff0074da3ab59e5219474ef9ef"
+  ],
+  "manifest_parts": [
+    "sha256:fbe5a2594fb5dc3b665daba42f50764d76f76028b50d8b41a228a4c41de9b501",
+    "sha256:e66f4a9a8157881262e4cf8d6a1ad93efa5e0ddbb5e4a0f83a4129ae9b08ea99"
+  ],
+  "chunks": [
+    "sha256:0b2ace5def2ecf1234ae0db2a062b83fe40dd330121844b37bc8bdfb6b2f3ea5",
+    "sha256:f7088d7f354fadfc6fe69df2f0a9f2057a715e9a62672258a88ee200e72f1c22"
+  ],
+  "offline_entitlement": {
+    "entitlements": "me/entitlements.json",
+    "items": "me/entitlements-items.json",
+    "keys": {
+      "de.firma.tool": "me/keys/de.firma.tool.json"
+    },
+    "x5t#S256": "bwcK0esc3ACC3DB2Y5_lESsXE8o9ltc05O89jdN-dg2"
+  }
+}

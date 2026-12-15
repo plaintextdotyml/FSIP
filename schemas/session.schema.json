@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:session",
+  "title": "Session (GET {me}/session)",
+  "description": "Who am I, groups, session expiry (spec §5).",
+  "type": "object",
+  "properties": {
+    "sub": {
+      "type": "string",
+      "description": "User ID, pseudonymous per server."
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Display name."
+    },
+    "groups": {
+      "type": "array",
+      "description": "Groups.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auth_time": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "acr": {
+      "type": "string",
+      "description": "Authentication level, e.g. `urn:fsip:acr:mfa`."
+    },
+    "session_expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "sub",
+    "session_expires"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

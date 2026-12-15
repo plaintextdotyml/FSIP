@@ -1,0 +1,179 @@
+/* Base: reset, typography, focus, helpers. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-m);
+  line-height: var(--lh-m);
+  font-weight: var(--w-regular);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--t-2xl);
+  line-height: var(--lh-2xl);
+  font-weight: var(--w-heavy);
+  letter-spacing: -0.022em;
+}
+
+h2 {
+  font-size: var(--t-l);
+  line-height: var(--lh-l);
+  font-weight: var(--w-strong);
+  letter-spacing: -0.006em;
+}
+
+h3,
+h4 {
+  font-size: var(--t-m);
+  line-height: var(--lh-m);
+  font-weight: var(--w-strong);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-focus) 28%, transparent);
+}
+
+/* Focus: one ring everywhere, 2 px, offset from the element. */
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Icons from the sprite */
+.ico {
+  width: var(--i-s);
+  height: var(--i-s);
+  flex: none;
+}
+
+/* Helpers */
+.text-muted {
+  color: var(--c-text-2);
+}
+
+.text-s {
+  font-size: var(--t-s);
+  line-height: var(--lh-s);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  font-size: var(--t-l);
+  line-height: var(--lh-l);
+  color: var(--c-text-2);
+  max-width: 64ch;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+.ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.copy-buffer {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

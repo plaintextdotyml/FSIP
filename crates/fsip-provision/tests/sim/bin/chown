@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fake chown: the service user only exists in the simulation.
+exit 0

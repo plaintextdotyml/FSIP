@@ -1,0 +1,79 @@
+# Deployment mode "cluster" to try out: two fsip-serverd instances behind Caddy,
+# shared state in Postgres (persistent) and Redis (replay protection,
+# rate limits, live notices).
+#
+#   fsip publish --out deploy/cluster/public          # store (or an existing directory)
+#   fsip-serverd precompress --dir deploy/cluster/public
+#   ./deploy/cluster/gen-secrets.sh                    # random passwords into secrets/
+#   docker compose -f deploy/cluster/docker-compose.yml up --build
+#
+# Store: https://localhost:8443 (Caddy, certificate from Caddy's local CA)
+# Metrics per instance: only inside the container network (fsip1:9090/metrics, fsip2:9090/metrics)
+
+name: fsip-cluster
+
+x-fsip: &fsip
+  build:
+    context: ../..
+    dockerfile: deploy/Dockerfile
+  image: fsip-serverd:local
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  environment:
+    FSIP_SERVERD_CONFIG: /etc/fsip/fsip-serverd.toml
+  volumes:
+    - ./fsip-serverd.toml:/etc/fsip/fsip-serverd.toml:ro
+    - ./public:/srv/fsip/public:ro
+  secrets:
+    - postgres-url
+    - redis-url
+  read_only: true
+  tmpfs: ["/var/lib/fsip"]
+  restart: unless-stopped
+  stop_grace_period: 40s
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fsip
+      POSTGRES_USER: fsip
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    secrets: [postgres-password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fsip -d fsip"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  fsip1: *fsip
+  fsip2: *fsip
+
+  caddy:
+    image: caddy:2
+    depends_on: [fsip1, fsip2]
+    ports: ["8443:8443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+secrets:
+  postgres-password:
+    file: ./secrets/postgres-password
+  postgres-url:
+    file: ./secrets/postgres-url
+  redis-url:
+    file: ./secrets/redis-url
+
+volumes:
+  pgdata:
+  caddy-data:

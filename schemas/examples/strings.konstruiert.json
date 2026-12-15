@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "language": "de",
+  "strings": {
+    "t:row.new": "Neu",
+    "t:facet.os": "Betriebssystem"
+  }
+}

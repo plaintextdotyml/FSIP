@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:keys",
+  "title": "Content keys (GET {me}/keys/{item})",
+  "description": "Keys for encrypted chunks of an item; DSSE envelope with role `entitlements`, type `application/vnd.fsip.keys+json`, bound to `aud`, `sub` and `cnf` like the entitlements head (spec §8). Only for accounts with `download`; keys for a future `release_at` only from that time on. The client stores them in the operating system's key store.",
+  "type": "object",
+  "properties": {
+    "aud": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+      "description": "Server ID (assumption: field as in the entitlements head)."
+    },
+    "sub": {
+      "type": "string",
+      "description": "User ID (assumption)."
+    },
+    "cnf": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/cnf",
+      "description": "Device binding; omitted with `api_key` (assumption)."
+    },
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "keys": {
+      "type": "array",
+      "description": "Keys.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "description": "Key ID as in `chunks[].key_id`.",
+            "minLength": 1
+          },
+          "key": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/aesKey"
+          }
+        },
+        "required": [
+          "key_id",
+          "key"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Expiry (assumption, optional)."
+    }
+  },
+  "required": [
+    "aud",
+    "sub",
+    "item",
+    "keys"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

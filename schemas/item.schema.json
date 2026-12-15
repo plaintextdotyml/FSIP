@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:item",
+  "title": "Product page (items/{hash}.json)",
+  "description": "Full entry of an item; signed with `targets` (spec §6). No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "kind": {
+      "description": "Content kind (spec §6).",
+      "anyOf": [
+        {
+          "enum": [
+            "app",
+            "package",
+            "document",
+            "collection",
+            "feed",
+            "media",
+            "course",
+            "link",
+            "server-directory"
+          ]
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+        }
+      ]
+    },
+    "name": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+    },
+    "summary": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+    },
+    "icon": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+      "description": "Icon asset."
+    },
+    "categories": {
+      "type": "array",
+      "description": "Category IDs.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Tags.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+      }
+    },
+    "facets": {
+      "type": "object",
+      "description": "Filter values: facet -> value or values.",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "updated": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "released": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "price_hint": {
+      "description": "Price information for the list (assumption: price object or text).",
+      "oneOf": [
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/price"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        }
+      ]
+    },
+    "rating_age": {
+      "type": "integer",
+      "description": "Minimum age for the list (assumption).",
+      "minimum": 0,
+      "maximum": 21
+    },
+    "access": {
+      "description": "Access to the item (spec §6).",
+      "enum": [
+        "free",
+        "login",
+        "entitlement",
+        "purchase"
+      ]
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Publisher."
+    },
+    "developer": {
+      "type": "string",
+      "description": "Developer."
+    },
+    "description": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks",
+      "description": "Description as blocks (spec §6)."
+    },
+    "media": {
+      "type": "array",
+      "description": "Images and videos.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/mediaItem"
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "description": "Platforms; MUST for `app` and `package`.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/platformTarget"
+      }
+    },
+    "requirements": {
+      "description": "System requirements (structure not defined; assumption: blocks or object).",
+      "oneOf": [
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "relations": {
+      "type": "object",
+      "description": "Relations to other content.",
+      "properties": {
+        "requires": {
+          "type": "array",
+          "description": "Relation `requires`.",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          }
+        },
+        "extends": {
+          "type": "array",
+          "description": "Relation `extends`.",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          },
+          "maxItems": 1
+        },
+        "conflicts": {
+          "type": "array",
+          "description": "Relation `conflicts`.",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          }
+        },
+        "addons": {
+          "type": "array",
+          "maxItems": 500,
+          "description": "Add-ons this base acknowledges (ordered); each MUST carry `extends` pointing to this base (change 2027-01-J1).",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          }
+        },
+        "companion_of": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "Extra for these items, usable on its own (change 2027-01-J1).",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          }
+        },
+        "related": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Editorial notes without technical effect (change 2027-01-J1).",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "age_rating": {
+      "description": "Age ratings (spec §10); single or list.",
+      "oneOf": [
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/ageRating"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/ageRating"
+          }
+        }
+      ]
+    },
+    "legal": {
+      "type": "object",
+      "description": "Different seller, license and details per item (spec §6, spec §10).",
+      "properties": {
+        "seller": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/seller"
+        },
+        "license": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        },
+        "license_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        },
+        "support_until": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+          "description": "Update commitment (spec §10)."
+        },
+        "sbom_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+          "description": "Software bill of materials (spec §10)."
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "attestations": {
+      "type": "array",
+      "description": "Attestations (spec §11).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/attestationRef"
+      }
+    },
+    "offers": {
+      "type": "array",
+      "description": "Offers (assumption, linking not specified).",
+      "items": {
+        "type": "string",
+        "description": "Offer ID for `{pub}/offers/{id}`."
+      }
+    },
+    "drm": {
+      "type": "object",
+      "description": "External DRM for `media` (spec §11).",
+      "properties": {
+        "system": {
+          "type": "string",
+          "description": "DRM system, e.g. `widevine`."
+        },
+        "license_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        },
+        "stream": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "e.g. `dash`, `hls`."
+            },
+            "url": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+            }
+          },
+          "required": [
+            "format",
+            "url"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "system"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+      "description": "Target for kind `link` (assumption)."
+    },
+    "external_purchase_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+      "description": "Purchase without an own backend: the client opens the address in the system browser; keys come via `license_wrapped_keys` in the release manifest (spec §8)."
+    },
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^([A-Z]{2}|EU|\\*)$"
+      },
+      "description": "Countries and groups in which the item is visible and available (change 2027-01-F)"
+    },
+    "markets_exclude": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+      },
+      "description": "Countries in which the item is never available (change 2027-01-I)"
+    },
+    "edition": {
+      "enum": [
+        "full",
+        "demo"
+      ],
+      "description": "Edition; `demo` for demos (change 2027-01-I)"
+    },
+    "demo_of": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId",
+      "description": "With `edition: demo`: the full product (change 2027-01-I)"
+    },
+    "contains": {
+      "type": "array",
+      "maxItems": 200,
+      "description": "Contained content for kind `collection` (change 2027-01-J1).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      }
+    },
+    "extends": {
+      "type": "array",
+      "description": "Like `relations.extends`, also in the catalog entry (change 2027-01-J1).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      }
+    },
+    "companion_of": {
+      "type": "array",
+      "description": "Like `relations.companion_of`, also in the catalog entry (change 2027-01-J1).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "summary",
+    "icon",
+    "access",
+    "publisher",
+    "developer",
+    "description"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "app",
+              "package"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "platforms",
+          "requirements"
+        ]
+      }
+    }
+  ]
+}

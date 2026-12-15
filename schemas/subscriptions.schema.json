@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:subscriptions",
+  "title": "Subscriptions (GET {me}/subscriptions)",
+  "description": "Active and ended subscriptions with the way to cancel (change 2027-01-I).",
+  "type": "object",
+  "properties": {
+    "subscriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "offer": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "canceled",
+              "ended",
+              "past_due"
+            ]
+          },
+          "current_period_end": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "next_charge": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+              },
+              "currency": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/currency"
+              },
+              "at": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+              }
+            },
+            "required": [
+              "amount",
+              "currency",
+              "at"
+            ]
+          },
+          "cancel": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "in_client",
+                  "url"
+                ]
+              },
+              "url": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "canceled_at": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "effective_at": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          }
+        },
+        "required": [
+          "id",
+          "offer",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "subscriptions"
+  ],
+  "additionalProperties": true
+}

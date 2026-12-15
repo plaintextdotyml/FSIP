@@ -1,0 +1,598 @@
+{
+  "fsip_profile": "country@1",
+  "code": "GB",
+  "name": {
+    "de": "Vereinigtes Königreich",
+    "en": "United Kingdom"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [],
+  "summary": {
+    "de": "Nah am EU-Stand von 2020, aber ohne DSA, EAA und Widerrufsschaltfläche. Eigene Mehrwertsteuer-Registrierung ab dem ersten Verkauf; Abo-Regeln des DMCC Act erst für Frühjahr 2027 angekündigt."
+  },
+  "languages": {
+    "required": [],
+    "level": "should",
+    "confidence": "sure",
+    "note": {
+      "de": "Keine Sprachpflicht für private Anbieter; praktisch Englisch."
+    },
+    "sources": [
+      "gb-ccr"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial",
+        "note": "geographic address"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered",
+        "note": "Companies House: Firma, Nummer, registered office, Landesteil"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=gb_vat]",
+        "level": "must",
+        "when": "has_vat_id"
+      },
+      {
+        "field": "legal.operator.supervisory_authority",
+        "level": "must",
+        "when": "regulated_activity"
+      },
+      {
+        "field": "legal.representatives[for=uk_gdpr]",
+        "level": "must",
+        "when": "controller_not_established_in_uk"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data"
+      }
+    ],
+    "sources": [
+      "gb-ecr"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "en": "Order with obligation to pay"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "en": "Subscribe with obligation to pay"
+      },
+      "get_free": {
+        "en": "Get for free"
+      },
+      "request_approval": {
+        "en": "Send for approval"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "label_alternatives": {
+      "en": [
+        "Pay now",
+        "Buy now"
+      ]
+    },
+    "pre_contract_info": [
+      "main_characteristics",
+      "seller_identity",
+      "total_price_incl_tax",
+      "duration_and_termination",
+      "functionality",
+      "compatibility",
+      "cancellation_right_or_loss"
+    ],
+    "order_confirmation": "durable_medium",
+    "price_must_include_mandatory_fees": true,
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "consent_text": {
+          "en": "I expressly agree that the download or stream starts immediately and I acknowledge that I will lose my right to cancel."
+        },
+        "basis": "reg. 37 CCR 2013"
+      },
+      "withdrawal_function": {
+        "level": "may",
+        "note": "keine gesetzliche Widerrufsschaltfläche; Muster-Formular genügt"
+      }
+    },
+    "confidence": "sure",
+    "sources": [
+      "gb-ccr",
+      "gb-cra",
+      "gb-dmcc"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "renewal_reminder": {
+      "level": "should"
+    },
+    "upcoming": {
+      "de": "DMCC Act 2024, Abo-Kapitel: vorvertragliche Angaben, Erinnerungen vor Verlängerung, 14 Tage Bedenkzeit nach Verlängerung von Testphasen und Verträgen ab 12 Monaten, einfache Kündigung. Start laut Regierung Frühjahr 2027, genaues Datum offen."
+    },
+    "confidence": "likely",
+    "sources": [
+      "gb-dmcc-subs",
+      "gb-dmcc"
+    ]
+  },
+  "tax": {
+    "name": {
+      "en": "VAT"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "en": "incl. VAT"
+    },
+    "standard_rate": "20",
+    "reduced_rates": {
+      "ebook": "0"
+    },
+    "place_of_supply": "customer_country",
+    "registration": {
+      "threshold": "keine Schwelle für Anbieter ohne Sitz im UK",
+      "note": "bei Verkauf über Plattform schuldet in der Regel die Plattform die Steuer"
+    },
+    "customer_location_evidence": {
+      "pieces": 2
+    },
+    "seller_tax_id": {
+      "scheme": "gb_vat",
+      "label": {
+        "en": "VAT number"
+      },
+      "pattern": "^GB[0-9]{9}([0-9]{3})?$"
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "gb-vat"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "PEGI",
+      "BBFC"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "PEGI": {
+        "levels": [
+          "3",
+          "7",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "advisory",
+        "note": "Für Datenträger sind PEGI 12/16/18 über den Video Recordings Act verbindlich (Games Rating Authority); für Downloads freiwillig"
+      },
+      "BBFC": {
+        "levels": [
+          "U",
+          "PG",
+          "12",
+          "15",
+          "18",
+          "R18"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "advisory",
+        "note": "online freiwillig"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 13,
+    "confidence": "likely",
+    "sources": [
+      "gb-vsc",
+      "pegi"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "UK GDPR",
+      "Data Protection Act 2018",
+      "Data (Use and Access) Act 2025",
+      "PECR reg. 6"
+    ],
+    "privacy_url": "must",
+    "telemetry": {
+      "consent": "opt_in",
+      "note": "DUAA 2025 lockert PECR für statistische Zwecke und Fehlerbehebung – Stand des Inkrafttretens prüfen; Opt-in bleibt die sichere Vorgabe"
+    },
+    "rights_links": [
+      "access",
+      "rectification",
+      "erasure",
+      "portability",
+      "objection",
+      "complaint_authority"
+    ],
+    "representative": "must_if_not_established",
+    "children": {
+      "consent_age": 13,
+      "code": "Children's Code (15 Standards) für Dienste, die wahrscheinlich von unter 18-Jährigen genutzt werden: datensparsame Voreinstellungen, Standort und Profiling aus, keine Nudges"
+    },
+    "confidence": "likely",
+    "sources": [
+      "gb-ico-code"
+    ]
+  },
+  "accessibility": {
+    "law": "Equality Act 2010 (angemessene Vorkehrungen)",
+    "statement": {
+      "level": "may"
+    },
+    "standard": "WCAG 2.2 AA (Praxis)",
+    "confidence": "likely",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "note": {
+      "de": "Online Safety Act 2023 erfasst Dienste mit Nutzerinhalten (user-to-user) und Suchdienste. Ein Store ohne Nutzerinhalte fällt nicht darunter; reine Kommentare und Bewertungen zu Inhalten des Anbieters sind ausgenommen (Sch. 1). Sobald Nutzer miteinander Inhalte teilen können (Foren, Chat, Mods, Workshop), gelten Risikobewertung, Meldewege und ggf. Altersprüfung. Anbieter pornografischer Inhalte brauchen wirksame Altersprüfung (Part 5)."
+    },
+    "confidence": "likely",
+    "sources": [
+      "gb-osa"
+    ]
+  },
+  "export_control": {
+    "note": {
+      "de": "Export Control Order 2008 (Kategorie 5 Teil 2 wie Wassenaar). Russland: Verbot, bestimmte Unternehmens- und Konstruktionssoftware Personen mit Russland-Bezug bereitzustellen, auch per Download oder SaaS (SI 2025/504); allgemein zugängliche Software ist ausgenommen."
+    },
+    "confidence": "likely",
+    "sources": [
+      "gb-sanctions-sw"
+    ]
+  },
+  "rules": [
+    {
+      "id": "gb.identity",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Name, geografische Anschrift, E-Mail, Registerangaben und VAT-Nummer anzeigen.",
+        "en": "Show name, geographic address, email, register details and VAT number."
+      },
+      "basis": "reg. 6 E-Commerce Regulations 2002; Companies (Trading Disclosures) Regulations 2015",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "gb-ecr"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you offer commercially in the UK, you need to show name, geographic address, email, company registration and VAT number.",
+        "learn_more": [
+          "gb-ecr"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "gb.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf „Order with obligation to pay“ oder gleich eindeutig.",
+        "en": "Order button “Order with obligation to pay” or equally clear."
+      },
+      "basis": "reg. 14(4) CCR 2013",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "gb-ccr"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in the UK, you need an order button that makes the obligation to pay clear (“Order with obligation to pay”).",
+        "learn_more": [
+          "gb-ccr"
+        ]
+      }
+    },
+    {
+      "id": "gb.price",
+      "area": "price",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Gesamtpreis inkl. VAT und aller Pflichtgebühren von Anfang an (kein Drip Pricing).",
+        "en": "Total price including VAT and all mandatory fees from the start (no drip pricing)."
+      },
+      "basis": "DMCC Act 2024 s. 230; CCR 2013 Sch. 2",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "gb-dmcc",
+        "gb-ccr"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in the UK, you need to show the total price with VAT and all mandatory fees from the start.",
+        "learn_more": [
+          "gb-dmcc",
+          "gb-ccr"
+        ]
+      }
+    },
+    {
+      "id": "gb.waiver",
+      "area": "withdrawal",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Zustimmung und Kenntnisnahme vor sofortigem Download; Bestätigung auf dauerhaftem Datenträger.",
+        "en": "Consent and acknowledgement before an immediate download; confirmation on a durable medium."
+      },
+      "basis": "reg. 37 CCR 2013",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "gb-ccr"
+      ],
+      "when": "digital_content_immediate",
+      "hint": {
+        "en": "If you start a download in the UK before the cancellation period ends, you need the customer’s consent and acknowledgement, confirmed on a durable medium.",
+        "learn_more": [
+          "gb-ccr"
+        ]
+      }
+    },
+    {
+      "id": "gb.children",
+      "area": "privacy",
+      "level": "should",
+      "actor": "client+operator",
+      "text": {
+        "de": "Datensparsame Voreinstellungen, wenn Minderjährige den Store wahrscheinlich nutzen.",
+        "en": "Privacy-friendly defaults if minors are likely to use the store."
+      },
+      "basis": "Children's Code (DPA 2018 s. 123)",
+      "confidence": "likely",
+      "client_action": "none",
+      "sources": [
+        "gb-ico-code"
+      ],
+      "hint": {
+        "en": "If you run a store that children in the UK are likely to use, you should keep privacy-friendly defaults.",
+        "learn_more": [
+          "gb-ico-code"
+        ]
+      }
+    },
+    {
+      "id": "gb.feedback.osa",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "unclear",
+      "client_action": "none",
+      "when": "feedback_user_replies_or_third_party_publishers",
+      "basis": "Online Safety Act 2023",
+      "text": {
+        "de": "Antworten zwischen Nutzern oder Kommentare zu Inhalten Dritter können unter den Online Safety Act fallen.",
+        "en": "Replies between users or comments on third-party items may fall under the Online Safety Act."
+      },
+      "sources": [
+        "gb-osa"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let users in the UK reply to each other or comment on other publishers’ items, check whether the Online Safety Act applies to you.",
+        "learn_more": [
+          "gb-osa"
+        ]
+      }
+    },
+    {
+      "id": "gb.feedback.exempt",
+      "area": "reports",
+      "level": "may",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "feedback_text_and_not_feedback_user_replies",
+      "basis": "Online Safety Act 2023, Schedule 1 para. 4",
+      "text": {
+        "de": "Nur Rezensionen und Kommentare zu eigenen Inhalten: Ausnahme „limited functionality“ prüfen.",
+        "en": "Only reviews and comments on own content: check the limited-functionality exemption."
+      },
+      "sources": [
+        "gb-osa"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let users in the UK only review or comment on your own content, check whether the limited-functionality exemption of the Online Safety Act covers you.",
+        "learn_more": [
+          "gb-osa"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "gb.q.vat",
+      "ask": {
+        "de": "UK-VAT-Nummer vorhanden oder verkauft ein Merchant of Record?",
+        "en": "Do you have a UK VAT number, or does a merchant of record sell?"
+      },
+      "fields": [
+        "legal.operator.tax_ids"
+      ]
+    },
+    {
+      "id": "gb.q.ugc",
+      "ask": {
+        "de": "Können Nutzer Inhalte für andere Nutzer einstellen (Forum, Chat, Mods)? Dann Online Safety Act prüfen.",
+        "en": "Can users post content for other users (forum, chat, mods)? Then check the Online Safety Act."
+      },
+      "sets": "user_to_user"
+    },
+    {
+      "id": "gb.q.rep",
+      "ask": {
+        "de": "Kein Sitz im UK: Vertreter nach Art. 27 UK GDPR?",
+        "en": "Not established in the UK: a representative under Art. 27 UK GDPR?"
+      },
+      "fields": [
+        "legal.representatives"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gb-ccr",
+      "title": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, reg. 13, 14, 16, 37, Sch. 2",
+      "url": "https://www.legislation.gov.uk/uksi/2013/3134",
+      "checked": false,
+      "official": true,
+      "publisher": "legislation.gov.uk",
+      "lang": "en"
+    },
+    {
+      "id": "gb-ecr",
+      "title": "Electronic Commerce (EC Directive) Regulations 2002, reg. 6, 9, 11",
+      "url": "https://www.legislation.gov.uk/uksi/2002/2013",
+      "checked": false,
+      "official": true,
+      "publisher": "legislation.gov.uk",
+      "lang": "en"
+    },
+    {
+      "id": "gb-cra",
+      "title": "Consumer Rights Act 2015, Part 1 Ch. 3 (digital content)",
+      "url": "https://www.legislation.gov.uk/ukpga/2015/15",
+      "checked": false,
+      "official": true,
+      "publisher": "legislation.gov.uk",
+      "lang": "en"
+    },
+    {
+      "id": "gb-dmcc",
+      "title": "Digital Markets, Competition and Consumers Act 2024, Part 4",
+      "url": "https://www.legislation.gov.uk/ukpga/2024/13",
+      "checked": false,
+      "official": true,
+      "publisher": "legislation.gov.uk",
+      "lang": "en"
+    },
+    {
+      "id": "gb-dmcc-subs",
+      "title": "Lewis Silkin, Subscriptions regime delayed again to spring 2027 (02.04.2026)",
+      "url": "https://www.lewissilkin.com/insights/2026/04/02/consumer-law-update-subscriptions-regime-delayed-again-to-spring-2027-102mops",
+      "checked": true,
+      "official": false,
+      "publisher": "lewissilkin.com",
+      "lang": "en"
+    },
+    {
+      "id": "gb-vat",
+      "title": "HMRC, VAT rules for supplies of digital services to consumers",
+      "url": "https://www.gov.uk/guidance/the-vat-rules-if-you-supply-digital-services-to-private-consumers",
+      "checked": false,
+      "official": true,
+      "publisher": "GOV.UK",
+      "lang": "en"
+    },
+    {
+      "id": "gb-vsc",
+      "title": "Games Rating Authority (VSC) / BBFC",
+      "url": "https://gamesratingauthority.org.uk/",
+      "checked": false,
+      "official": false,
+      "publisher": "gamesratingauthority.org.uk",
+      "lang": "en"
+    },
+    {
+      "id": "pegi",
+      "title": "PEGI, Alterskennzeichen 3/7/12/16/18",
+      "url": "https://pegi.info/",
+      "checked": false,
+      "official": false,
+      "publisher": "pegi.info",
+      "lang": "en"
+    },
+    {
+      "id": "gb-ico-code",
+      "title": "ICO, Age appropriate design code (Children's Code)",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/",
+      "checked": false,
+      "official": true,
+      "publisher": "ICO",
+      "lang": "en"
+    },
+    {
+      "id": "gb-osa",
+      "title": "Online Safety Act 2023 (u. a. Sch. 1 Ausnahmen, Part 5)",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/50",
+      "checked": false,
+      "official": true,
+      "publisher": "legislation.gov.uk",
+      "lang": "en"
+    },
+    {
+      "id": "gb-sanctions-sw",
+      "title": "GOV.UK, Complying with sectoral software sanctions (SI 2025/504, Russia Regulations 2019 Sch. 3IA)",
+      "url": "https://www.gov.uk/government/publications/complying-with-sectoral-software-sanctions/complying-with-sectoral-software-sanctions",
+      "checked": true,
+      "official": true,
+      "publisher": "GOV.UK",
+      "lang": "en"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:entitlements",
+  "title": "Entitlements head (GET {me}/entitlements)",
+  "description": "Small head as a DSSE envelope, role `entitlements` (spec §8). The list is hash-bound at `{me}/entitlements/items/{hash}` (schema `entitlements-items`). The client MUST reject heads with a foreign `aud`, foreign `sub`, foreign key or lower `revision`.",
+  "type": "object",
+  "properties": {
+    "aud": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+      "description": "Server ID."
+    },
+    "sub": {
+      "type": "string",
+      "description": "User ID."
+    },
+    "cnf": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/cnf",
+      "description": "Binding to the device key: `jkt` with DPoP, `x5t#S256` with `mtls`; omitted with `api_key` (spec §8)."
+    },
+    "revision": {
+      "type": "integer",
+      "description": "Increases with every change; the client MUST reject lower values than the stored one (spec §8).",
+      "minimum": 0
+    },
+    "issued_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "After this the client fetches a new head."
+    },
+    "offline_until": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Validity without network, measured against the secured time (spec §4); if missing, `expires` applies."
+    },
+    "items_hash": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+      "description": "Hash of the list at `{me}/entitlements/items/{hash}`."
+    },
+    "rollout_seed": {
+      "type": "string",
+      "description": "Seed for the rollout assignment (spec §7).",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "aud",
+    "sub",
+    "revision",
+    "expires",
+    "items_hash"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "items"
+    ],
+    "description": "The list is not in the head (spec §8)."
+  }
+}

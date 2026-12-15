@@ -1,0 +1,14 @@
+{
+  "aud": "sha256:4e9ad5ff532e171da475f6b468c4a8e5c8121ed94c6584d66452dc80a816dba6",
+  "sub": "a8f3c2",
+  "cnf": {
+    "jkt": "0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I"
+  },
+  "item": "de.firma.tool",
+  "keys": [
+    {
+      "key_id": "k3",
+      "key": "a2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2s="
+    }
+  ]
+}

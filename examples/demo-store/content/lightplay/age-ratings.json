@@ -1,0 +1,25 @@
+[
+  {
+    "system": "USK",
+    "regions": ["DE"],
+    "content_kind": "game",
+    "type": "min_age",
+    "value": "12",
+    "min_age": 12,
+    "binding": "legal",
+    "descriptors": ["usk:fantasy_violence", "usk:pressure_to_act"],
+    "interactive_elements": ["usk:in_game_purchases", "usk:chats"],
+    "source": {"method": "authority", "certificate": "EXAMPLE-0000 (not a real rating)", "issued": "2026-11-02"},
+    "label": {"text": {"de": "USK ab 12 Jahren (Beispiel)", "en": "USK 12 (example)"}}
+  },
+  {
+    "system": "x-fsip-self",
+    "regions": ["*"],
+    "type": "min_age",
+    "value": "12",
+    "min_age": 12,
+    "binding": "advisory",
+    "source": {"method": "self"},
+    "label": {"text": {"de": "Selbsteinstufung ab 12", "en": "Self-rating 12+"}}
+  }
+]

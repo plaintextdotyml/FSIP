@@ -1,0 +1,27 @@
+{
+  "id": "game-std",
+  "item": "de.indie.game",
+  "name": "Standard-Edition",
+  "price": {
+    "amount": "19.99",
+    "currency": "EUR",
+    "price_type": "gross"
+  },
+  "tax_note": {
+    "de": "inkl. 19 % USt."
+  },
+  "seller": {
+    "name": "Indie Studio UG",
+    "address": "Weg 2, 54321 Stadt, DE",
+    "email": "shop@indie.de",
+    "role": "merchant"
+  },
+  "consumer": true,
+  "legal": [
+    {
+      "type": "link",
+      "url": "https://indie.de/agb",
+      "text": "AGB"
+    }
+  ]
+}

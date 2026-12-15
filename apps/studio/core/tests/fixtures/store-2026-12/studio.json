@@ -1,0 +1,12 @@
+{
+  "server": {
+    "url": "http://127.0.0.1:40795/fsip-admin",
+    "instance": "900da3828d06d70a1f88a6c19669d11d",
+    "key_id": "3cf84937ed831cebf3e0a9c10785d79f3d9621a8662707c2b7cfb7b198d27f8e",
+    "device": "Mac"
+  },
+  "audit_head": null,
+  "business": false,
+  "default_markets": [],
+  "ssh": null
+}

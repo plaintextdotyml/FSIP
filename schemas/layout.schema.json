@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:layout",
+  "title": "Layout (layout/{hash}.json)",
+  "description": "Start page layout with tabs and blocks; signed with `targets` (spec §6). No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "style": {
+      "type": "object",
+      "description": "Design: only `accent`, `logo`, `hero_image` (name `style` assumed).",
+      "properties": {
+        "accent": {
+          "type": "string",
+          "description": "Accent color as #RRGGBB.",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "logo": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+        },
+        "hero_image": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": false
+    },
+    "tabs": {
+      "type": "array",
+      "description": "Tabs.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Tab ID."
+          },
+          "title": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "blocks": {
+            "type": "array",
+            "description": "Blocks.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "description": "Block.",
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "hero",
+                        "featured",
+                        "row",
+                        "grid",
+                        "list",
+                        "category_tiles",
+                        "search",
+                        "text",
+                        "notice"
+                      ]
+                    },
+                    {
+                      "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+                    }
+                  ]
+                },
+                "title": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                },
+                "source": {
+                  "type": "object",
+                  "description": "Source of a block (spec §6). Exactly one of `ids`, `query`, `facet`, `personal`.",
+                  "properties": {
+                    "ids": {
+                      "type": "array",
+                      "description": "Fixed list.",
+                      "items": {
+                        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+                      }
+                    },
+                    "query": {
+                      "type": "object",
+                      "description": "Filter, sort, count; resolved via `GET {pub}/search` with the same parameters (spec §6).",
+                      "properties": {
+                        "filter": {
+                          "$ref": "urn:fsip:schema:2027-01:common#/$defs/filter"
+                        },
+                        "sort": {
+                          "$ref": "urn:fsip:schema:2027-01:common#/$defs/sortKey"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "description": "Count, at most 100.",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "patternProperties": {
+                        "^x-[a-z0-9]+-": {
+                          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "facet": {
+                      "type": "string",
+                      "description": "All values of this facet."
+                    },
+                    "personal": {
+                      "type": "string",
+                      "description": "Feed ID from `{me}/feeds` (only with profile `feeds`)."
+                    }
+                  },
+                  "minProperties": 1,
+                  "maxProperties": 1,
+                  "additionalProperties": false
+                },
+                "text": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/inlineText"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "patternProperties": {
+                "^x-[a-z0-9]+-": {
+                  "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "blocks"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "start": {
+      "type": "object",
+      "description": "Start view: product page of an item or a tab (change 2027-01-J1).",
+      "required": [
+        "to",
+        "id"
+      ],
+      "properties": {
+        "to": {
+          "enum": [
+            "item",
+            "tab"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "tabs"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  }
+}

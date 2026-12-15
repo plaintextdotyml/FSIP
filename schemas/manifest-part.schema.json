@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:manifest-part",
+  "title": "Release manifest, part (manifests/{hash}.json)",
+  "description": "Unsigned part of a release manifest: bound only via its hash in the head, without `seq` and signature (spec §7). All files of a part are in the same bucket (first byte of SHA-256(path); checked by `validate.py`). At most 16 MiB.",
+  "type": "object",
+  "properties": {
+    "files": {
+      "type": "array",
+      "description": "Files and symbolic links.",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "path"
+        ],
+        "properties": {
+          "type": {
+            "description": "Entry type.",
+            "enum": [
+              "file",
+              "symlink"
+            ]
+          },
+          "path": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          },
+          "component": {
+            "type": "string",
+            "description": "Component (missing = base part) (change 2027-01-J1)."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "file"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "exec": {
+                  "type": "boolean"
+                },
+                "chunks": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "urn:fsip:schema:2027-01:common#/$defs/chunk"
+                  },
+                  "description": "Chunks in order; position from the sizes before."
+                }
+              },
+              "required": [
+                "size",
+                "chunks"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "symlink"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "target": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+                }
+              },
+              "required": [
+                "target"
+              ]
+            }
+          }
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": true
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "files"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "seq"
+        ]
+      },
+      {
+        "required": [
+          "signatures"
+        ]
+      },
+      {
+        "required": [
+          "payload"
+        ]
+      }
+    ],
+    "description": "Parts carry neither `seq` nor a signature (spec §7)."
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "type",
+        "path"
+      ],
+      "properties": {
+        "type": {
+          "description": "Entry type.",
+          "enum": [
+            "file",
+            "symlink"
+          ]
+        },
+        "path": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "file"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "exec": {
+                "type": "boolean"
+              },
+              "chunks": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/chunk"
+                },
+                "description": "Chunks in order; position from the sizes before."
+              }
+            },
+            "required": [
+              "size",
+              "chunks"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "symlink"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": true
+      },
+      "additionalProperties": true
+    }
+  }
+}

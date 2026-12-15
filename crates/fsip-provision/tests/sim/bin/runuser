@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake runuser -u USER -- CMD...: runs CMD as the current user.
+shift 2
+[ "$1" = "--" ] && shift
+exec "$@"

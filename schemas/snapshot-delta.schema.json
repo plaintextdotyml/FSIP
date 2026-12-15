@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:snapshot-delta",
+  "title": "Snapshot-Delta (snapshot-delta/{hash}.json)",
+  "description": "Changes between two snapshot versions; the hash is in `prev.delta` of the signed root (spec §6). `to` MUST be greater than `from` (checked by `validate.py`).",
+  "type": "object",
+  "properties": {
+    "from": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "to": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "files": {
+      "type": "object",
+      "description": "Logical name -> new entry; `null` = removed.",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/logicalName"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "from",
+    "to",
+    "files"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

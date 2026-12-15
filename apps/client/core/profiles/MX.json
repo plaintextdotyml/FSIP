@@ -1,0 +1,496 @@
+{
+  "fsip_profile": "country@1",
+  "code": "MX",
+  "name": {
+    "de": "Mexiko",
+    "es": "México",
+    "en": "Mexico"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [],
+  "summary": {
+    "de": "Spanisch und Gesamtpreis in Pesos, IVA 16 % mit SAT-Registrierung auch für Auslandsanbieter, Datenschutzhinweis (aviso de privacidad) nach dem Gesetz von 2025. Altersklassen A/B/B15/C/D gelten verbindlich nur für Datenträger."
+  },
+  "languages": {
+    "required": [
+      "es"
+    ],
+    "level": "must",
+    "confidence": "likely",
+    "note": {
+      "de": "Informationen, Werbung und Vertragsbedingungen auf Spanisch, Preise in Landeswährung (Art. 32, 34, 85 LFPC)."
+    },
+    "sources": [
+      "mx-lfpc"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "physische Anschrift"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "should",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=mx_rfc]",
+        "level": "must",
+        "when": "sells_digital_services_to_mx"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data",
+        "note": "aviso de privacidad (integral)"
+      },
+      {
+        "field": "legal.terms_url",
+        "level": "must",
+        "when": "sells_to_consumers"
+      }
+    ],
+    "sources": [
+      "mx-lfpc",
+      "mx-liva",
+      "mx-lfpdppp"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "es": "Confirmar pedido y pagar"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "es": "Suscribirse y pagar"
+      },
+      "get_free": {
+        "es": "Obtener gratis"
+      },
+      "request_approval": {
+        "es": "Enviar para aprobación"
+      }
+    },
+    "label_statutory": false,
+    "pre_contract_info": [
+      "seller_identity_and_contacts",
+      "description",
+      "total_price_incl_tax",
+      "additional_charges",
+      "payment_methods",
+      "delivery",
+      "terms",
+      "return_and_cancellation"
+    ],
+    "withdrawal": {
+      "right": "unclear",
+      "period_business_days": 5,
+      "note": "Art. 56 LFPC gibt bei Fernabsatz fünf Werktage zum Rücktritt; Anwendung auf sofort gelieferte digitale Inhalte ist nicht geklärt"
+    },
+    "confidence": "likely",
+    "sources": [
+      "mx-lfpc"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "renewal_reminder": {
+      "level": "should"
+    },
+    "note": {
+      "de": "Reformen der LFPC zu automatischen Verlängerungen (Vorab-Hinweis, einfache Kündigung) waren 2025 im Gesetzgebungsverfahren; Stand nicht geprüft."
+    },
+    "confidence": "unclear",
+    "sources": [
+      "mx-lfpc"
+    ]
+  },
+  "tax": {
+    "name": {
+      "es": "IVA"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "es": "IVA incluido"
+    },
+    "tax_shown_separately": true,
+    "standard_rate": "16",
+    "registration": {
+      "threshold": "keine; ausländische Anbieter digitaler Dienste registrieren sich beim SAT (RFC)",
+      "note": "bei Nichtregistrierung kann der Zugang gesperrt werden (Art. 18-H BIS LIVA)"
+    },
+    "seller_tax_id": {
+      "scheme": "mx_rfc",
+      "label": {
+        "es": "RFC"
+      }
+    },
+    "currency": "MXN",
+    "note": {
+      "de": "IVA mit dem Preis und zugleich ausdrücklich gesondert ausweisen. Die 2025 beschlossene Sondersteuer (IEPS 8 %) auf gewalthaltige Videospiele wird 2026 per Dekret nicht erhoben; Lage für 2027 offen."
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "mx-liva",
+      "mx-ieps"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "MX-SEGOB",
+      "ESRB"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "MX-SEGOB": {
+        "levels": [
+          "A",
+          "B",
+          "B15",
+          "C",
+          "D"
+        ],
+        "min_ages": {
+          "A": 0,
+          "B": 12,
+          "B15": 15,
+          "C": 18,
+          "D": 18
+        },
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "legal",
+        "note": "verpflichtet sind Händler und Vermieter von Spielen auf Datenträgern; digitale Stores sind definiert, aber nicht ausdrücklich verpflichtet"
+      },
+      "ESRB": {
+        "levels": [
+          "E",
+          "E10+",
+          "T",
+          "M",
+          "AO",
+          "RP"
+        ],
+        "content_kinds": [
+          "game",
+          "app"
+        ],
+        "binding": "advisory"
+      },
+      "MX-RTC": {
+        "levels": [
+          "AA",
+          "A",
+          "B",
+          "B15",
+          "C",
+          "D"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": null,
+    "confidence": "likely",
+    "sources": [
+      "mx-games",
+      "us-esrb"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "LFPDPPP (2025)"
+    ],
+    "privacy_url": "must",
+    "authority": "Secretaría Anticorrupción y Buen Gobierno (INAI aufgelöst)",
+    "notice": {
+      "simplified_at_collection": true,
+      "must_list": [
+        "controller_identity_and_address",
+        "data_categories",
+        "sensitive_data_flag",
+        "purposes_needing_consent",
+        "how_to_limit_use",
+        "where_full_notice_is"
+      ]
+    },
+    "telemetry": {
+      "consent": "opt_in"
+    },
+    "rights_links": [
+      "access",
+      "rectification",
+      "cancellation",
+      "opposition"
+    ],
+    "rights_name": "ARCO",
+    "children": {
+      "note": "kein festes Einwilligungsalter; Zustimmung nach den Regeln der gesetzlichen Vertretung"
+    },
+    "confidence": "likely",
+    "sources": [
+      "mx-lfpdppp",
+      "mx-lfpdppp-hl"
+    ]
+  },
+  "accessibility": {
+    "law": "keine besondere Pflicht für private Online-Shops bekannt",
+    "statement": {
+      "level": "may"
+    },
+    "confidence": "unclear",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "confidence": "likely",
+    "sources": []
+  },
+  "rules": [
+    {
+      "id": "mx.identity",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Vor dem Kauf Anschrift, Telefon und weitere Kontaktwege für Reklamationen nennen.",
+        "en": "Before the purchase, give the address, phone and other ways to make complaints."
+      },
+      "basis": "art. 76 bis fr. III LFPC",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "mx-lfpc"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.phone"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Mexico, you need to give your address, phone and ways to complain before the purchase.",
+        "learn_more": [
+          "mx-lfpc"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "mx.price",
+      "area": "price",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Gesamtpreis einschließlich Steuern und aller Kosten, in Pesos.",
+        "en": "Total price including taxes and all costs, in pesos."
+      },
+      "basis": "art. 7 bis, 34 LFPC",
+      "confidence": "likely",
+      "client_action": "block_purchase",
+      "sources": [
+        "mx-lfpc"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in Mexico, you need the total price in pesos including taxes and all costs.",
+        "learn_more": [
+          "mx-lfpc"
+        ]
+      }
+    },
+    {
+      "id": "mx.iva",
+      "area": "tax",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "IVA ausdrücklich gesondert neben dem Preis ausweisen; Beleg auf Wunsch.",
+        "en": "Show IVA separately next to the price; a receipt on request."
+      },
+      "basis": "art. 18-D LIVA",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "mx-liva"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell to consumers in Mexico, you need to show IVA separately next to the price and give a receipt on request.",
+        "learn_more": [
+          "mx-liva"
+        ]
+      }
+    },
+    {
+      "id": "mx.language",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Angebot und Bedingungen auf Spanisch.",
+        "en": "Offer and terms in Spanish."
+      },
+      "basis": "art. 32, 34, 85 LFPC",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "mx-lfpc"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Mexico, you need the offer and the terms in Spanish.",
+        "learn_more": [
+          "mx-lfpc"
+        ]
+      }
+    },
+    {
+      "id": "mx.privacy",
+      "area": "privacy",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Aviso de privacidad bei der Erhebung bereitstellen; ARCO-Rechte ermöglichen.",
+        "en": "Provide the aviso de privacidad at collection; enable ARCO rights."
+      },
+      "basis": "LFPDPPP 2025",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "mx-lfpdppp"
+      ],
+      "when": "processes_personal_data",
+      "fields": [
+        "legal.privacy_url",
+        "legal.privacy_requests_url"
+      ],
+      "hint": {
+        "en": "If you process personal data of people in Mexico, you need a privacy notice at collection and a way to exercise ARCO rights.",
+        "learn_more": [
+          "mx-lfpdppp"
+        ],
+        "go": "legal.privacy_url"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "mx.q.rfc",
+      "ask": {
+        "de": "Beim SAT für digitale Dienste registriert (RFC) oder Merchant of Record?",
+        "en": "Registered with the SAT for digital services (RFC), or a merchant of record?"
+      },
+      "fields": [
+        "legal.operator.tax_ids"
+      ]
+    },
+    {
+      "id": "mx.q.mxn",
+      "ask": {
+        "de": "Preise in MXN hinterlegt?",
+        "en": "Prices set in MXN?"
+      },
+      "sets": "prices_mxn"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mx-lfpc",
+      "title": "Ley Federal de Protección al Consumidor, art. 7 bis, 32, 34, 56, 76 bis, 76 bis 1",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+      "checked": false,
+      "official": true,
+      "publisher": "Cámara de Diputados",
+      "lang": "es"
+    },
+    {
+      "id": "mx-liva",
+      "title": "Ley del IVA, art. 18-B a 18-M (servicios digitales, desde 01.06.2020)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+      "checked": false,
+      "official": true,
+      "publisher": "Cámara de Diputados",
+      "lang": "es"
+    },
+    {
+      "id": "mx-lfpdppp",
+      "title": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20.03.2025)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+      "checked": false,
+      "official": true,
+      "publisher": "Cámara de Diputados",
+      "lang": "es"
+    },
+    {
+      "id": "mx-ieps",
+      "title": "Expansión, Sheinbaum cancela impuesto a videojuegos violentos (23.12.2025)",
+      "url": "https://politica.expansion.mx/presidencia/2025/12/23/sheinbaum-cancela-impuesto-videojuegos-violentos",
+      "checked": false,
+      "official": false,
+      "publisher": "politica.expansion.mx",
+      "lang": "es"
+    },
+    {
+      "id": "mx-games",
+      "title": "Lineamientos Generales del Sistema Mexicano de Equivalencias de Clasificación de Contenidos de Videojuegos (DOF 27.11.2020)",
+      "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5606047",
+      "checked": true,
+      "official": true,
+      "publisher": "Diario Oficial de la Federación",
+      "lang": "es"
+    },
+    {
+      "id": "us-esrb",
+      "title": "ESRB Ratings Guide",
+      "url": "https://www.esrb.org/ratings-guide/",
+      "checked": false,
+      "official": false,
+      "publisher": "esrb.org",
+      "lang": "en"
+    },
+    {
+      "id": "mx-lfpdppp-hl",
+      "title": "Hogan Lovells, Mexico's new federal data protection law",
+      "url": "https://www.hlc.com/es/publications/mexicos-new-federal-data-protection-law-what-it-means-for-companies",
+      "checked": true,
+      "official": false,
+      "publisher": "hlc.com",
+      "lang": "en"
+    }
+  ]
+}

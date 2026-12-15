@@ -1,0 +1,62 @@
+{
+  "look": 1,
+  "name": "Kino",
+  "schemes": ["dark"],
+  "assets": {
+    "marquee": {"kind": "image", "decorative": true},
+    "curtain": {"kind": "vector", "decorative": true}
+  },
+  "palette": {
+    "bg": "#0c0a09", "surface": "#171412", "surface_2": "#211c19", "text": "#f7f1e6", "text_muted": "#b3a993",
+    "line": "#2f2924", "accent": "#e8b341", "accent_2": "#9e2230", "c1": "#3a0d13", "c2": "#5c1520", "c3": "#2a1d0c"
+  },
+  "type": {
+    "display": {"font": "lib:bebas_neue", "weight": 400, "tracking": 0.03, "size": 104, "leading": 0.9},
+    "heading": {"font": "lib:bebas_neue", "weight": 400, "tracking": 0.06, "size": 30},
+    "text": {"font": "lib:inter", "weight": 400},
+    "scale": "poster"
+  },
+  "shape": {"radius": {"s": 4, "m": 8, "l": 12, "xl": 16},
+            "shadows": {"deep": [{"y": 18, "blur": 40, "color": "#000000", "alpha": 0.5}],
+                        "gold": [{"blur": 24, "color": "accent", "alpha": 0.25}]}},
+  "density": "regular",
+  "surfaces": {
+    "page": {"fills": [{"color": "bg"},
+                       {"gradient": "radial", "at": [0.5, 0.0], "radius": 0.8, "stops": [{"at": 0, "color": "c3", "alpha": 0.9}, {"at": 1, "color": "c3", "alpha": 0}]}],
+             "width": "wide",
+             "layers": [{"kind": "fx", "fx": "grain", "z": "front", "params": {"intensity": 0.5, "alpha": 0.18, "animate": true}, "fallback": "none"}]},
+    "masthead": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#1a0b0d"}, {"at": 1, "color": "#0c0a09"}]},
+                           {"gradient": "radial", "at": [0.5, 0.0], "radius": 0.75, "stops": [{"at": 0, "color": "#5a3a12", "alpha": 0.8}, {"at": 1, "color": "#5a3a12", "alpha": 0}]}],
+                 "radius": "l", "min_height": 380, "padding": "xl",
+                 "layers": [
+                   {"kind": "fx", "fx": "light_rays", "params": {"colors": ["#ffd27a", "#ffefc9"], "angle": 180, "spread": 0.35, "intensity": 0.4, "alpha": 0.3, "speed": 0.15, "seed": 3}, "fallback": "none"},
+                   {"kind": "vector", "asset": "curtain", "anchor": [0, 0], "offset": [0, 0], "size": {"w": 230}, "narrow": "scale"},
+                   {"kind": "vector", "asset": "curtain", "anchor": [1, 0], "offset": [0, 0], "size": {"w": 230}, "flip": "x", "narrow": "scale"}
+                 ]},
+    "hero": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#1c1714"}, {"at": 1, "color": "#120f0d"}]},
+                       {"slice": "marquee", "insets": [18, 18, 18, 18], "repeat": "round", "center": "none", "scale": 1.5}],
+             "radius": "none", "padding": "xl", "shadow": "deep"},
+    "panel": {"fills": [{"color": "surface"}], "radius": "m", "border": {"color": "line", "width": 1}},
+    "product_header": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#24100f"}, {"at": 1, "color": "#0e0b0a"}]},
+                                 {"slice": "marquee", "insets": [18, 18, 18, 18], "repeat": "round", "center": "none", "scale": 1}],
+                       "radius": "none", "shadow": "deep"}
+  },
+  "tiles": {"default": {"variant": "card", "aspect": "16:9", "radius": "m",
+                        "surface": {"fills": [{"color": "surface"}], "border": {"color": "line", "width": 1}},
+                        "shadow": "deep", "hover": "zoom_art", "name": "below"}},
+  "buttons": {
+    "primary": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#f6d27a"}, {"at": 1, "color": "#d79d2c"}]}],
+                "mask": "ticket", "case": "upper", "tracking": 0.12, "min_height": 44, "padding": 28, "text": "#1b1205", "motion": "sink",
+                "glow": {"color": "accent", "size": 12, "alpha": 0.3},
+                "hover": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#ffe09a"}, {"at": 1, "color": "#e6ab38"}]}],
+                          "glow": {"color": "accent", "size": 20, "alpha": 0.55}}},
+    "secondary": {"border": {"color": "accent", "width": 1, "alpha": 1}, "mask": "rect", "case": "upper", "tracking": 0.1, "text": "#f3d58f",
+                  "hover": {"fills": [{"color": "accent", "alpha": 0.12}]}},
+    "link": {"fills": [{"color": "accent", "alpha": 0.1}], "mask": "rect", "case": "upper", "tracking": 0.1, "text": "#f3d58f", "padding": 16,
+             "hover": {"fills": [{"color": "accent", "alpha": 0.2}]}}
+  },
+  "motions": {},
+  "styles": {},
+  "product": {"header": {"arrange": "art_right", "title": "text", "backdrop": "none"}},
+  "motion_level": "full"
+}

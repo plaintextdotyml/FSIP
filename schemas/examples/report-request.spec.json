@@ -1,0 +1,11 @@
+{
+  "item": "de.indie.game",
+  "reason": "copyright",
+  "explanation": "Enthaelt meine Grafiken.",
+  "location": "description",
+  "reporter": {
+    "name": "Max Muster",
+    "email": "max@example.org"
+  },
+  "good_faith": true
+}

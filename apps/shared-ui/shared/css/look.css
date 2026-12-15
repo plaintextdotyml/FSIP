@@ -1,0 +1,890 @@
+/* Store designs (look@1): the frame bar and the stage. The frame belongs to the client
+   and is never styled by a store; the stage takes the values of the resolved look
+   only through --lk-* variables and data attributes from fixed lists (look/look.js).
+   Fixed stacking order (draft 5.3): page fills and layers (-1), surface fills and
+   layers (-1, in document order), content (0), front effects (5), guard elements on
+   their plates and the focus ring (6, 7). */
+
+@font-face { font-family: "Look Fraunces"; src: url("../fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Look Fraunces"; src: url("../fonts/Fraunces-Italic-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Look Space Grotesk"; src: url("../fonts/SpaceGrotesk-Variable.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Look Bebas Neue"; src: url("../fonts/BebasNeue-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Look Nunito"; src: url("../fonts/Nunito-Variable.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Look Pixelify"; src: url("../fonts/PixelifySans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* ------------------------------------------------------------- frame bar */
+
+.page-frame {
+  max-width: none;
+  padding: 0;
+}
+
+/* Sub-pages of a store (provider and legal, purchases, news): same bar, normal page body. */
+.page-sub > :not(.framebar-slot) {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--s-10);
+}
+
+.page-sub > .framebar-slot + * {
+  padding-top: var(--s-8);
+}
+
+.page-sub > :last-child {
+  padding-bottom: var(--s-16);
+}
+
+.framebar-slot {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.framebar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-2) var(--s-10);
+  border-bottom: var(--line) solid var(--c-line);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+}
+
+.framebar-id {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  flex: 1;
+}
+
+.framebar-name {
+  overflow: hidden;
+  font-size: var(--t-l);
+  line-height: var(--lh-l);
+  font-weight: var(--w-strong);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fprint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.fprint svg {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.framebar-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.framebar .store-search {
+  width: 220px;
+}
+
+.motion-toggle[aria-pressed="true"] {
+  color: var(--c-text);
+  background: var(--c-hover);
+}
+
+/* The stage starts 8 px below the frame bar, on the client's background (draft 5.1 No. 4). */
+.stage-wrap {
+  padding-top: var(--s-2);
+  background: var(--c-bg);
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.stage {
+  --lk-family-inter: var(--font);
+  --lk-family-atkinson-mono: var(--font-mono);
+  --lk-family-fraunces: "Look Fraunces", Georgia, serif;
+  --lk-family-space-grotesk: "Look Space Grotesk", "Inter", sans-serif;
+  --lk-family-bebas-neue: "Look Bebas Neue", "Inter", sans-serif;
+  --lk-family-nunito: "Look Nunito", "Inter", sans-serif;
+  --lk-family-pixelify: "Look Pixelify", ui-monospace, monospace;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: calc(100vh - 66px);
+}
+
+.stage-content {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-10) var(--s-16);
+}
+
+.stage[data-lk-width="wide"] .stage-content,
+.stage[data-lk-width="full"] .stage-content {
+  max-width: 1440px;
+}
+
+.stage.lk-on {
+  --c-bg: var(--lk-bg);
+  --c-raised: var(--lk-surface);
+  --c-sunken: var(--lk-surface-2);
+  --c-hover: color-mix(in srgb, var(--lk-text) 7%, transparent);
+  --c-active: color-mix(in srgb, var(--lk-text) 12%, transparent);
+  --c-line: var(--lk-line);
+  --c-line-strong: color-mix(in srgb, var(--lk-text) 22%, transparent);
+  --c-text: var(--lk-fg, var(--lk-text));
+  --c-text-2: var(--lk-fg-2, var(--lk-text-muted));
+  --c-text-3: var(--lk-fg-2, var(--lk-text-muted));
+  --accent: var(--lk-accent);
+  --on-accent: var(--lk-on-accent);
+  color: var(--c-text);
+  background: var(--lk-bg);
+}
+
+.stage.lk-on[data-lk-scheme="dark"] { color-scheme: dark; }
+.stage.lk-on[data-lk-scheme="light"] { color-scheme: light; }
+
+.stage.lk-on[data-lk-density="compact"] .stage-content { padding-top: var(--s-4); }
+.stage.lk-on[data-lk-density="compact"] .store-body { gap: var(--s-8); }
+.stage.lk-on[data-lk-density="airy"] .store-body { gap: var(--s-16); }
+
+/* Surfaces: fills on an own plane behind the content; never a stacking context
+   themselves, so guard elements inside stay above front effects. */
+.lk-surface {
+  position: relative;
+  border-radius: var(--lk-radius, 0);
+  color: var(--lk-fg);
+  --c-text: var(--lk-fg);
+  --c-text-2: var(--lk-fg-2);
+  --c-text-3: var(--lk-fg-2);
+}
+
+/* Gradient and pattern definitions of the look: never visible, never a target. */
+.lk-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.lk-bg {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--lk-edge-bottom, 0px));
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.stage.lk-on > .lk-page-bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Page background that stays (`attach: fixed`) and the effects of the whole stage:
+   viewport-sized, sticky inside the stage, clipped by it. */
+.stage.lk-on[data-lk-attach="fixed"] > .lk-page-bg,
+.stage.lk-on > .lk-viewport {
+  position: sticky;
+  top: 0;
+  inset: auto;
+  display: block;
+  height: 100vh;
+  margin-bottom: -100vh;
+}
+
+.stage.lk-on > .lk-viewport.lk-front {
+  z-index: 5;
+}
+
+.lk-fill,
+.lk-gloss {
+  position: absolute;
+  inset: 0;
+}
+
+/* Nine-slice fill (2027-01-K2): corners stay, edges and middle stretch or tile. */
+.lk-fill.lk-slice {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.lk-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lk-gloss[data-lk-gloss="soft"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / calc(var(--lk-gloss, 0.5) * 0.35)), transparent 42%);
+}
+
+.lk-gloss[data-lk-gloss="edge"] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--lk-gloss, 0.5) * 0.6));
+}
+
+.lk-gloss[data-lk-gloss="inner"] {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(var(--lk-gloss, 0.5) * 0.25)), inset 0 12px 24px rgb(255 255 255 / calc(var(--lk-gloss, 0.5) * 0.08));
+}
+
+.lk-gloss[data-lk-gloss="sheen"] {
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / calc(var(--lk-gloss, 0.5) * 0.22)) 50%, transparent 65%);
+}
+
+.lk-layers {
+  position: absolute;
+  inset: calc(-1 * var(--lk-bleed, 0px));
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lk-surface > .lk-layers:not(.lk-front) {
+  overflow: hidden;
+}
+
+.lk-layers.lk-front {
+  inset: 0;
+  z-index: 5;
+}
+
+.lk-layer {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lk-layer > canvas,
+.lk-layer > .lk-cover,
+.lk-layer > .lk-video,
+.lk-layer > .lk-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lk-layer > .lk-cover,
+.lk-layer > .lk-video {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.lk-layer > .lk-img:not(.lk-cover) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lk-layer > .lk-vector {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lk-layer[data-kind="text_deco"] {
+  color: var(--lk-fg);
+  font-size: 200px;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.stage[data-lk-narrow] .lk-layer[data-narrow="hide"] {
+  display: none;
+}
+
+.stage[data-lk-narrow] .lk-layer[data-narrow="scale"] {
+  scale: 0.6;
+}
+
+.lk-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Typography of the store: only text of the store, never controls or guards. */
+.stage.lk-on .lk-display {
+  font-family: var(--lk-display-font, var(--font));
+  font-weight: var(--lk-display-weight, 700);
+  letter-spacing: var(--lk-display-tracking, -0.02em);
+  line-height: var(--lk-display-leading, 1.1);
+}
+
+.stage.lk-on .lk-heading {
+  font-family: var(--lk-heading-font, var(--font));
+  font-weight: var(--lk-heading-weight, 650);
+  letter-spacing: var(--lk-heading-tracking, -0.012em);
+  line-height: var(--lk-heading-leading, 1.25);
+}
+
+.stage.lk-on .lk-text {
+  font-family: var(--lk-text-font, var(--font));
+  font-weight: var(--lk-text-weight, 400);
+  letter-spacing: var(--lk-text-tracking, 0);
+  line-height: var(--lk-text-leading, 1.5);
+}
+
+.stage.lk-on[data-lk-display-case="upper"] .lk-display,
+.stage.lk-on[data-lk-heading-case="upper"] .lk-heading,
+.stage.lk-on[data-lk-text-case="upper"] .lk-text { text-transform: uppercase; }
+.stage.lk-on[data-lk-display-case="lower"] .lk-display,
+.stage.lk-on[data-lk-heading-case="lower"] .lk-heading { text-transform: lowercase; }
+.stage.lk-on[data-lk-display-case="small_caps"] .lk-display,
+.stage.lk-on[data-lk-heading-case="small_caps"] .lk-heading { font-variant-caps: all-small-caps; }
+.stage.lk-on[data-lk-display-style="italic"] .lk-display,
+.stage.lk-on[data-lk-heading-style="italic"] .lk-heading,
+.stage.lk-on[data-lk-text-style="italic"] .lk-text { font-style: italic; }
+
+/* ------------------------------------------------------------- masthead */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  min-height: var(--lk-min-h, 200px);
+  margin-bottom: calc(var(--s-8) + var(--lk-edge-bottom, 0px));
+  padding: var(--lk-pad, var(--s-10) var(--s-12));
+}
+
+.masthead-title {
+  max-width: 18ch;
+  font-size: var(--lk-display-size, 56px);
+  line-height: var(--lk-display-leading, 1.02);
+  overflow-wrap: anywhere;
+}
+
+.masthead-line {
+  max-width: 56ch;
+  color: var(--c-text-2);
+  font-size: var(--t-l);
+  line-height: var(--lk-text-leading, 1.5);
+}
+
+/* ------------------------------------------------------------- guards */
+
+/* Guard elements (draft 5.2): client font, client controls, colours computed per
+   plate by the core, always above every store layer. */
+.stage.lk-on .guard {
+  position: relative;
+  z-index: 6;
+  --c-text: var(--guard-fg);
+  --c-text-2: var(--guard-fg-2);
+  --c-text-3: var(--guard-fg-2);
+  --c-line: var(--guard-line);
+  --c-hover: color-mix(in srgb, var(--guard-fg) 8%, transparent);
+  --c-active: color-mix(in srgb, var(--guard-fg) 14%, transparent);
+  --accent: var(--guard-accent);
+  --on-accent: var(--guard-on-accent);
+  color: var(--guard-fg);
+  font-family: var(--font);
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.stage.lk-on .guard::before {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
+  z-index: -1;
+  border-radius: 14px;
+  background: var(--guard-bg);
+  pointer-events: none;
+}
+
+.stage.lk-on .guard.guard-pill::before {
+  border-radius: var(--r-full);
+}
+
+.stage.lk-on :focus-visible {
+  position: relative;
+  z-index: 7;
+}
+
+.lk-entering {
+  pointer-events: none;
+}
+
+/* Pause button of a hero video (guard, corner of the video). */
+.lk-video-pause,
+.stage.lk-on .lk-video-pause.guard {
+  position: absolute;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--guard-fg);
+}
+
+.stage.lk-on .lk-video-pause.guard::before {
+  inset: -2px;
+  border-radius: var(--r-full);
+}
+
+.lk-video-pause .ico {
+  width: 18px;
+  height: 18px;
+}
+
+/* ------------------------------------------------------------- tiles */
+
+.stage.lk-on .card[data-lk-tile] {
+  --tile-r: var(--lk-tile-r, var(--lk-r-m, 12px));
+}
+
+.stage.lk-on .card[data-lk-tile]:hover {
+  background: transparent;
+}
+
+.stage.lk-on .card[data-lk-tile].lk-surface {
+  border-radius: var(--tile-r);
+}
+
+.card-art {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: calc(1 / var(--lk-aspect, 0.75));
+  overflow: hidden;
+  border-radius: var(--tile-r) var(--tile-r) 0 0;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--lk-accent) 70%, var(--lk-surface)), color-mix(in srgb, var(--lk-accent-2, var(--lk-accent)) 55%, var(--lk-bg)));
+}
+
+.card-glyph {
+  width: 30%;
+  max-width: 64px;
+  height: auto;
+  aspect-ratio: 1;
+  color: rgb(255 255 255 / 0.9);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.18));
+  transition: transform var(--slow) var(--ease);
+}
+
+.card-art .tile {
+  width: 38%;
+  max-width: 96px;
+  height: auto;
+  aspect-ratio: 1;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  transition: transform var(--slow) var(--ease);
+}
+
+.stage.lk-on .card[data-lk-tile]:not([data-lk-tile="row"]):not([data-lk-tile="list"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--tile-r);
+  transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease);
+}
+
+.stage.lk-on .card[data-lk-tile]:not([data-lk-tile="row"]):not([data-lk-tile="list"]) .card-open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+}
+
+.stage.lk-on .card[data-lk-tile]:not([data-lk-tile="row"]):not([data-lk-tile="list"]) .card-text {
+  padding: var(--s-3) var(--s-4) var(--s-1);
+}
+
+.stage.lk-on .card[data-lk-tile] .card-title {
+  font-size: var(--t-l);
+  line-height: var(--lh-l);
+}
+
+.stage.lk-on .card[data-lk-tile] .card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 36px;
+  margin: var(--s-2) var(--s-4) var(--s-4);
+}
+
+.stage.lk-on .card[data-lk-tile="polaroid"] .card-art {
+  width: calc(100% - 2 * var(--s-3));
+  margin: var(--s-3) var(--s-3) 0;
+  border-radius: 2px;
+}
+
+.stage.lk-on .card[data-lk-tile="frame"] .card-art {
+  width: calc(100% - 2 * var(--s-2));
+  margin: var(--s-2);
+  border-radius: calc(var(--tile-r) - 4px);
+}
+
+.stage.lk-on .card[data-lk-name="overlay"] .card-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  aspect-ratio: calc(1 / var(--lk-aspect, 0.75));
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--s-4);
+  background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.6));
+  color: #ffffff;
+  --c-text: #ffffff;
+  --c-text-2: rgb(255 255 255 / 0.85);
+}
+
+/* Hover answers of tiles: the same for keyboard focus; the hit area stays put. */
+.stage.lk-on .card[data-lk-hover]:hover,
+.stage.lk-on .card[data-lk-hover]:focus-within {
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="lift"]:hover,
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="lift"]:focus-within { transform: translateY(-4px); }
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="zoom_art"]:hover .card-art .tile,
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="zoom_art"]:focus-within .card-art .tile,
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="zoom_art"]:hover .card-glyph,
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="zoom_art"]:focus-within .card-glyph { transform: scale(1.05); }
+  .stage.lk-on[data-lk-motion="full"] .card[data-lk-hover="tilt"]:hover { transform: perspective(800px) rotateX(3deg); }
+}
+
+.stage.lk-on .card[data-lk-hover="glow"]:hover,
+.stage.lk-on .card[data-lk-hover="glow"]:focus-within {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--lk-accent) 70%, transparent), 0 0 28px color-mix(in srgb, var(--lk-accent) 45%, transparent);
+}
+
+.stage.lk-on .card[data-lk-hover="tint"]:hover .lk-bg,
+.stage.lk-on .card[data-lk-hover="tint"]:focus-within .lk-bg {
+  filter: brightness(1.04);
+}
+
+/* Grids of designed tiles. */
+.stage.lk-on .card-grid-art {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-6);
+}
+
+.stage.lk-on .card-row-art {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, calc((100% - 3 * var(--s-6)) / 4));
+  gap: var(--s-6);
+  overflow-x: auto;
+  padding: var(--s-2) var(--s-2) var(--s-4);
+  margin: calc(-1 * var(--s-2));
+  scrollbar-width: thin;
+}
+
+.stage.lk-on .card-grid-art > .card::after {
+  display: none;
+}
+
+/* Blocks inside a designed section surface. */
+.stage.lk-on .block.lk-surface {
+  padding: var(--lk-pad, var(--s-8));
+}
+
+.stage.lk-on .block-title.lk-heading {
+  font-size: var(--lk-heading-size, var(--t-xl));
+}
+
+/* Hero of a look. */
+.stage.lk-on .hero.lk-surface {
+  background: none;
+}
+
+.stage.lk-on .hero-title.lk-display {
+  font-size: min(var(--lk-display-size, 40px), 56px);
+  line-height: var(--lk-display-leading, 1.1);
+}
+
+/* Product page head on its surface. */
+.stage.lk-on .product-head.lk-surface {
+  padding: var(--s-8);
+  border-radius: var(--lk-radius, var(--r-4));
+  min-height: min(var(--lk-min-h, 0px), 480px);
+}
+
+.stage.lk-on .product-head .product-names h1.lk-display {
+  font-size: min(var(--lk-display-size, 34px), 56px);
+  line-height: var(--lk-display-leading, 1.1);
+}
+
+.stage.lk-on .product-head[data-lk-arrange="art_right"] {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.stage.lk-on .product-head[data-lk-arrange="art_right"] > .tile {
+  order: 3;
+}
+
+/* ------------------------------------------------------------- buttons */
+
+/* Hooks for layout blocks that want a look button: .lk-btn-1 (primary), .lk-btn-2
+   (secondary), .lk-btn-link (link or chip). Without a button style they look like
+   the client's quiet buttons. */
+.lk-btn-1,
+.lk-btn-2,
+.lk-btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-hover);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--t-s);
+  font-weight: var(--w-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lk-btn-1 {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Button styles of the look (2027-01-K2). Only these may skin guard controls: the
+   client's main action (primary), its "…" and quiet actions (secondary) and layout
+   links and chips (link). look.js sets --lk-b<kind><state>-* variables on the stage
+   from the resolved look; this block maps them to the buttons. The skin lies in
+   ::before (fills, shadows, ring) and ::after (nine-slice frame) behind the label,
+   which the client draws in its own font; progress, spinner and the disabled
+   dimming stay the client's. Generated by work/k2/gen_css.py. */
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-split, .stage.lk-on[data-lk-bp] .lk-btn-1, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs] .btn-more, .stage.lk-on[data-lk-bs] .lk-btn-2, .stage.lk-on[data-lk-bl] .block .link-btn, .stage.lk-on[data-lk-bl] .category, .stage.lk-on[data-lk-bl] .lk-btn-link {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  box-sizing: border-box;
+  min-height: var(--b-h);
+  height: auto;
+  padding-inline: var(--b-pad);
+  border: 0;
+  border-radius: var(--b-r, 999px);
+  background: transparent;
+  box-shadow: none;
+  color: var(--b-fg);
+  letter-spacing: var(--b-tr, normal);
+  text-decoration: none;
+  filter: var(--b-fsh, opacity(1));
+  transition: color var(--fast) var(--ease), transform 140ms var(--ease), filter var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet)::before, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress)::before, .stage.lk-on[data-lk-bp] .act-split::before, .stage.lk-on[data-lk-bp] .lk-btn-1::before, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm)::before, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress)::before, .stage.lk-on[data-lk-bs] .btn-more::before, .stage.lk-on[data-lk-bs] .lk-btn-2::before, .stage.lk-on[data-lk-bl] .block .link-btn::before, .stage.lk-on[data-lk-bl] .category::before, .stage.lk-on[data-lk-bl] .lk-btn-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--b-bg, none);
+  box-shadow: var(--b-sh, none);
+  clip-path: var(--b-clip, none);
+  pointer-events: none;
+  transition: box-shadow var(--fast) var(--ease), filter var(--fast) var(--ease);
+}
+
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet)::after, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress)::after, .stage.lk-on[data-lk-bp] .act-split::after, .stage.lk-on[data-lk-bp] .lk-btn-1::after, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm)::after, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress)::after, .stage.lk-on[data-lk-bs] .btn-more::after, .stage.lk-on[data-lk-bs] .lk-btn-2::after, .stage.lk-on[data-lk-bl] .block .link-btn::after, .stage.lk-on[data-lk-bl] .category::after, .stage.lk-on[data-lk-bl] .lk-btn-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--b-sw, 0px);
+  border-image-source: var(--b-src, none);
+  border-image-slice: var(--b-sl, 0);
+  border-image-width: var(--b-sw, 0px);
+  border-image-repeat: var(--b-rep, stretch);
+  opacity: var(--b-sa, 0);
+  clip-path: var(--b-clip, none);
+  pointer-events: none;
+}
+
+/* Label plate, only where the core asked for one (transparent otherwise). */
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet) .act-label > span:last-child, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress) .act-label > span:last-child, .stage.lk-on[data-lk-bp] .act-split .act-label > span:last-child, .stage.lk-on[data-lk-bp] .lk-btn-1 .act-label > span:last-child, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm) .act-label > span:last-child, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress) .act-label > span:last-child, .stage.lk-on[data-lk-bs] .btn-more .act-label > span:last-child, .stage.lk-on[data-lk-bs] .lk-btn-2 .act-label > span:last-child, .stage.lk-on[data-lk-bl] .block .link-btn .act-label > span:last-child, .stage.lk-on[data-lk-bl] .category .act-label > span:last-child, .stage.lk-on[data-lk-bl] .lk-btn-link .act-label > span:last-child,
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):not(.act) > span, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):not(.act) > span, .stage.lk-on[data-lk-bp] .act-split:not(.act) > span, .stage.lk-on[data-lk-bp] .lk-btn-1:not(.act) > span, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):not(.act) > span, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):not(.act) > span, .stage.lk-on[data-lk-bs] .btn-more:not(.act) > span, .stage.lk-on[data-lk-bs] .lk-btn-2:not(.act) > span, .stage.lk-on[data-lk-bl] .block .link-btn:not(.act) > span, .stage.lk-on[data-lk-bl] .category:not(.act) > span, .stage.lk-on[data-lk-bl] .lk-btn-link:not(.act) > span {
+  border-radius: 4px;
+  background-color: var(--b-pl, transparent);
+  box-shadow: 0 0 0 3px var(--b-pl, transparent);
+}
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-split, .stage.lk-on[data-lk-bp] .lk-btn-1 { --b-tr: var(--lk-bp-tr); --b-pad: var(--lk-bp-pad); --b-h: var(--lk-bp-h); --b-prog: var(--lk-bp-prog); --b-onprog: var(--lk-bp-onprog); --b-r: var(--lk-bp-r, 999px); --b-bg: var(--lk-bpi-bg); --b-src: var(--lk-bpi-src); --b-sl: var(--lk-bpi-sl); --b-sw: var(--lk-bpi-sw); --b-rep: var(--lk-bpi-rep); --b-sa: var(--lk-bpi-sa); --b-sh: var(--lk-bpi-sh); --b-fsh: var(--lk-bpi-fsh); --b-fg: var(--lk-bpi-fg); --b-pl: var(--lk-bpi-pl); }
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bp] .act-split:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bp] .lk-btn-1:is(:hover, .lk-hover):not(:disabled) { --b-bg: var(--lk-bph-bg); --b-src: var(--lk-bph-src); --b-sl: var(--lk-bph-sl); --b-sw: var(--lk-bph-sw); --b-rep: var(--lk-bph-rep); --b-sa: var(--lk-bph-sa); --b-sh: var(--lk-bph-sh); --b-fsh: var(--lk-bph-fsh); --b-fg: var(--lk-bph-fg); --b-pl: var(--lk-bph-pl); }
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bp] .act-split:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bp] .lk-btn-1:is(:active, .lk-press):not(:disabled) { --b-bg: var(--lk-bpp-bg); --b-src: var(--lk-bpp-src); --b-sl: var(--lk-bpp-sl); --b-sw: var(--lk-bpp-sw); --b-rep: var(--lk-bpp-rep); --b-sa: var(--lk-bpp-sa); --b-sh: var(--lk-bpp-sh); --b-fsh: var(--lk-bpp-fsh); --b-fg: var(--lk-bpp-fg); --b-pl: var(--lk-bpp-pl); }
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-split:disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .lk-btn-1:disabled:not(.is-progress) { --b-bg: var(--lk-bpd-bg); --b-src: var(--lk-bpd-src); --b-sl: var(--lk-bpd-sl); --b-sw: var(--lk-bpd-sw); --b-rep: var(--lk-bpd-rep); --b-sa: var(--lk-bpd-sa); --b-sh: var(--lk-bpd-sh); --b-fsh: var(--lk-bpd-fsh); --b-fg: var(--lk-bpd-fg); --b-pl: var(--lk-bpd-pl); }
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bp] .act-split:is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bp] .lk-btn-1:is(.is-progress, .lk-busy) { --b-bg: var(--lk-bpb-bg); --b-src: var(--lk-bpb-src); --b-sl: var(--lk-bpb-sl); --b-sw: var(--lk-bpb-sw); --b-rep: var(--lk-bpb-rep); --b-sa: var(--lk-bpb-sa); --b-sh: var(--lk-bpb-sh); --b-fsh: var(--lk-bpb-fsh); --b-fg: var(--lk-bpb-fg); --b-pl: var(--lk-bpb-pl); }
+.stage.lk-on[data-lk-bp-mask="rect"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="rect"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="rect"] .act-split, .stage.lk-on[data-lk-bp-mask="rect"] .lk-btn-1 { --b-r: 0px; }
+.stage.lk-on[data-lk-bp-mask="round"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="round"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="round"] .act-split, .stage.lk-on[data-lk-bp-mask="round"] .lk-btn-1 { --b-r: var(--lk-bp-r, 10px); }
+.stage.lk-on[data-lk-bp-mask="pill"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="pill"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="pill"] .act-split, .stage.lk-on[data-lk-bp-mask="pill"] .lk-btn-1 { --b-r: var(--lk-bp-r, 999px); }
+.stage.lk-on[data-lk-bp-mask="squircle"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="squircle"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="squircle"] .act-split, .stage.lk-on[data-lk-bp-mask="squircle"] .lk-btn-1 { --b-r: 14px; }
+.stage.lk-on[data-lk-bp-mask="hex"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="hex"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="hex"] .act-split, .stage.lk-on[data-lk-bp-mask="hex"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+.stage.lk-on[data-lk-bp-mask="octagon"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="octagon"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="octagon"] .act-split, .stage.lk-on[data-lk-bp-mask="octagon"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.stage.lk-on[data-lk-bp-mask="slant_l"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="slant_l"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="slant_l"] .act-split, .stage.lk-on[data-lk-bp-mask="slant_l"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.stage.lk-on[data-lk-bp-mask="slant_r"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="slant_r"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="slant_r"] .act-split, .stage.lk-on[data-lk-bp-mask="slant_r"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%); }
+.stage.lk-on[data-lk-bp-mask="notch"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="notch"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="notch"] .act-split, .stage.lk-on[data-lk-bp-mask="notch"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.stage.lk-on[data-lk-bp-mask="ticket"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-mask="ticket"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-mask="ticket"] .act-split, .stage.lk-on[data-lk-bp-mask="ticket"] .lk-btn-1 { --b-r: 0px; --b-clip: polygon(0 0, 100% 0, 100% 32%, calc(100% - 6px) 50%, 100% 68%, 100% 100%, 0 100%, 0 68%, 6px 50%, 0 32%); }
+.stage.lk-on[data-lk-bp-case="upper"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-case="upper"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-case="upper"] .act-split, .stage.lk-on[data-lk-bp-case="upper"] .lk-btn-1 { text-transform: uppercase; }
+.stage.lk-on[data-lk-bp-case="small_caps"] .act:not(.act-sm):not(.is-quiet), .stage.lk-on[data-lk-bp-case="small_caps"] .act-sm.is-filled:not(.is-progress), .stage.lk-on[data-lk-bp-case="small_caps"] .act-split, .stage.lk-on[data-lk-bp-case="small_caps"] .lk-btn-1 { font-variant-caps: all-small-caps; }
+.stage.lk-on[data-lk-bp-pixel] .act:not(.act-sm):not(.is-quiet)::after, .stage.lk-on[data-lk-bp-pixel] .act-sm.is-filled:not(.is-progress)::after, .stage.lk-on[data-lk-bp-pixel] .act-split::after, .stage.lk-on[data-lk-bp-pixel] .lk-btn-1::after { image-rendering: pixelated; }
+.stage.lk-on[data-lk-bp-hover="auto"] .act:not(.act-sm):not(.is-quiet):is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bp-hover="auto"] .act-sm.is-filled:not(.is-progress):is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bp-hover="auto"] .act-split:is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bp-hover="auto"] .lk-btn-1:is(:hover, .lk-hover):not(:disabled)::before { filter: brightness(1.08) saturate(1.04); }
+.stage.lk-on[data-lk-bp-press="auto"] .act:not(.act-sm):not(.is-quiet):is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bp-press="auto"] .act-sm.is-filled:not(.is-progress):is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bp-press="auto"] .act-split:is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bp-press="auto"] .lk-btn-1:is(:active, .lk-press):not(:disabled)::before { filter: brightness(0.92); }
+
+.stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs] .btn-more, .stage.lk-on[data-lk-bs] .lk-btn-2 { --b-tr: var(--lk-bs-tr); --b-pad: var(--lk-bs-pad); --b-h: var(--lk-bs-h); --b-prog: var(--lk-bs-prog); --b-onprog: var(--lk-bs-onprog); --b-r: var(--lk-bs-r, 999px); --b-bg: var(--lk-bsi-bg); --b-src: var(--lk-bsi-src); --b-sl: var(--lk-bsi-sl); --b-sw: var(--lk-bsi-sw); --b-rep: var(--lk-bsi-rep); --b-sa: var(--lk-bsi-sa); --b-sh: var(--lk-bsi-sh); --b-fsh: var(--lk-bsi-fsh); --b-fg: var(--lk-bsi-fg); --b-pl: var(--lk-bsi-pl); }
+.stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bs] .btn-more:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bs] .lk-btn-2:is(:hover, .lk-hover):not(:disabled) { --b-bg: var(--lk-bsh-bg); --b-src: var(--lk-bsh-src); --b-sl: var(--lk-bsh-sl); --b-sw: var(--lk-bsh-sw); --b-rep: var(--lk-bsh-rep); --b-sa: var(--lk-bsh-sa); --b-sh: var(--lk-bsh-sh); --b-fsh: var(--lk-bsh-fsh); --b-fg: var(--lk-bsh-fg); --b-pl: var(--lk-bsh-pl); }
+.stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bs] .btn-more:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bs] .lk-btn-2:is(:active, .lk-press):not(:disabled) { --b-bg: var(--lk-bsp-bg); --b-src: var(--lk-bsp-src); --b-sl: var(--lk-bsp-sl); --b-sw: var(--lk-bsp-sw); --b-rep: var(--lk-bsp-rep); --b-sa: var(--lk-bsp-sa); --b-sh: var(--lk-bsp-sh); --b-fsh: var(--lk-bsp-fsh); --b-fg: var(--lk-bsp-fg); --b-pl: var(--lk-bsp-pl); }
+.stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .btn-more:disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .lk-btn-2:disabled:not(.is-progress) { --b-bg: var(--lk-bsd-bg); --b-src: var(--lk-bsd-src); --b-sl: var(--lk-bsd-sl); --b-sw: var(--lk-bsd-sw); --b-rep: var(--lk-bsd-rep); --b-sa: var(--lk-bsd-sa); --b-sh: var(--lk-bsd-sh); --b-fsh: var(--lk-bsd-fsh); --b-fg: var(--lk-bsd-fg); --b-pl: var(--lk-bsd-pl); }
+.stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bs] .btn-more:is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bs] .lk-btn-2:is(.is-progress, .lk-busy) { --b-bg: var(--lk-bsb-bg); --b-src: var(--lk-bsb-src); --b-sl: var(--lk-bsb-sl); --b-sw: var(--lk-bsb-sw); --b-rep: var(--lk-bsb-rep); --b-sa: var(--lk-bsb-sa); --b-sh: var(--lk-bsb-sh); --b-fsh: var(--lk-bsb-fsh); --b-fg: var(--lk-bsb-fg); --b-pl: var(--lk-bsb-pl); }
+.stage.lk-on[data-lk-bs-mask="rect"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="rect"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="rect"] .btn-more, .stage.lk-on[data-lk-bs-mask="rect"] .lk-btn-2 { --b-r: 0px; }
+.stage.lk-on[data-lk-bs-mask="round"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="round"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="round"] .btn-more, .stage.lk-on[data-lk-bs-mask="round"] .lk-btn-2 { --b-r: var(--lk-bs-r, 10px); }
+.stage.lk-on[data-lk-bs-mask="pill"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="pill"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="pill"] .btn-more, .stage.lk-on[data-lk-bs-mask="pill"] .lk-btn-2 { --b-r: var(--lk-bs-r, 999px); }
+.stage.lk-on[data-lk-bs-mask="squircle"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="squircle"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="squircle"] .btn-more, .stage.lk-on[data-lk-bs-mask="squircle"] .lk-btn-2 { --b-r: 14px; }
+.stage.lk-on[data-lk-bs-mask="hex"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="hex"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="hex"] .btn-more, .stage.lk-on[data-lk-bs-mask="hex"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+.stage.lk-on[data-lk-bs-mask="octagon"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="octagon"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="octagon"] .btn-more, .stage.lk-on[data-lk-bs-mask="octagon"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.stage.lk-on[data-lk-bs-mask="slant_l"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="slant_l"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="slant_l"] .btn-more, .stage.lk-on[data-lk-bs-mask="slant_l"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.stage.lk-on[data-lk-bs-mask="slant_r"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="slant_r"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="slant_r"] .btn-more, .stage.lk-on[data-lk-bs-mask="slant_r"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%); }
+.stage.lk-on[data-lk-bs-mask="notch"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="notch"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="notch"] .btn-more, .stage.lk-on[data-lk-bs-mask="notch"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.stage.lk-on[data-lk-bs-mask="ticket"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-mask="ticket"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-mask="ticket"] .btn-more, .stage.lk-on[data-lk-bs-mask="ticket"] .lk-btn-2 { --b-r: 0px; --b-clip: polygon(0 0, 100% 0, 100% 32%, calc(100% - 6px) 50%, 100% 68%, 100% 100%, 0 100%, 0 68%, 6px 50%, 0 32%); }
+.stage.lk-on[data-lk-bs-case="upper"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-case="upper"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-case="upper"] .btn-more, .stage.lk-on[data-lk-bs-case="upper"] .lk-btn-2 { text-transform: uppercase; }
+.stage.lk-on[data-lk-bs-case="small_caps"] .act.is-quiet:not(.act-sm), .stage.lk-on[data-lk-bs-case="small_caps"] .act-sm:not(.is-filled):not(.is-progress), .stage.lk-on[data-lk-bs-case="small_caps"] .btn-more, .stage.lk-on[data-lk-bs-case="small_caps"] .lk-btn-2 { font-variant-caps: all-small-caps; }
+.stage.lk-on[data-lk-bs-pixel] .act.is-quiet:not(.act-sm)::after, .stage.lk-on[data-lk-bs-pixel] .act-sm:not(.is-filled):not(.is-progress)::after, .stage.lk-on[data-lk-bs-pixel] .btn-more::after, .stage.lk-on[data-lk-bs-pixel] .lk-btn-2::after { image-rendering: pixelated; }
+.stage.lk-on[data-lk-bs-hover="auto"] .act.is-quiet:not(.act-sm):is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bs-hover="auto"] .act-sm:not(.is-filled):not(.is-progress):is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bs-hover="auto"] .btn-more:is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bs-hover="auto"] .lk-btn-2:is(:hover, .lk-hover):not(:disabled)::before { filter: brightness(1.08) saturate(1.04); }
+.stage.lk-on[data-lk-bs-press="auto"] .act.is-quiet:not(.act-sm):is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bs-press="auto"] .act-sm:not(.is-filled):not(.is-progress):is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bs-press="auto"] .btn-more:is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bs-press="auto"] .lk-btn-2:is(:active, .lk-press):not(:disabled)::before { filter: brightness(0.92); }
+
+.stage.lk-on[data-lk-bl] .block .link-btn, .stage.lk-on[data-lk-bl] .category, .stage.lk-on[data-lk-bl] .lk-btn-link { --b-tr: var(--lk-bl-tr); --b-pad: var(--lk-bl-pad); --b-h: var(--lk-bl-h); --b-prog: var(--lk-bl-prog); --b-onprog: var(--lk-bl-onprog); --b-r: var(--lk-bl-r, 999px); --b-bg: var(--lk-bli-bg); --b-src: var(--lk-bli-src); --b-sl: var(--lk-bli-sl); --b-sw: var(--lk-bli-sw); --b-rep: var(--lk-bli-rep); --b-sa: var(--lk-bli-sa); --b-sh: var(--lk-bli-sh); --b-fsh: var(--lk-bli-fsh); --b-fg: var(--lk-bli-fg); --b-pl: var(--lk-bli-pl); }
+.stage.lk-on[data-lk-bl] .block .link-btn:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bl] .category:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-bl] .lk-btn-link:is(:hover, .lk-hover):not(:disabled) { --b-bg: var(--lk-blh-bg); --b-src: var(--lk-blh-src); --b-sl: var(--lk-blh-sl); --b-sw: var(--lk-blh-sw); --b-rep: var(--lk-blh-rep); --b-sa: var(--lk-blh-sa); --b-sh: var(--lk-blh-sh); --b-fsh: var(--lk-blh-fsh); --b-fg: var(--lk-blh-fg); --b-pl: var(--lk-blh-pl); }
+.stage.lk-on[data-lk-bl] .block .link-btn:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bl] .category:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-bl] .lk-btn-link:is(:active, .lk-press):not(:disabled) { --b-bg: var(--lk-blp-bg); --b-src: var(--lk-blp-src); --b-sl: var(--lk-blp-sl); --b-sw: var(--lk-blp-sw); --b-rep: var(--lk-blp-rep); --b-sa: var(--lk-blp-sa); --b-sh: var(--lk-blp-sh); --b-fsh: var(--lk-blp-fsh); --b-fg: var(--lk-blp-fg); --b-pl: var(--lk-blp-pl); }
+.stage.lk-on[data-lk-bl] .block .link-btn:disabled:not(.is-progress), .stage.lk-on[data-lk-bl] .category:disabled:not(.is-progress), .stage.lk-on[data-lk-bl] .lk-btn-link:disabled:not(.is-progress) { --b-bg: var(--lk-bld-bg); --b-src: var(--lk-bld-src); --b-sl: var(--lk-bld-sl); --b-sw: var(--lk-bld-sw); --b-rep: var(--lk-bld-rep); --b-sa: var(--lk-bld-sa); --b-sh: var(--lk-bld-sh); --b-fsh: var(--lk-bld-fsh); --b-fg: var(--lk-bld-fg); --b-pl: var(--lk-bld-pl); }
+.stage.lk-on[data-lk-bl] .block .link-btn:is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bl] .category:is(.is-progress, .lk-busy), .stage.lk-on[data-lk-bl] .lk-btn-link:is(.is-progress, .lk-busy) { --b-bg: var(--lk-blb-bg); --b-src: var(--lk-blb-src); --b-sl: var(--lk-blb-sl); --b-sw: var(--lk-blb-sw); --b-rep: var(--lk-blb-rep); --b-sa: var(--lk-blb-sa); --b-sh: var(--lk-blb-sh); --b-fsh: var(--lk-blb-fsh); --b-fg: var(--lk-blb-fg); --b-pl: var(--lk-blb-pl); }
+.stage.lk-on[data-lk-bl-mask="rect"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="rect"] .category, .stage.lk-on[data-lk-bl-mask="rect"] .lk-btn-link { --b-r: 0px; }
+.stage.lk-on[data-lk-bl-mask="round"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="round"] .category, .stage.lk-on[data-lk-bl-mask="round"] .lk-btn-link { --b-r: var(--lk-bl-r, 10px); }
+.stage.lk-on[data-lk-bl-mask="pill"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="pill"] .category, .stage.lk-on[data-lk-bl-mask="pill"] .lk-btn-link { --b-r: var(--lk-bl-r, 999px); }
+.stage.lk-on[data-lk-bl-mask="squircle"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="squircle"] .category, .stage.lk-on[data-lk-bl-mask="squircle"] .lk-btn-link { --b-r: 14px; }
+.stage.lk-on[data-lk-bl-mask="hex"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="hex"] .category, .stage.lk-on[data-lk-bl-mask="hex"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+.stage.lk-on[data-lk-bl-mask="octagon"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="octagon"] .category, .stage.lk-on[data-lk-bl-mask="octagon"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.stage.lk-on[data-lk-bl-mask="slant_l"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="slant_l"] .category, .stage.lk-on[data-lk-bl-mask="slant_l"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.stage.lk-on[data-lk-bl-mask="slant_r"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="slant_r"] .category, .stage.lk-on[data-lk-bl-mask="slant_r"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%); }
+.stage.lk-on[data-lk-bl-mask="notch"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="notch"] .category, .stage.lk-on[data-lk-bl-mask="notch"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.stage.lk-on[data-lk-bl-mask="ticket"] .block .link-btn, .stage.lk-on[data-lk-bl-mask="ticket"] .category, .stage.lk-on[data-lk-bl-mask="ticket"] .lk-btn-link { --b-r: 0px; --b-clip: polygon(0 0, 100% 0, 100% 32%, calc(100% - 6px) 50%, 100% 68%, 100% 100%, 0 100%, 0 68%, 6px 50%, 0 32%); }
+.stage.lk-on[data-lk-bl-case="upper"] .block .link-btn, .stage.lk-on[data-lk-bl-case="upper"] .category, .stage.lk-on[data-lk-bl-case="upper"] .lk-btn-link { text-transform: uppercase; }
+.stage.lk-on[data-lk-bl-case="small_caps"] .block .link-btn, .stage.lk-on[data-lk-bl-case="small_caps"] .category, .stage.lk-on[data-lk-bl-case="small_caps"] .lk-btn-link { font-variant-caps: all-small-caps; }
+.stage.lk-on[data-lk-bl-pixel] .block .link-btn::after, .stage.lk-on[data-lk-bl-pixel] .category::after, .stage.lk-on[data-lk-bl-pixel] .lk-btn-link::after { image-rendering: pixelated; }
+.stage.lk-on[data-lk-bl-hover="auto"] .block .link-btn:is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bl-hover="auto"] .category:is(:hover, .lk-hover):not(:disabled)::before, .stage.lk-on[data-lk-bl-hover="auto"] .lk-btn-link:is(:hover, .lk-hover):not(:disabled)::before { filter: brightness(1.08) saturate(1.04); }
+.stage.lk-on[data-lk-bl-press="auto"] .block .link-btn:is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bl-press="auto"] .category:is(:active, .lk-press):not(:disabled)::before, .stage.lk-on[data-lk-bl-press="auto"] .lk-btn-link:is(:active, .lk-press):not(:disabled)::before { filter: brightness(0.92); }
+
+/* The client dims unavailable buttons on top of the look's disabled face. */
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .act-split:disabled:not(.is-progress), .stage.lk-on[data-lk-bp] .lk-btn-1:disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .btn-more:disabled:not(.is-progress), .stage.lk-on[data-lk-bs] .lk-btn-2:disabled:not(.is-progress), .stage.lk-on[data-lk-bl] .block .link-btn:disabled:not(.is-progress), .stage.lk-on[data-lk-bl] .category:disabled:not(.is-progress), .stage.lk-on[data-lk-bl] .lk-btn-link:disabled:not(.is-progress) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet):disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress):disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bp] .act-split:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bp] .lk-btn-1:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm):disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress):disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bs] .btn-more:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bs] .lk-btn-2:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bl] .block .link-btn:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bl] .category:disabled:not(.is-progress)::before, .stage.lk-on[data-lk-bl] .lk-btn-link:disabled:not(.is-progress)::before {
+  filter: saturate(0.35);
+}
+
+/* Progress stays the client's: its bar in a colour the core checked against the busy face. */
+.stage.lk-on[data-lk-bp] .act:not(.act-sm):not(.is-quiet).is-progress .act-fill, .stage.lk-on[data-lk-bp] .act-sm.is-filled:not(.is-progress).is-progress .act-fill, .stage.lk-on[data-lk-bp] .act-split.is-progress .act-fill, .stage.lk-on[data-lk-bp] .lk-btn-1.is-progress .act-fill, .stage.lk-on[data-lk-bs] .act.is-quiet:not(.act-sm).is-progress .act-fill, .stage.lk-on[data-lk-bs] .act-sm:not(.is-filled):not(.is-progress).is-progress .act-fill, .stage.lk-on[data-lk-bs] .btn-more.is-progress .act-fill, .stage.lk-on[data-lk-bs] .lk-btn-2.is-progress .act-fill {
+  inset: var(--b-sw, 0px);
+  background: var(--b-prog);
+  color: var(--b-onprog);
+  clip-path: inset(0 calc(100% - var(--p)) 0 0 round var(--b-r, 999px));
+}
+
+/* Icon buttons keep their square: "…" and the split arrow. */
+.stage.lk-on[data-lk-bs] .btn-more {
+  width: var(--b-h, 36px);
+  padding: 0;
+}
+
+.stage.lk-on[data-lk-bp] .act-split {
+  min-width: 30px;
+  padding: 0;
+}
+
+.stage.lk-on[data-lk-bp] .act-wrap-split .act {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.stage.lk-on[data-lk-bp] .act-wrap-split .act-split {
+  border-radius: 0 var(--b-r, 999px) var(--b-r, 999px) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="sink"] .act:not(.act-sm):not(.is-quiet):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="sink"] .act-sm.is-filled:not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="sink"] .act-split:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="sink"] .lk-btn-1:is(:active, .lk-press):not(:disabled) { transform: translateY(1px) scale(0.985); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="squish"] .act:not(.act-sm):not(.is-quiet):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="squish"] .act-sm.is-filled:not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="squish"] .act-split:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="squish"] .lk-btn-1:is(:active, .lk-press):not(:disabled) { transform: scale(0.95, 0.92); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act:not(.act-sm):not(.is-quiet):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act-sm.is-filled:not(.is-progress):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act-split:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .lk-btn-1:is(:hover, .lk-hover):not(:disabled) { transform: translateY(-1px) scale(1.03); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act:not(.act-sm):not(.is-quiet):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act-sm.is-filled:not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .act-split:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bp-motion="pop"] .lk-btn-1:is(:active, .lk-press):not(:disabled) { transform: scale(0.97); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="sink"] .act.is-quiet:not(.act-sm):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="sink"] .act-sm:not(.is-filled):not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="sink"] .btn-more:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="sink"] .lk-btn-2:is(:active, .lk-press):not(:disabled) { transform: translateY(1px) scale(0.985); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="squish"] .act.is-quiet:not(.act-sm):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="squish"] .act-sm:not(.is-filled):not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="squish"] .btn-more:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="squish"] .lk-btn-2:is(:active, .lk-press):not(:disabled) { transform: scale(0.95, 0.92); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .act.is-quiet:not(.act-sm):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .act-sm:not(.is-filled):not(.is-progress):is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .btn-more:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .lk-btn-2:is(:hover, .lk-hover):not(:disabled) { transform: translateY(-1px) scale(1.03); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .act.is-quiet:not(.act-sm):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .act-sm:not(.is-filled):not(.is-progress):is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .btn-more:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bs-motion="pop"] .lk-btn-2:is(:active, .lk-press):not(:disabled) { transform: scale(0.97); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="sink"] .block .link-btn:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="sink"] .category:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="sink"] .lk-btn-link:is(:active, .lk-press):not(:disabled) { transform: translateY(1px) scale(0.985); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="squish"] .block .link-btn:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="squish"] .category:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="squish"] .lk-btn-link:is(:active, .lk-press):not(:disabled) { transform: scale(0.95, 0.92); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .block .link-btn:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .category:is(:hover, .lk-hover):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .lk-btn-link:is(:hover, .lk-hover):not(:disabled) { transform: translateY(-1px) scale(1.03); }
+  .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .block .link-btn:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .category:is(:active, .lk-press):not(:disabled), .stage.lk-on[data-lk-motion="full"][data-lk-bl-motion="pop"] .lk-btn-link:is(:active, .lk-press):not(:disabled) { transform: scale(0.97); }
+}
+
+
+/* Footer of a store page with the client's legal line. */
+.stage-legal {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-10) var(--s-8);
+  color: var(--c-text-2);
+  font-size: var(--t-xs);
+}
+
+@media (max-width: 1100px) {
+  .framebar {
+    padding: var(--s-2) var(--s-6);
+  }
+
+  .stage-content {
+    padding: var(--s-5) var(--s-6) var(--s-12);
+  }
+
+  .framebar .store-search {
+    width: 180px;
+  }
+
+  .masthead-title {
+    font-size: min(var(--lk-display-size, 56px), 64px);
+  }
+}

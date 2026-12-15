@@ -1,0 +1,8 @@
+{
+  "operator": {
+    "name": "Anna Beispiel",
+    "address": "Weg 1, 12345 Stadt",
+    "email": "anna@example.test"
+  },
+  "country": "DE"
+}

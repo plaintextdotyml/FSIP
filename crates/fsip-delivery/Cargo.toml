@@ -1,0 +1,39 @@
+[package]
+name = "fsip-delivery"
+description = "FSIP delivery: snapshot tree, content-defined chunks, license keys, staging, path rules, repair"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+default = []
+## HTTP fetcher based on reqwest (rustls). Without this feature the core has no network code.
+http = ["dep:reqwest"]
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hkdf.workspace = true
+aes-gcm.workspace = true
+zeroize.workspace = true
+rand_core.workspace = true
+zstd.workspace = true
+time.workspace = true
+reqwest = { workspace = true, optional = true }
+
+[dev-dependencies]
+fsip-trust = { workspace = true, features = ["testkit"] }
+tokio = { workspace = true, features = ["rt", "macros"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,64 @@
+# FSIP reference server with Keycloak as the authorization server (local development).
+#
+#   ./deploy/gen-secrets.sh            # random secrets into deploy/secrets/
+#   cp <seed of the entitlements key from fsip init> deploy/secrets/entitlements.key
+#   fsip publish --out deploy/public   # static directory
+#   docker compose -f deploy/docker-compose.yml up --build
+#
+# Server:    http://localhost:8080   (public_url, aud/resource of the tokens)
+# Keycloak:  http://localhost:8081   (Issuer http://localhost:8081/realms/fsip, Admin admin/admin)
+# For production: a TLS proxy in front, start instead of start-dev, your own admin credentials.
+
+name: fsip
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Tokens always carry this issuer, even when the server talks to Keycloak internally.
+      KC_HOSTNAME: http://localhost:8081
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./keycloak/fsip-realm.json:/opt/keycloak/data/import/fsip-realm.json:ro
+
+  fsip-serverd:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    depends_on:
+      - keycloak
+    ports:
+      - "8080:8080"
+    environment:
+      FSIP_LOG: info
+      FSIP_SERVERD_CONFIG: /etc/fsip/fsip-serverd.toml
+    volumes:
+      - ./fsip-serverd.example.toml:/etc/fsip/fsip-serverd.toml:ro
+      - ./seed.example.json:/etc/fsip/seed.json:ro
+      - ./public:/srv/fsip/public:ro
+      - fsip-data:/var/lib/fsip
+    secrets:
+      - entitlements.key
+      - webhook.secret
+      - chunk-grant.key
+      - rollout.secret
+    restart: unless-stopped
+
+secrets:
+  entitlements.key:
+    file: ./secrets/entitlements.key
+  webhook.secret:
+    file: ./secrets/webhook.secret
+  chunk-grant.key:
+    file: ./secrets/chunk-grant.key
+  rollout.secret:
+    file: ./secrets/rollout.secret
+
+volumes:
+  fsip-data:

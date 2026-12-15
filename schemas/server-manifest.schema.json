@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:server-manifest",
+  "title": "Server manifest (fsip.json)",
+  "description": "Content of the DSSE envelope at `/.well-known/fsip.json`, type `application/vnd.fsip.server+json`, signed with `targets` (spec §4). `legal` is no longer required by the schema (spec §10: SHOULD).",
+  "type": "object",
+  "properties": {
+    "fsip": {
+      "type": "array",
+      "description": "Supported protocol versions.",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "minItems": 1
+    },
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Appears in the spec example (spec §4), although `targets` files carry no expiry of their own per spec §6; therefore optional."
+    },
+    "server": {
+      "type": "object",
+      "description": "Display details.",
+      "properties": {
+        "name": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        },
+        "icon": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "Icon at `{pub}/assets/{hash}`."
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Publisher."
+        },
+        "homepage": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        },
+        "account_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+          "description": "The server's account management (spec §5)."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "id": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+      "description": "Server ID = SHA-256 of `root/1.json`; never changes (spec §4)."
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Profiles with major version; `core` MUST (spec §2).",
+      "propertyNames": {
+        "anyOf": [
+          {
+            "enum": [
+              "core",
+              "auth",
+              "entitlements",
+              "commerce",
+              "redeem",
+              "feeds",
+              "search",
+              "changes",
+              "live",
+              "health",
+              "reports",
+              "cloud_saves",
+              "telemetry"
+            ]
+          },
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "required": [
+        "core"
+      ]
+    },
+    "requires": {
+      "type": "array",
+      "description": "Profiles/modules with version that a client MUST understand, e.g. `core@1`.",
+      "items": {
+        "type": "string",
+        "pattern": "^([a-z_]+|x-[a-z0-9]+-[a-z0-9._-]+)@[0-9]+$"
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "description": "Base addresses (spec §3). If a value is missing, `/fsip/pub`, `/fsip/me`, `/fsip/chunks` apply.",
+      "properties": {
+        "pub": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/uriReference"
+        },
+        "me": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/uriReference"
+        },
+        "chunks": {
+          "description": "Base address of the chunks; MAY be a list of several addresses, the client uses the first reachable one (spec §7).",
+          "oneOf": [
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/uriReference"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/uriReference"
+              }
+            }
+          ]
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "auth": {
+      "type": "object",
+      "description": "Sign-in (profile `auth`).",
+      "properties": {
+        "issuer": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+          "description": "Authorization server of this FSIP server (spec §5)."
+        },
+        "methods": {
+          "type": "array",
+          "description": "Sign-in methods.",
+          "items": {
+            "description": "Method (spec §5).",
+            "anyOf": [
+              {
+                "enum": [
+                  "none",
+                  "oidc",
+                  "os_sso",
+                  "mtls",
+                  "device_code",
+                  "api_key"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "required_for": {
+          "description": "What sign-in is required for.",
+          "enum": [
+            "none",
+            "some",
+            "all"
+          ]
+        },
+        "client_id": {
+          "type": "string",
+          "description": "Client ID assigned by the identity product; if missing, `urn:fsip:client` applies (spec §5).",
+          "minLength": 1,
+          "default": "urn:fsip:client"
+        },
+        "resource": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url",
+          "description": "Exact value for the `resource` parameter (RFC 8707, spec §5)."
+        },
+        "scope": {
+          "type": "string",
+          "description": "Scope; default `openid fsip` (spec §5).",
+          "default": "openid fsip",
+          "pattern": "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+( [\\x21\\x23-\\x5B\\x5D-\\x7E]+)*$"
+        },
+        "negotiate_endpoint": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+          "description": "Kerberos endpoint (`{as}/negotiate/token`) if Kerberos is possible (spec §3, spec §5)."
+        },
+        "device_binding": {
+          "description": "The server additionally requires a managed device: connection with a device certificate (spec §5).",
+          "enum": [
+            "mtls"
+          ]
+        }
+      },
+      "required": [
+        "issuer",
+        "methods"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "access": {
+      "description": "Access type; displayed in the client.",
+      "enum": [
+        "public",
+        "public_login",
+        "invite",
+        "org_external",
+        "org_only"
+      ]
+    },
+    "content_kinds": {
+      "type": "array",
+      "description": "Offered content kinds.",
+      "items": {
+        "description": "Content kind.",
+        "anyOf": [
+          {
+            "enum": [
+              "app",
+              "package",
+              "document",
+              "collection",
+              "feed",
+              "media",
+              "course",
+              "link",
+              "server-directory"
+            ]
+          },
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+          }
+        ]
+      }
+    },
+    "legal": {
+      "$ref": "urn:fsip:schema:2027-01:legal"
+    },
+    "telemetry": {
+      "type": "object",
+      "description": "Telemetry (spec §9): address, data, purpose. Field names assumed.",
+      "properties": {
+        "url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+          "description": "Target address for POST."
+        },
+        "data": {
+          "type": "array",
+          "description": "Collected data.",
+          "items": {
+            "description": "Kind of data.",
+            "anyOf": [
+              {
+                "enum": [
+                  "metrics",
+                  "crashes"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          }
+        },
+        "purpose": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        }
+      },
+      "required": [
+        "url",
+        "data",
+        "purpose"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "cloud_saves": {
+      "type": "object",
+      "description": "Limits for profile `cloud_saves` (spec §11); if the block is missing, the spec's maximums apply.",
+      "properties": {
+        "max_slot_size": {
+          "type": "integer",
+          "description": "Maximum size of a slot in bytes; at most 256 MiB (spec §11).",
+          "minimum": 1,
+          "maximum": 268435456
+        },
+        "max_slots": {
+          "type": "integer",
+          "description": "Maximum number of slots per item (spec §11).",
+          "minimum": 1
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "moved_to": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+      "description": "New location on a domain move; the client only follows with the same server ID and if the new domain is in `origins` of a valid root (spec §4)."
+    },
+    "attestations": {
+      "type": "array",
+      "description": "Attestations for the whole server (spec §11).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/attestationRef"
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "description": "Delivery hints (spec §4).",
+      "properties": {
+        "max_parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "description": "Maximum number of concurrent fetches of a client per host."
+        },
+        "range": {
+          "type": "boolean",
+          "description": "`{chunks}` answers range requests."
+        }
+      }
+    },
+    "markets": {
+      "$ref": "urn:fsip:schema:2027-01:markets"
+    }
+  },
+  "required": [
+    "fsip",
+    "version",
+    "server",
+    "id",
+    "profiles"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "required": [
+              "auth"
+            ]
+          }
+        },
+        "required": [
+          "profiles"
+        ]
+      },
+      "then": {
+        "required": [
+          "auth"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "required": [
+              "telemetry"
+            ]
+          }
+        },
+        "required": [
+          "profiles"
+        ]
+      },
+      "then": {
+        "required": [
+          "telemetry"
+        ]
+      }
+    }
+  ]
+}

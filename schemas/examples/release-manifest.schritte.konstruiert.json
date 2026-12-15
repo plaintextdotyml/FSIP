@@ -1,0 +1,98 @@
+{
+  "item": "de.firma.tool",
+  "seq": 42,
+  "target": {
+    "os": "windows",
+    "arch": "x64"
+  },
+  "size": 734003200,
+  "parts": [
+    {
+      "hash": "sha256:fbe5a2594fb5dc3b665daba42f50764d76f76028b50d8b41a228a4c41de9b501",
+      "bucket": 197
+    },
+    {
+      "hash": "sha256:e66f4a9a8157881262e4cf8d6a1ad93efa5e0ddbb5e4a0f83a4129ae9b08ea99",
+      "bucket": 223
+    }
+  ],
+  "launch": [
+    {
+      "id": "default",
+      "label": {
+        "de": "Starten"
+      },
+      "exec": "bin/tool.exe",
+      "args": [],
+      "workdir": ".",
+      "env": {
+        "DE_FIRMA_TOOL_MODE": "normal"
+      }
+    }
+  ],
+  "save_paths": [
+    {
+      "base": "user_data",
+      "path": "Firma/Tool"
+    }
+  ],
+  "install_steps": [
+    {
+      "type": "shortcut",
+      "launch": "default",
+      "desktop": true
+    },
+    {
+      "type": "file_association",
+      "extension": ".fbericht",
+      "launch": "default",
+      "mime_type": "application/x-fbericht"
+    },
+    {
+      "type": "url_handler",
+      "scheme": "de.firma.tool",
+      "launch": "default"
+    },
+    {
+      "type": "env_var",
+      "name": "DE_FIRMA_TOOL_HOME",
+      "value": "%LOCALAPPDATA%\\Firma\\Tool"
+    },
+    {
+      "type": "registry",
+      "hive": "HKCU",
+      "key": "Software\\Firma\\Tool\\Settings",
+      "name": "Mode",
+      "value_type": "string",
+      "value": "normal"
+    },
+    {
+      "type": "runtime",
+      "ref": {
+        "server": "sha256:472e66425768e01a378a334ea01a639ba8fd07f00b2794fa2f951d0d8b5b5ddd",
+        "origin": "https://runtimes.example",
+        "item": "com.microsoft.vcredist.2022",
+        "min_seq": 14
+      }
+    },
+    {
+      "type": "firewall_rule",
+      "program": "bin/tool.exe",
+      "protocol": "tcp",
+      "ports": [
+        8080,
+        "9000-9010"
+      ]
+    },
+    {
+      "type": "service",
+      "program": "bin/toolsvc.exe",
+      "start": "delayed"
+    },
+    {
+      "type": "kernel_driver",
+      "driver": "drivers/anticheat.sys"
+    }
+  ],
+  "chunking": "fastcdc"
+}

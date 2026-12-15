@@ -1,0 +1,52 @@
+{
+  "look": 1,
+  "name": "Papier",
+  "schemes": ["light"],
+  "assets": {
+    "paper": {"kind": "pattern", "decorative": true},
+    "ornament": {"kind": "image", "decorative": true},
+    "rule": {"kind": "vector", "decorative": true}
+  },
+  "palette": {
+    "bg": "#f4efe5", "surface": "#fbf8f2", "surface_2": "#ece4d4", "text": "#1d1a15", "text_muted": "#5c5447",
+    "line": "#d9cfbc", "accent": "#a8321c", "accent_2": "#1f3a5f", "c1": "#e8dcc6", "c2": "#c9b99a"
+  },
+  "type": {
+    "display": {"font": "lib:fraunces", "weight": 600, "tracking": -0.025, "size": 76, "leading": 0.96},
+    "heading": {"font": "lib:fraunces", "weight": 600, "tracking": -0.01, "size": 26, "style": "italic"},
+    "text": {"font": "lib:inter", "weight": 400, "leading": 1.6},
+    "scale": "expressive",
+    "features": ["onum", "liga"]
+  },
+  "shape": {"radius": {"s": 2, "m": 4, "l": 6, "xl": 8},
+            "shadows": {"paper": [{"y": 1, "blur": 2, "color": "#3d2f1c", "alpha": 0.12}, {"y": 10, "blur": 24, "color": "#3d2f1c", "alpha": 0.12}]}},
+  "density": "airy",
+  "surfaces": {
+    "page": {"fills": [{"color": "bg"}, {"pattern": "paper", "size": 256, "alpha": 1, "blend": "multiply"}], "width": "normal"},
+    "masthead": {"min_height": 230, "padding": "l",
+                 "layers": [{"kind": "text_deco", "text": "No. 01", "anchor": [1, 0.12], "offset": [-8, 0], "size": {"h": 22}, "opacity": 0.2, "narrow": "hide"},
+                            {"kind": "vector", "asset": "rule", "anchor": [0.5, 1], "offset": [0, -6], "size": {"pct": 100}, "narrow": "keep"}]},
+    "hero": {"fills": [{"color": "surface"}, {"slice": "ornament", "insets": [40, 40, 40, 40], "center": "none", "scale": 1}],
+             "radius": "none", "padding": "xl", "shadow": "paper"},
+    "section": {"padding": "l"},
+    "panel": {"fills": [{"color": "surface"}], "radius": "s", "border": {"color": "line", "width": 1}},
+    "product_header": {"fills": [{"color": "surface"}, {"slice": "ornament", "insets": [40, 40, 40, 40], "center": "none", "scale": 0.75}],
+                       "radius": "none", "shadow": "paper"}
+  },
+  "tiles": {"default": {"variant": "polaroid", "aspect": "4:3", "radius": "s",
+                        "surface": {"fills": [{"color": "surface"}], "border": {"color": "line", "width": 1}},
+                        "shadow": "paper", "hover": "lift", "name": "below"}},
+  "buttons": {
+    "primary": {"fills": [{"color": "text"}], "mask": "rect", "case": "upper", "tracking": 0.12, "min_height": 42, "padding": 24, "motion": "sink",
+                "hover": {"fills": [{"color": "accent"}]},
+                "press": {"fills": [{"color": "#7f2414"}]}},
+    "secondary": {"border": {"color": "text", "width": 1, "alpha": 1}, "mask": "rect", "case": "upper", "tracking": 0.1,
+                  "hover": {"fills": [{"color": "c1"}]}},
+    "link": {"border": {"color": "c2", "width": 1, "alpha": 1}, "mask": "rect", "text": "accent", "padding": 14,
+             "hover": {"fills": [{"color": "c1"}]}}
+  },
+  "motions": {},
+  "styles": {},
+  "product": {"header": {"arrange": "art_left", "title": "text", "backdrop": "none"}},
+  "motion_level": "full"
+}

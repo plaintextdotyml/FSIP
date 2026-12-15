@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in the reference implementation does not work as documented.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. **Security issues must not be reported here**;
+        use [a private security advisory](https://github.com/plaintextdotyml/FSIP/security/advisories/new) instead.
+        Never paste private keys, passphrases, tokens or personal data.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - FSIP client
+        - FSIP Studio
+        - fsip-serverd / server SDK
+        - fsip CLI
+        - libfsip (C API)
+        - Core crates (protocol, trust, delivery, policy, ...)
+        - Scripts / deployment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "0.1.0 or a commit hash"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Ubuntu 24.04 x64, macOS 15 arm64, Windows 11 x64, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and error codes
+      description: Error codes shown in the UI, command output or log lines. Remove secrets first.
+      render: text

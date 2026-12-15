@@ -1,0 +1,35 @@
+{
+  "operator": {
+    "name": "Firma GmbH",
+    "form": "GmbH",
+    "address": "Musterstr. 1, 12345 Musterstadt, DE",
+    "email": "kontakt@firma.de",
+    "phone": "+49 30 1234567",
+    "register": "HRB 12345, AG Musterstadt",
+    "vat_id": "DE123456789"
+  },
+  "country": "DE",
+  "eu_representative": null,
+  "contact_points": [
+    {
+      "for": "authorities",
+      "email": "dsa@firma.de",
+      "languages": [
+        "de",
+        "en"
+      ]
+    },
+    {
+      "for": "users",
+      "email": "support@firma.de",
+      "languages": [
+        "de"
+      ]
+    }
+  ],
+  "terms_url": "https://firma.de/agb",
+  "privacy_url": "https://firma.de/datenschutz",
+  "transparency_report_url": null,
+  "security_contact": "https://firma.de/.well-known/security.txt",
+  "dmca_agent": null
+}

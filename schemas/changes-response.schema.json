@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:changes-response",
+  "title": "Changes (GET {pub}/changes?since=)",
+  "description": "Changes since a snapshot version; not signed, the client MUST verify them against the next signed snapshot root before adopting them permanently (spec §6). Structure assumed (like `snapshot-delta`).",
+  "type": "object",
+  "properties": {
+    "since": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion",
+      "description": "Snapshot version the change refers to."
+    },
+    "files": {
+      "type": "object",
+      "description": "Logical name -> new entry {hash, version} as in the snapshot delta; `null` = removed.",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/logicalName"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "`false`: too old, the client loads the snapshot."
+    }
+  },
+  "required": [
+    "since",
+    "version",
+    "files"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

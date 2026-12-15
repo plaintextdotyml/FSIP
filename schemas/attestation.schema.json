@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:attestation",
+  "title": "Attestation (in-toto Statement v1)",
+  "description": "Content of the DSSE envelope of an attestation, payloadType `application/vnd.in-toto+json` (spec §1, spec §11, appendix B1).",
+  "type": "object",
+  "properties": {
+    "_type": {
+      "const": "https://in-toto.io/Statement/v1"
+    },
+    "subject": {
+      "type": "array",
+      "description": "Subject.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "e.g. `de.indie.game@42` (item@seq)."
+          },
+          "digest": {
+            "type": "object",
+            "description": "Digest per in-toto (hex without prefix).",
+            "properties": {
+              "sha256": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/hex64"
+              }
+            },
+            "required": [
+              "sha256"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "digest"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "predicateType": {
+      "description": "`urn:fsip:attestation:<type>`; others with `x-`.",
+      "anyOf": [
+        {
+          "enum": [
+            "urn:fsip:attestation:domain",
+            "urn:fsip:attestation:publisher",
+            "urn:fsip:attestation:content-scan",
+            "urn:fsip:attestation:manual-review"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^urn:fsip:attestation:x-[a-z0-9]+-"
+        }
+      ]
+    },
+    "predicate": {
+      "type": "object",
+      "properties": {
+        "server": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "Server ID."
+        },
+        "issuer": {
+          "type": "string",
+          "description": "Issuer."
+        },
+        "result": {
+          "description": "Result (`fail` assumed).",
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "method": {
+          "type": "string",
+          "description": "Verification method."
+        },
+        "criteria_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        },
+        "issued_at": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        },
+        "expires": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        },
+        "revocation_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        }
+      },
+      "required": [
+        "server",
+        "issuer",
+        "result",
+        "issued_at",
+        "expires"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "_type",
+    "subject",
+    "predicateType",
+    "predicate"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "predicateType": {
+            "enum": [
+              "urn:fsip:attestation:content-scan",
+              "urn:fsip:attestation:manual-review"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "maxItems": 1,
+            "items": {
+              "properties": {
+                "name": {
+                  "pattern": "^.+@[0-9]+$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

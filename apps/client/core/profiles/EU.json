@@ -1,0 +1,1110 @@
+{
+  "fsip_profile": "country@1",
+  "code": "EU",
+  "name": {
+    "de": "Europäische Union (Basisprofil)",
+    "en": "European Union (base profile)"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [],
+  "summary": {
+    "de": "Gemeinsamer Unterbau für alle EU-Mitgliedstaaten. Länderprofile (DE, FR, ES, IT) erben davon und ergänzen Sprache, Button-Texte, Steuersätze und nationale Besonderheiten. Für Mitgliedstaaten ohne eigenes Profil gilt EU mit englischen Vorgabetexten als Rückfall – die Landessprache bleibt Sache des Betreibers."
+  },
+  "members": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+  ],
+  "languages": {
+    "required": [],
+    "level": "should",
+    "confidence": "likely",
+    "note": {
+      "de": "Kein einheitliches EU-Sprachrecht. Vorvertragliche Informationen müssen klar und verständlich sein; Mitgliedstaaten dürfen Sprachanforderungen stellen (Art. 6 Abs. 7 VRRL). Praktisch: Sprache des Ziellandes."
+    },
+    "sources": [
+      "eu-crd"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial",
+        "note": "geografische Anschrift, kein Postfach"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.phone",
+        "level": "should",
+        "when": "sells_to_consumers",
+        "note": "Art. 6 Abs. 1 Buchst. c VRRL: Telefonnummer und E-Mail"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=eu_vat]",
+        "level": "must",
+        "when": "has_vat_id"
+      },
+      {
+        "field": "legal.operator.supervisory_authority",
+        "level": "must",
+        "when": "regulated_activity"
+      },
+      {
+        "field": "legal.representatives[for=dsa]",
+        "level": "must",
+        "when": "intermediary_not_established_in_eu"
+      },
+      {
+        "field": "legal.representatives[for=gdpr]",
+        "level": "must",
+        "when": "controller_not_established_in_eu"
+      },
+      {
+        "field": "legal.contact_points[for=authorities]",
+        "level": "must",
+        "when": "intermediary"
+      },
+      {
+        "field": "legal.contact_points[for=users]",
+        "level": "must",
+        "when": "intermediary"
+      },
+      {
+        "field": "legal.terms_url",
+        "level": "must",
+        "when": "sells_or_intermediary"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data"
+      },
+      {
+        "field": "legal.accessibility_statement_url",
+        "level": "must",
+        "when": "sells_to_consumers_and_not_microenterprise"
+      },
+      {
+        "field": "legal.dispute_resolution",
+        "level": "should",
+        "when": "sells_to_consumers"
+      }
+    ],
+    "sources": [
+      "eu-ecd",
+      "eu-crd",
+      "eu-dsa",
+      "eu-gdpr",
+      "eu-eaa"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "en": "Order with obligation to pay"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "en": "Subscribe with obligation to pay"
+      },
+      "get_free": {
+        "en": "Get for free"
+      },
+      "request_approval": {
+        "en": "Send for approval"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "label_note": {
+      "de": "Art. 8 Abs. 2 VRRL verlangt die Worte „zahlungspflichtig bestellen“ oder eine entsprechend eindeutige Formulierung in der jeweiligen Sprache; die amtlichen Wortlaute je Sprache stehen in den Länderprofilen."
+    },
+    "pre_contract_info": [
+      "main_characteristics",
+      "seller_identity",
+      "total_price_incl_tax",
+      "payment_and_delivery",
+      "duration_and_termination",
+      "functionality",
+      "compatibility_interoperability",
+      "withdrawal_right_or_loss",
+      "legal_guarantee",
+      "price_personalised_notice"
+    ],
+    "summary_directly_before_button": true,
+    "order_confirmation": "durable_medium",
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "basis": "Art. 9 VRRL",
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "needs": [
+          "express_consent",
+          "acknowledgement_of_loss",
+          "confirmation_on_durable_medium"
+        ],
+        "basis": "Art. 16 Abs. 1 Buchst. m, Art. 8 Abs. 7 VRRL"
+      },
+      "withdrawal_function": {
+        "level": "must",
+        "since": "2026-06-19",
+        "two_step": true,
+        "receipt": "durable_medium_with_timestamp",
+        "must_not_ask_reason": true,
+        "extended_period_if_missing": "12 Monate + 14 Tage (bei fehlender Belehrung)",
+        "basis": "Art. 11a VRRL i. d. F. RL (EU) 2023/2673"
+      }
+    },
+    "price_reduction": {
+      "reference": "lowest_price_30_days",
+      "basis": "Art. 6a RL 98/6/EG"
+    },
+    "confidence": "sure",
+    "sources": [
+      "eu-crd",
+      "eu-2023-2673",
+      "eu-price"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "may",
+      "note": {
+        "de": "Unionsweit noch keine Pflicht zu einem Kündigungsknopf; national in DE und FR. Der Vorschlag für einen Digital Fairness Act (11.11.2026) sieht einfache Kündigung, Erinnerungen vor Verlängerung und aktive Bestätigung nach Gratis-Test vor – noch nicht geltendes Recht."
+      }
+    },
+    "renewal_reminder": {
+      "level": "should"
+    },
+    "confidence": "likely",
+    "sources": [
+      "eu-dfa"
+    ]
+  },
+  "tax": {
+    "name": {
+      "en": "VAT",
+      "de": "MwSt."
+    },
+    "consumer_price": "gross",
+    "show_tax_included_note": true,
+    "place_of_supply": "customer_country",
+    "customer_location_evidence": {
+      "pieces": 2,
+      "note": "zwei einander nicht widersprechende Beweismittel (z. B. Rechnungsanschrift, Zahlungsmittel-Land, IP); ein Beweismittel genügt unter 100.000 EUR Jahresumsatz mit solchen Leistungen"
+    },
+    "registration": {
+      "scheme": "OSS (Union / Nicht-Union)",
+      "threshold": "10.000 EUR nur für in der EU ansässige Kleinstanbieter; Drittlandsanbieter ab dem ersten Umsatz"
+    },
+    "rates_by_country": "siehe Länderprofil; ohne Profil vom Server zu liefern",
+    "seller_tax_id_display": "must_if_exists",
+    "invoice_b2c": "nach Recht des Mitgliedstaats, meist nicht verpflichtend",
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "sure",
+    "sources": [
+      "eu-vat",
+      "eu-price"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "PEGI"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "PEGI": {
+        "levels": [
+          "3",
+          "7",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game",
+          "app"
+        ],
+        "binding": "advisory",
+        "descriptors": [
+          "violence",
+          "bad_language",
+          "fear",
+          "gambling",
+          "sex",
+          "drugs",
+          "discrimination",
+          "in_game_purchases"
+        ]
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 16,
+    "digital_consent_age_note": "Art. 8 DSGVO: 16, Mitgliedstaaten dürfen bis 13 senken",
+    "note": {
+      "de": "PEGI ist Selbstregulierung; rechtliche Bindung nur, wo ein Mitgliedstaat sie anordnet. Online-Plattformen, die Minderjährigen zugänglich sind, müssen angemessene Schutzmaßnahmen treffen (Art. 28 DSA) – das betrifft nur Plattformen im Sinn des DSA."
+    },
+    "confidence": "likely",
+    "sources": [
+      "pegi",
+      "eu-gdpr",
+      "eu-dsa"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "DSGVO",
+      "ePrivacy-RL Art. 5 Abs. 3"
+    ],
+    "privacy_url": "must",
+    "telemetry": {
+      "consent": "opt_in",
+      "separate_for": [
+        "metrics",
+        "crashes"
+      ],
+      "withdraw_anytime": true,
+      "note": "Auslesen von Gerätedaten für nicht unbedingt erforderliche Zwecke braucht Einwilligung"
+    },
+    "rights_links": [
+      "access",
+      "rectification",
+      "erasure",
+      "portability",
+      "objection",
+      "complaint_authority"
+    ],
+    "requests_url": "should",
+    "data_locations": "should",
+    "third_country_transfers": "must_disclose",
+    "representative": "must_if_not_established",
+    "children": {
+      "consent_age": 16,
+      "parental_consent_below": true
+    },
+    "confidence": "sure",
+    "sources": [
+      "eu-gdpr",
+      "eu-eprivacy"
+    ]
+  },
+  "accessibility": {
+    "law": "RL (EU) 2019/882 (EAA)",
+    "applies_since": "2025-06-28",
+    "scope": [
+      "e_commerce_services",
+      "e_books_and_reader_software",
+      "audiovisual_media_access_services"
+    ],
+    "exempt": [
+      "microenterprise_services (<10 Beschäftigte und <= 2 Mio. EUR Umsatz/Bilanz)",
+      "b2b_only"
+    ],
+    "statement": {
+      "level": "must",
+      "field": "legal.accessibility_statement_url",
+      "content": "Anhang V: Beschreibung der Dienstleistung, wie sie die Anforderungen erfüllt, zuständige Behörde"
+    },
+    "standard": "EN 301 549 / WCAG 2.1 AA",
+    "transition": "Bestandsverträge und bisherige Mittel bis 28.06.2030",
+    "ebook_metadata": "should",
+    "client_ui": "Client als Kauf-Oberfläche SOLL selbst EN 301 549 erfüllen",
+    "confidence": "sure",
+    "sources": [
+      "eu-eaa"
+    ]
+  },
+  "reports": {
+    "report_link": "must_if_hosting",
+    "fields": [
+      "explanation",
+      "exact_location",
+      "reporter_name_email",
+      "good_faith_statement"
+    ],
+    "statement_of_reasons": "must_if_hosting",
+    "internal_complaints": "must_if_platform_not_small",
+    "trader_traceability": {
+      "level": "must_if_marketplace_not_small",
+      "fields": [
+        "name",
+        "address",
+        "phone",
+        "email",
+        "id_document_copy(nicht öffentlich)",
+        "payment_account(nicht öffentlich)",
+        "register",
+        "self_certification"
+      ],
+      "basis": "Art. 30 DSA"
+    },
+    "trader_status_label": {
+      "level": "must_if_marketplace",
+      "basis": "Art. 6a Abs. 1 Buchst. b VRRL"
+    },
+    "note": {
+      "de": "Art. 16 DSA trifft Hostingdienste, also Stores, die Inhalte Dritter speichern (Marktplatz, Publisher-Uploads, Nutzerbewertungen). Ein Store, der ausschließlich eigene Inhalte anbietet, ist insoweit kein Vermittlungsdienst; ein Meldeweg bleibt empfehlenswert. Kleinst- und Kleinunternehmen sind von den Plattformpflichten der Art. 20–28 und 30–32 ausgenommen (Art. 19, 29 DSA), nicht von Art. 11–18."
+    },
+    "confidence": "likely",
+    "sources": [
+      "eu-dsa",
+      "eu-crd"
+    ]
+  },
+  "markets": {
+    "note": {
+      "de": "Geoblocking-VO (EU) 2018/302: Kunden dürfen innerhalb der EU nicht wegen Wohnsitz vom Zugang zur Oberfläche ausgeschlossen oder beim Bezahlen benachteiligt werden. Für urheberrechtlich geschützte Inhalte (Software, Spiele, E-Books, Musik) gilt das Verkaufsgebot des Art. 4 nicht, das Verbot der Zugangssperre zur Oberfläche (Art. 3) schon. `markets`, die einzelne EU-Staaten ausschließen, sind deshalb bei nicht urheberrechtlich geschützten Leistungen riskant."
+    },
+    "confidence": "likely",
+    "sources": [
+      "eu-geo"
+    ]
+  },
+  "export_control": {
+    "regime": "VO (EU) 2021/821",
+    "note": {
+      "de": "Frei erhältliche Massenmarkt-Software (Kryptografie-Anmerkung) und „allgemein zugängliche“ Software (Allgemeine Software-Anmerkung) sind nicht gelistet. Reine Authentisierung/Signatur (Ed25519) fällt nicht unter 5A002/5D002. Unabhängig davon gelten Embargos und Sanktionslisten."
+    },
+    "sanctioned_destinations_hint": [
+      "RU",
+      "BY",
+      "KP",
+      "IR",
+      "SY"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "eu-dualuse",
+      "eu-833",
+      "eu-269"
+    ]
+  },
+  "rules": [
+    {
+      "id": "eu.operator.identity",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Name, Anschrift und E-Mail des Betreibers leicht, unmittelbar und ständig erreichbar anzeigen.",
+        "en": "Show the operator’s name, address and email easily, directly and permanently."
+      },
+      "basis": "Art. 5 RL 2000/31/EG; Art. 6 VRRL",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "eu-ecd",
+        "eu-crd"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you offer commercially in the EU, you need to show your name, address and email where customers can always find them.",
+        "learn_more": [
+          "eu-ecd",
+          "eu-crd"
+        ],
+        "do": {
+          "en": "Fill in name, address and email under Legal details."
+        },
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "eu.price.gross",
+      "area": "price",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Verbrauchern den Gesamtpreis einschließlich Steuern anzeigen.",
+        "en": "Show consumers the total price including taxes."
+      },
+      "basis": "Art. 6 Abs. 1 Buchst. e VRRL; RL 98/6/EG",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "eu-crd",
+        "eu-price"
+      ],
+      "when": "consumer_offer",
+      "fields": [
+        "offer.price.price_type"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in the EU, you need to show the total price including taxes.",
+        "learn_more": [
+          "eu-crd",
+          "eu-price"
+        ],
+        "do": {
+          "en": "Enter gross prices under Access and price."
+        },
+        "go": "offer.price.price_type"
+      }
+    },
+    {
+      "id": "eu.order.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf nur mit der gesetzlichen Formulierung der Sprache des Nutzers.",
+        "en": "Order button only with the statutory wording in the user’s language."
+      },
+      "basis": "Art. 8 Abs. 2 VRRL",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "eu-crd"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in the EU, you need an order button with the statutory wording; the client sets it when this profile is on.",
+        "learn_more": [
+          "eu-crd"
+        ]
+      }
+    },
+    {
+      "id": "eu.withdrawal.waiver",
+      "area": "withdrawal",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bei sofortiger Bereitstellung digitaler Inhalte: ausdrückliche Zustimmung und Bestätigung der Kenntnis vom Verlust des Widerrufsrechts, nicht vorangekreuzt; Bestätigung auf dauerhaftem Datenträger durch den Server.",
+        "en": "For immediate delivery of digital content: express consent and acknowledgement of losing the right of withdrawal, not pre-ticked; confirmation on a durable medium by the server."
+      },
+      "basis": "Art. 16 Buchst. m VRRL",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "eu-crd"
+      ],
+      "when": "digital_content_immediate",
+      "hint": {
+        "en": "If you deliver digital content in the EU right after purchase, you need the customer’s express consent and their acknowledgement that the right of withdrawal ends.",
+        "learn_more": [
+          "eu-crd"
+        ]
+      }
+    },
+    {
+      "id": "eu.withdrawal.function",
+      "area": "withdrawal",
+      "level": "must",
+      "actor": "client+server",
+      "text": {
+        "de": "Widerrufsfunktion während der Widerrufsfrist ständig verfügbar, zweistufig, mit Eingangsbestätigung samt Datum und Uhrzeit.",
+        "en": "Withdrawal function always available during the withdrawal period, in two steps, with a receipt including date and time."
+      },
+      "basis": "Art. 11a VRRL (ab 19.06.2026)",
+      "confidence": "sure",
+      "client_action": "show",
+      "sources": [
+        "eu-2023-2673",
+        "de-356a"
+      ],
+      "when": "withdrawal_right_exists",
+      "hint": {
+        "en": "If you sell to customers in the EU who have a right of withdrawal, you need a withdrawal function that stays available for the whole period and confirms receipt with date and time.",
+        "learn_more": [
+          "eu-2023-2673",
+          "de-356a"
+        ],
+        "do": {
+          "en": "Keep in-client withdrawal on, or enter your withdrawal page under Legal details."
+        }
+      }
+    },
+    {
+      "id": "eu.reports.notice",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Meldeweg für rechtswidrige Inhalte, wenn der Store Inhalte Dritter speichert.",
+        "en": "A way to report illegal content if the store hosts third-party content."
+      },
+      "basis": "Art. 16 DSA",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "eu-dsa"
+      ],
+      "when": "hosting",
+      "hint": {
+        "en": "If you host content from others in your store in the EU (other publishers, reviews, comments), you need a way for anyone to report illegal content.",
+        "learn_more": [
+          "eu-dsa"
+        ],
+        "do": {
+          "en": "Turn on reports on your server or enter a contact for reports under Legal details."
+        }
+      }
+    },
+    {
+      "id": "eu.marketplace.trader",
+      "area": "marketplace",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Marktplatz: Angaben der Händler vor Freischaltung erheben und beim Angebot anzeigen; kennzeichnen, ob der Verkäufer Unternehmer ist.",
+        "en": "Marketplace: collect the traders’ details before listing and show them with the offer; state whether the seller is a trader."
+      },
+      "basis": "Art. 30 DSA; Art. 6a VRRL",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "eu-dsa",
+        "eu-crd"
+      ],
+      "when": "marketplace",
+      "fields": [
+        "offer.seller"
+      ],
+      "hint": {
+        "en": "If you let other traders sell through your store in the EU, you need to collect their details before listing them and show them with each offer.",
+        "learn_more": [
+          "eu-dsa",
+          "eu-crd"
+        ],
+        "go": "offer.seller"
+      }
+    },
+    {
+      "id": "eu.privacy.telemetry",
+      "area": "privacy",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Telemetrie erst nach Einwilligung, getrennt nach Zweck, jederzeit widerrufbar.",
+        "en": "Telemetry only after consent, separate per purpose, revocable at any time."
+      },
+      "basis": "Art. 5 Abs. 3 RL 2002/58/EG; Art. 6, 7 DSGVO",
+      "confidence": "sure",
+      "client_action": "block_feature",
+      "sources": [
+        "eu-eprivacy",
+        "eu-gdpr"
+      ],
+      "hint": {
+        "en": "If you collect usage data or crash reports from users in the EU, you need their consent first, separately for each purpose.",
+        "learn_more": [
+          "eu-eprivacy",
+          "eu-gdpr"
+        ]
+      }
+    },
+    {
+      "id": "eu.accessibility.statement",
+      "area": "accessibility",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Erklärung zur Barrierefreiheit des Dienstes verlinken (außer Kleinstunternehmen).",
+        "en": "Link the accessibility statement of the service (except microenterprises)."
+      },
+      "basis": "Art. 13, Anhang V RL (EU) 2019/882",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "eu-eaa"
+      ],
+      "when": "sells_to_consumers_and_not_microenterprise",
+      "fields": [
+        "legal.accessibility_statement_url"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in the EU and are not a microenterprise, you need to link an accessibility statement.",
+        "learn_more": [
+          "eu-eaa"
+        ],
+        "do": {
+          "en": "Enter the address of your accessibility statement under Legal details."
+        },
+        "go": "legal.accessibility_statement_url"
+      }
+    },
+    {
+      "id": "eu.cra",
+      "area": "product_security",
+      "level": "should",
+      "actor": "operator",
+      "text": {
+        "de": "Unterstützungszeitraum (`support_until`) und Sicherheitskontakt angeben; kommerzielle Stores können unter dem Cyber Resilience Act „Händler“ von Produkten mit digitalen Elementen sein (Meldepflichten der Hersteller ab 11.09.2026, übrige Pflichten ab 11.12.2027).",
+        "en": "State the support period (`support_until`) and a security contact; commercial stores may be “distributors” of products with digital elements under the Cyber Resilience Act (manufacturer reporting from 11 Sep 2026, other duties from 11 Dec 2027)."
+      },
+      "basis": "VO (EU) 2024/2847",
+      "confidence": "unclear",
+      "client_action": "none",
+      "sources": [
+        "eu-cra"
+      ],
+      "hint": {
+        "en": "If you distribute software commercially in the EU, check whether the Cyber Resilience Act applies to you, and state a support period and a security contact.",
+        "learn_more": [
+          "eu-cra"
+        ]
+      }
+    },
+    {
+      "id": "eu.feedback.reasons",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "feedback_text",
+      "basis": "Art. 17 DSA",
+      "text": {
+        "de": "Jede Einschränkung eines Beitrags begründen (Maßnahme, Grund, Sachverhalt, Rechtsbehelf).",
+        "en": "State reasons for every restriction of a post (measure, ground, facts, redress)."
+      },
+      "sources": [
+        "eu-dsa"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you remove or restrict a review or comment from a user in the EU, you need to tell them what you did, why, and how they can object.",
+        "learn_more": [
+          "eu-dsa"
+        ]
+      }
+    },
+    {
+      "id": "eu.feedback.rules",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "feedback_text",
+      "basis": "Art. 14 DSA",
+      "text": {
+        "de": "Regeln für Beiträge und Moderation in den Bedingungen beschreiben.",
+        "en": "Describe rules for posts and moderation in the terms."
+      },
+      "sources": [
+        "eu-dsa"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let users in the EU post in your store, you need to describe your rules and how you moderate in your terms.",
+        "learn_more": [
+          "eu-dsa"
+        ]
+      }
+    },
+    {
+      "id": "eu.feedback.complaints",
+      "area": "reports",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "unclear",
+      "client_action": "none",
+      "when": "feedback_text_and_platform_and_not_small_enterprise",
+      "basis": "Art. 19–24 DSA",
+      "text": {
+        "de": "Online-Plattformen ohne Ausnahme für Kleinunternehmen: internes Beschwerdeverfahren und weitere Pflichten.",
+        "en": "Online platforms without the small-enterprise exemption: internal complaint system and further duties."
+      },
+      "sources": [
+        "eu-dsa"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let users in the EU post in your store and are not a small enterprise, check whether you need an internal complaint system and the other platform duties.",
+        "learn_more": [
+          "eu-dsa"
+        ]
+      }
+    },
+    {
+      "id": "eu.reviews.verification",
+      "area": "product_info",
+      "level": "must",
+      "actor": "operator",
+      "confidence": "sure",
+      "client_action": "none",
+      "when": "feedback_reviews",
+      "basis": "Art. 7 Abs. 6, Anhang I Nr. 23b, 23c RL 2005/29/EG",
+      "text": {
+        "de": "Angeben, ob und wie sichergestellt wird, dass Bewertungen von Nutzern stammen.",
+        "en": "State whether and how you ensure that ratings come from people who used the item."
+      },
+      "sources": [
+        "eu-ucpd",
+        "eu-omnibus"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you show customer reviews in the EU, you need to say whether and how you make sure they come from people who used the item.",
+        "learn_more": [
+          "eu-ucpd",
+          "eu-omnibus"
+        ]
+      }
+    },
+    {
+      "id": "eu.feedback.minors",
+      "area": "privacy",
+      "level": "should",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "feedback_text",
+      "basis": "Art. 8 DSGVO",
+      "text": {
+        "de": "Einwilligungsalter je Mitgliedstaat (13 bis 16) beachten.",
+        "en": "Mind the age of consent per member state (13 to 16)."
+      },
+      "sources": [
+        "eu-gdpr"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let children in the EU create accounts in your store, you should check the age of consent for data processing in each country (13 to 16).",
+        "learn_more": [
+          "eu-gdpr"
+        ]
+      }
+    },
+    {
+      "id": "eu.links.paid",
+      "area": "order",
+      "level": "should",
+      "actor": "operator",
+      "confidence": "likely",
+      "client_action": "none",
+      "when": "access_links",
+      "basis": "RL 2011/83/EU",
+      "text": {
+        "de": "Wer anderswo für einen Zugangslink zahlt, ist Kunde des Betreibers.",
+        "en": "People who pay elsewhere for an access link are customers of the operator."
+      },
+      "sources": [
+        "eu-crd"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you let people in the EU pay elsewhere for an access link to your store, you should treat them as your customers under consumer law.",
+        "learn_more": [
+          "eu-crd"
+        ]
+      }
+    },
+    {
+      "id": "eu.notify.marketing",
+      "area": "privacy",
+      "level": "should",
+      "actor": "operator",
+      "confidence": "unclear",
+      "client_action": "none",
+      "when": "news_sale_alerts",
+      "basis": "Art. 13 RL 2002/58/EG",
+      "text": {
+        "de": "Werbliche System-Benachrichtigungen brauchen womöglich eine vorherige Einwilligung.",
+        "en": "Promotional system notifications may need prior consent."
+      },
+      "sources": [
+        "eu-eprivacy"
+      ],
+      "fields": [],
+      "hint": {
+        "en": "If you send sale alerts to users in the EU, check whether you need their prior consent.",
+        "learn_more": [
+          "eu-eprivacy"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "eu.q.commercial",
+      "ask": {
+        "de": "Bietest du geschäftsmäßig an (auch werbefinanziert oder gegen Spenden)?",
+        "en": "Do you offer commercially (also ad-funded or for donations)?"
+      },
+      "sets": "commercial"
+    },
+    {
+      "id": "eu.q.consumers",
+      "ask": {
+        "de": "Verkaufst du an Verbraucher?",
+        "en": "Do you sell to consumers?"
+      },
+      "sets": "sells_to_consumers"
+    },
+    {
+      "id": "eu.q.thirdparty",
+      "ask": {
+        "de": "Speichert dein Store Inhalte Dritter (andere Herausgeber, Verkäufer, Nutzerbewertungen)?",
+        "en": "Does your store host third-party content (other publishers, sellers, user reviews)?"
+      },
+      "sets": "hosting"
+    },
+    {
+      "id": "eu.q.marketplace",
+      "ask": {
+        "de": "Schließen Verbraucher Verträge mit anderen Verkäufern als dir?",
+        "en": "Do consumers conclude contracts with sellers other than you?"
+      },
+      "sets": "marketplace"
+    },
+    {
+      "id": "eu.q.size",
+      "ask": {
+        "de": "Weniger als 10 Beschäftigte und höchstens 2 Mio. EUR Jahresumsatz? (Kleinstunternehmen)",
+        "en": "Fewer than 10 employees and at most EUR 2 million annual turnover? (Microenterprise)"
+      },
+      "sets": "microenterprise"
+    },
+    {
+      "id": "eu.q.seat",
+      "ask": {
+        "de": "Hast du eine Niederlassung in der EU? Wenn nein: Vertreter nach DSA/DSGVO benennen.",
+        "en": "Are you established in the EU? If not, name representatives under the DSA and GDPR."
+      },
+      "sets": "established_in_eu"
+    },
+    {
+      "id": "eu.q.vat",
+      "ask": {
+        "de": "Wer führt die Mehrwertsteuer ab – du selbst (OSS) oder ein Merchant of Record?",
+        "en": "Who pays the VAT – you (OSS) or a merchant of record?"
+      },
+      "sets": "tax_handler"
+    }
+  ],
+  "sources": [
+    {
+      "id": "eu-crd",
+      "title": "Richtlinie 2011/83/EU (Verbraucherrechte), Art. 6, 8, 16",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-ecd",
+      "title": "Richtlinie 2000/31/EG (E-Commerce), Art. 5",
+      "url": "https://eur-lex.europa.eu/eli/dir/2000/31/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-dsa",
+      "title": "Verordnung (EU) 2022/2065 (DSA), Art. 11-17, 20, 29-32",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-gdpr",
+      "title": "Verordnung (EU) 2016/679 (DSGVO), Art. 8, 12-22, 27",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-eaa",
+      "title": "Richtlinie (EU) 2019/882 (European Accessibility Act), Art. 2, 4, 13, Anhang I und V",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-2023-2673",
+      "title": "Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art. 11a VRRL; anzuwenden ab 19.06.2026)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-price",
+      "title": "Richtlinie 98/6/EG (Preisangaben), Art. 6a (Preisermaessigungen)",
+      "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-dfa",
+      "title": "Lewis Silkin, Kommission legt Digital Fairness Act vor (11.11.2026, Vorschlag)",
+      "url": "https://www.lewissilkin.com/insights/2026/11/11/european-commission-publishes-long-awaited-digital-fairness-act-102o9b5",
+      "checked": true,
+      "official": false,
+      "publisher": "lewissilkin.com",
+      "lang": "en"
+    },
+    {
+      "id": "eu-vat",
+      "title": "Richtlinie 2006/112/EG (MwSt), Art. 58, 369a ff. (OSS); DVO (EU) 282/2011 Art. 24a-24f",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "pegi",
+      "title": "PEGI, Alterskennzeichen 3/7/12/16/18",
+      "url": "https://pegi.info/",
+      "checked": false,
+      "official": false,
+      "publisher": "pegi.info",
+      "lang": "en"
+    },
+    {
+      "id": "eu-eprivacy",
+      "title": "Richtlinie 2002/58/EG, Art. 5 Abs. 3 (Zugriff auf Endgeraete)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-geo",
+      "title": "Verordnung (EU) 2018/302 (Geoblocking)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2018/302/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-dualuse",
+      "title": "Verordnung (EU) 2021/821 (Dual-Use), Anhang I Kat. 5 Teil 2, Kryptografie-Anmerkung, Allgemeine Software-Anmerkung",
+      "url": "https://eur-lex.europa.eu/eli/reg/2021/821/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-833",
+      "title": "Verordnung (EU) Nr. 833/2014 (Russland-Sanktionen), Art. 2, 2a, 5b, 5n, 12",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/833",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-269",
+      "title": "Verordnung (EU) Nr. 269/2014 (gelistete Personen, Bereitstellungsverbot)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/269",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "de-356a",
+      "title": "IHK Braunschweig, Widerrufsbutton (§ 356a BGB, seit 19.06.2026)",
+      "url": "https://www.ihk.de/braunschweig/beratung-und-service/rechtsthemen/wirtschaftsrecht-von-a-bis-z/internet-und-recht2/widerrufs-button-verpflichtend-seit-juni-2026-7103310",
+      "checked": true,
+      "official": false,
+      "publisher": "ihk.de",
+      "lang": "de"
+    },
+    {
+      "id": "eu-cra",
+      "title": "Verordnung (EU) 2024/2847 (Cyber Resilience Act)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-ucpd",
+      "title": "Directive 2005/29/EC (Unfair Commercial Practices), Art. 7(6), Annex I No. 23b, 23c",
+      "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj",
+      "checked": true,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-omnibus",
+      "title": "Directive (EU) 2019/2161 (Omnibus)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj",
+      "checked": true,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slots": [
+    {
+      "slot": "slot1",
+      "etag": "\"7f3a\"",
+      "updated": "2026-12-11T09:00:00Z",
+      "device": "Annas Laptop",
+      "size": 1048576
+    },
+    {
+      "slot": "autosave",
+      "etag": "\"91c0\"",
+      "updated": "2026-12-10T20:15:00Z",
+      "size": 2048
+    }
+  ]
+}

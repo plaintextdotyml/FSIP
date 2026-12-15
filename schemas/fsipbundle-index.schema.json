@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:fsipbundle-index",
+  "title": "Offline bundle index (index.json in the .fsipbundle)",
+  "description": "`index.json` at the root of a `.fsipbundle` (ZIP without compression, spec §7). The bundle contains all root versions from `root/1.json` on, server manifest, timestamp and snapshot root at creation time, the required snapshot nodes, release lists, release manifests with parts and all chunks; optionally an offline entitlement. Field names are assumptions. Expired timestamps/snapshots in the bundle are valid as long as the bundle is not older than the policy's `bundle_max_age_days` (default 90).",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "fsipbundle"
+    },
+    "fsip": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$"
+    },
+    "server_id": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+    },
+    "created": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Creation time; basis for `bundle_max_age_days`."
+    },
+    "roots": {
+      "type": "array",
+      "description": "Paths of all root versions from `root/1.json` on, without gaps and ascending.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+      },
+      "minItems": 1,
+      "prefixItems": [
+        {
+          "const": "root/1.json"
+        }
+      ]
+    },
+    "server_manifest": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+      "description": "Path of the server manifest (DSSE)."
+    },
+    "timestamp": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+      "description": "Path of the timestamp (DSSE) at creation time."
+    },
+    "snapshot": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+      "description": "Path of the snapshot root (DSSE)."
+    },
+    "snapshot_nodes": {
+      "type": "array",
+      "description": "Contained snapshot nodes (`snapshot-node/<hex>.json`).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+      }
+    },
+    "releases": {
+      "type": "object",
+      "description": "Item ID -> path of the release list (DSSE).",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+      },
+      "additionalProperties": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+      },
+      "minProperties": 1
+    },
+    "manifests": {
+      "type": "array",
+      "description": "Contained manifest heads (`manifests/<hex>.json`).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+      },
+      "minItems": 1
+    },
+    "manifest_parts": {
+      "type": "array",
+      "description": "Contained manifest parts (`manifests/<hex>.json`).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "description": "Contained chunks (`chunks/<hex>`).",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+      }
+    },
+    "offline_entitlement": {
+      "type": "object",
+      "description": "Optional offline entitlement for protected content (spec §7).",
+      "properties": {
+        "entitlements": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+          "description": "Entitlements head (DSSE), bound to the device certificate (`cnf.x5t#S256`)."
+        },
+        "items": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+          "description": "Entitlements list for the head."
+        },
+        "keys": {
+          "type": "object",
+          "description": "Item ID -> path of the key list (DSSE, schema `keys`).",
+          "propertyNames": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          },
+          "additionalProperties": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          }
+        },
+        "x5t#S256": {
+          "type": "string",
+          "description": "Thumbprint of the target device's device certificate (Base64url).",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      },
+      "required": [
+        "entitlements",
+        "items",
+        "x5t#S256"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "format",
+    "fsip",
+    "server_id",
+    "created",
+    "roots",
+    "server_manifest",
+    "timestamp",
+    "snapshot",
+    "releases",
+    "manifests"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

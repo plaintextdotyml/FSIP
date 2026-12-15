@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:report-request",
+  "title": "Report (POST {pub}/reports)",
+  "description": "Report of illegal content (spec §10).",
+  "type": "object",
+  "properties": {
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "reason": {
+      "description": "Reason.",
+      "enum": [
+        "copyright",
+        "trademark",
+        "illegal",
+        "malware",
+        "minors",
+        "privacy",
+        "other"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "description": "Statement of reasons."
+    },
+    "location": {
+      "type": "string",
+      "description": "Location, e.g. `description`."
+    },
+    "reporter": {
+      "type": "object",
+      "description": "Reporting person.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name."
+        },
+        "email": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/email"
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "good_faith": {
+      "type": "boolean",
+      "description": "Good-faith statement."
+    }
+  },
+  "required": [
+    "item",
+    "reason",
+    "explanation"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

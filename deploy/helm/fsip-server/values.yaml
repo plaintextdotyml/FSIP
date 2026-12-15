@@ -1,0 +1,97 @@
+# Values for fsip-server. Everything important is under `config` and `secrets`.
+
+image:
+  repository: ghcr.io/example/fsip-serverd
+  tag: ""            # default: appVersion
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+config:
+  # Address as clients see it (ingress/CDN). The server checks DPoP htu against it.
+  publicUrl: https://store.example.de
+  # Proxies/ingress controllers whose X-Forwarded-For is honoured (pod/node network).
+  trustedProxies: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+  # Sign-in: empty = public store without accounts.
+  auth:
+    issuer: ""
+    discovery: true
+    jwksUrl: ""      # internal JWKS address if the issuer has a different external name
+  # Files from `fsip publish`: object storage (recommended) …
+  blobs:
+    enabled: true
+    endpoint: https://s3.eu-central-1.amazonaws.com
+    region: eu-central-1
+    bucket: mein-store
+    prefix: ""
+    pathStyle: false
+    # proxy: the server streams; redirect: 307 to a presigned address/CDN (chunks only)
+    mode: proxy
+    publicBaseUrl: ""
+  # … or a directory (e.g. a PVC at /srv/fsip/public) if blobs.enabled=false.
+  staticDir: /srv/fsip/public
+  serverId: ""       # required with blobs: sha256:… (fsip-serverd check shows it)
+  # Redis for replay protection/rate limits/live notices (address in the secret `redis-url`).
+  redis: true
+  shutdown:
+    drainSecs: 5
+    graceSecs: 20
+  log:
+    format: json
+    level: info
+    access: false
+  otel:
+    endpoint: ""     # e.g. http://otel-collector:4318 (image with the otel feature)
+  # Additional TOML lines (e.g. [profiles], [paths]); appended to the configuration.
+  extraToml: ""
+
+secrets:
+  # Existing secret with these keys (recommended, e.g. from External Secrets):
+  #   postgres-url, redis-url, entitlements-key (only with sign-in),
+  #   s3-access-key-id, s3-secret-access-key (with blobs), passphrase (optional)
+  existingSecret: ""
+  # Only for trying things out: values inline (they end up in the Helm release!).
+  create: false
+  values: {}
+
+# Volume with the store if blobs.enabled=false.
+storeVolume: {}
+#  persistentVolumeClaim:
+#    claimName: fsip-public
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: store.example.de
+  tlsSecretName: fsip-store-tls
+  annotations:
+    # Do not buffer SSE (live notices), keep it open for a long time.
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1
+
+metrics:
+  # ServiceMonitor for the Prometheus Operator.
+  serviceMonitor: false
+
+resources:
+  requests: { cpu: 100m, memory: 64Mi }
+  limits: { memory: 256Mi }
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}

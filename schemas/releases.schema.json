@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:releases",
+  "title": "Release list (releases/{hash}.json)",
+  "description": "Releases, channels, update rules, changelog of an entry; signed with `targets` (spec §7). The file's `version` increases with every change; `seq` is unique per release (checked by `validate.py`). No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "default_channel": {
+      "type": "string",
+      "description": "Channel for releases without `channel` (spec §7).",
+      "minLength": 1
+    },
+    "releases": {
+      "type": "array",
+      "description": "Releases.",
+      "items": {
+        "type": "object",
+        "description": "A release.",
+        "properties": {
+          "seq": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/seq"
+          },
+          "version": {
+            "type": "string",
+            "description": "Display version, for display only (spec §7)."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Channel, e.g. `stable`, `beta`; if missing, `default_channel` applies (spec §7).",
+            "minLength": 1
+          },
+          "released_at": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "release_at": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+            "description": "Unlock time: pre-download of encrypted chunks, keys only from this time on (spec §7, spec §8)."
+          },
+          "update_policy": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "Update rule (spec §7).",
+                "enum": [
+                  "optional",
+                  "recommended",
+                  "required",
+                  "required_by",
+                  "security"
+                ]
+              },
+              "deadline": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true,
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "required_by"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "deadline"
+              ]
+            }
+          },
+          "rollout": {
+            "type": "object",
+            "properties": {
+              "percent": {
+                "type": "integer",
+                "description": "Applies to groups smaller than `percent`; group = first two bytes of SHA-256(seed or device ID || item ID || seq) modulo 100 (spec §7).",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "percent"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true
+          },
+          "targets": {
+            "type": "array",
+            "description": "Platform targets.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "os": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/os"
+                },
+                "arch": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/arch"
+                },
+                "min_os": {
+                  "type": "string",
+                  "description": "Minimum operating system version."
+                },
+                "manifest": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+                  "description": "Head of the release manifest at `{pub}/manifests/{hash}.json`."
+                }
+              },
+              "required": [
+                "os",
+                "arch",
+                "manifest"
+              ],
+              "patternProperties": {
+                "^x-[a-z0-9]+-": {
+                  "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                }
+              },
+              "additionalProperties": true
+            },
+            "minItems": 1
+          },
+          "changelog": {
+            "type": "array",
+            "description": "Changes.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "description": "Category, e.g. `security`, `feature`, `fix`."
+                },
+                "blocks": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks"
+                }
+              },
+              "required": [
+                "blocks"
+              ],
+              "patternProperties": {
+                "^x-[a-z0-9]+-": {
+                  "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "seq",
+          "version",
+          "targets"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "revoked": {
+      "type": "array",
+      "description": "Revoked `seq` values.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/seq"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "item",
+    "version",
+    "releases"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "releases": {
+            "contains": {
+              "not": {
+                "required": [
+                  "channel"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "releases"
+        ]
+      },
+      "then": {
+        "required": [
+          "default_channel"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Build output
+target/
+**/target/
+
+# Partial downloads written by the client
+*.fsip-part
+
+# Local secrets and generated deployment output (see docs/server-operations.md)
+deploy/secrets/
+deploy/public/
+deploy/cluster/secrets/
+deploy/cluster/public/
+
+# Private keys never belong in the repository. Test fixtures use *.key.json
+# (sealed, test-only) and are tracked explicitly.
+*.key
+*.pem
+*.p12
+*.pfx
+id_ed25519*
+id_rsa*
+
+# Local age-rating logo pack: official rating marks may only be used with a licence,
+# so they are never committed or exported (README and example stay).
+apps/client/ui/ratings/*
+!apps/client/ui/ratings/README.md
+!apps/client/ui/ratings/ratings.example.json
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python helpers in scripts/
+__pycache__/
+*.pyc

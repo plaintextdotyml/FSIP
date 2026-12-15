@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:chunk-grant-response",
+  "title": "Chunk grant (response to POST {me}/chunk-grant)",
+  "description": "Short-lived access token (10 to 60 minutes). The client appends it as query parameter `fsip_grant` to every chunk address (`{chunks}/{hash}?fsip_grant=...`), never in the path (spec §7).",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "type": "string",
+      "description": "Access token; only URL-safe characters so it fits into the query string without encoding.",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "^[A-Za-z0-9._~-]+$"
+    },
+    "expires_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Expiry, 10 to 60 minutes after issuance."
+    }
+  },
+  "required": [
+    "grant",
+    "expires_at"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

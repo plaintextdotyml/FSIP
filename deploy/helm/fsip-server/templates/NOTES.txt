@@ -1,0 +1,9 @@
+fsip-server is installed: {{ .Values.config.publicUrl }}
+
+Check:
+  kubectl get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+  kubectl port-forward svc/{{ include "fsip.fullname" . }} 9090:9090 &
+  curl -s localhost:9090/readyz; curl -s localhost:9090/metrics | head
+
+Upload the store files (after every `fsip publish`):
+  fsip-serverd upload --config <configuration with [blobs]> <output directory>

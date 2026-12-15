@@ -1,0 +1,58 @@
+[package]
+name = "fsip-client"
+description = "FSIP reference client (Tauri 2): Rust core and its own UI"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/plaintextdotyml/FSIP"
+authors = ["The FSIP Authors"]
+publish = false
+default-run = "fsip-client"
+
+# Separate workspace: Tauri needs the system WebView libraries; this keeps the core
+# crates buildable without GUI dependencies (`cargo build` in the repository root).
+[workspace]
+
+[lib]
+name = "fsip_client_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+# For the plugin configuration in `generate_context!`.
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+fsip-client-core = { path = "../core" }
+fsip-install = { path = "../../../crates/fsip-install" }
+fsip-auth = { path = "../../../crates/fsip-auth" }
+fsip-policy = { path = "../../../crates/fsip-policy" }
+fsip-protocol = { path = "../../../crates/fsip-protocol" }
+fsip-look = { path = "../../../crates/fsip-look" }
+# FSIP links (`fsip:`): registration in the bundle (Info.plist, registry, .desktop) and
+# hand-over to the running instance.
+tauri-plugin-deep-link = "2"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+# System notifications (only behind the switch in Settings -> Notifications).
+tauri-plugin-notification = "2"
+# System languages (macOS/Windows: system APIs; Linux: LANG).
+sys-locale = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+codegen-units = 4
+lto = false
+strip = true

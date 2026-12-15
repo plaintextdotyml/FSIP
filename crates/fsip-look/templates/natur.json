@@ -1,0 +1,62 @@
+{
+  "look": 1,
+  "name": "Natur",
+  "schemes": ["light"],
+  "assets": {
+    "hills": {"kind": "vector", "decorative": true},
+    "sprig": {"kind": "vector", "decorative": true}
+  },
+  "palette": {
+    "bg": "#f3f5ee", "surface": "#ffffff", "surface_2": "#e6ede0", "text": "#1a2a1e", "text_muted": "#4f6352",
+    "line": "#d6dfcf", "accent": "#2f6b45", "accent_2": "#c99a2e", "c1": "#dcebd4", "c2": "#a9c79c", "c3": "#f6e7c1"
+  },
+  "type": {
+    "display": {"font": "lib:fraunces", "weight": 650, "tracking": -0.03, "size": 68, "leading": 0.98},
+    "heading": {"font": "lib:nunito", "weight": 800, "tracking": -0.01, "size": 22},
+    "text": {"font": "lib:nunito", "weight": 500, "leading": 1.6},
+    "scale": "expressive"
+  },
+  "shape": {"radius": {"s": 10, "m": 16, "l": 24, "xl": 32},
+            "shadows": {"soft": [{"y": 2, "blur": 6, "color": "#2b4a2f", "alpha": 0.06}, {"y": 14, "blur": 32, "color": "#2b4a2f", "alpha": 0.1}],
+                        "leaf": [{"y": 4, "blur": 12, "color": "#2f6b45", "alpha": 0.28}]}},
+  "density": "airy",
+  "surfaces": {
+    "page": {"fills": [{"color": "bg"},
+                       {"gradient": "radial", "at": [0.0, 0.0], "radius": 0.9, "stops": [{"at": 0, "color": "c3", "alpha": 0.7}, {"at": 1, "color": "c3", "alpha": 0}]}],
+             "attach": "fixed"},
+    "masthead": {"fills": [{"gradient": "linear", "angle": 180, "space": "oklab", "stops": [{"at": 0, "color": "#eef4e6"}, {"at": 1, "color": "#dcead2"}]},
+                           {"gradient": "radial", "at": [0.82, 0.15], "radius": 0.45, "stops": [{"at": 0, "color": "#fff6d8", "alpha": 0.95}, {"at": 1, "color": "#fff6d8", "alpha": 0}]}],
+                 "min_height": 330, "radius": "xl", "padding": "xl",
+                 "layers": [
+                   {"kind": "fx", "fx": "particles_soft", "params": {"density": 0.3, "size": 0.5, "speed": 0.2, "alpha": 0.55, "colors": ["#e8c76a", "#ffffff"], "seed": 5}, "fallback": "none"},
+                   {"kind": "vector", "asset": "hills", "anchor": [0.5, 1], "offset": [0, 2], "size": {"pct": 100}, "narrow": "keep"},
+                   {"kind": "vector", "asset": "sprig", "anchor": [1, 0], "offset": [-24, 18], "size": {"w": 210}, "rotate": 4, "opacity": 0.9, "narrow": "hide",
+                    "motion": [{"on": "loop", "use": "sway"}]}
+                 ]},
+    "hero": {"fills": [{"color": "surface"}], "radius": "xl", "padding": "xl", "shadow": "soft"},
+    "section": {"fills": [{"color": "surface_2", "alpha": 0.6}], "radius": "xl", "padding": "l"},
+    "panel": {"fills": [{"color": "surface"}], "radius": "l", "shadow": "soft"},
+    "product_header": {"fills": [{"gradient": "linear", "angle": 160, "space": "oklab", "stops": [{"at": 0, "color": "#f7faf2"}, {"at": 1, "color": "#e2edd9"}]},
+                                 {"gradient": "radial", "at": [0.95, 0.0], "radius": 0.6, "stops": [{"at": 0, "color": "#fff3cf", "alpha": 0.9}, {"at": 1, "color": "#fff3cf", "alpha": 0}]}],
+                       "radius": "xl", "shadow": "soft"},
+    "footer": {"fills": [{"color": "surface_2"}], "radius": "xl"}
+  },
+  "tiles": {"default": {"variant": "card", "aspect": "4:3", "radius": "l",
+                        "surface": {"fills": [{"color": "surface"}]},
+                        "shadow": "soft", "hover": "lift", "name": "below"}},
+  "buttons": {
+    "primary": {"fills": [{"color": "accent"}], "radius": "pill", "mask": "pill", "min_height": 42, "padding": 24, "motion": "pop",
+                "shadow": "leaf",
+                "hover": {"fills": [{"color": "#285d3c"}]},
+                "press": {"fills": [{"color": "#214e32"}], "shadow": "none"}},
+    "secondary": {"fills": [{"color": "c1"}], "mask": "pill", "text": "#1f4a30", "motion": "pop",
+                  "border": {"color": "#5d8a63", "width": 1, "alpha": 1},
+                  "hover": {"fills": [{"color": "#cfe3c5"}]}},
+    "link": {"fills": [{"color": "c1"}], "mask": "pill", "text": "#1f4a30", "padding": 16,
+             "hover": {"fills": [{"color": "c2", "alpha": 0.6}]}}
+  },
+  "motions": {},
+  "styles": {},
+  "product": {"header": {"arrange": "art_right", "title": "text", "backdrop": "none"}},
+  "motion_level": "full"
+}

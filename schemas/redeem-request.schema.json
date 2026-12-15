@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:redeem-request",
+  "title": "Redeem (POST {me}/redeem)",
+  "description": "With `Idempotency-Key` (spec §8). Response: the new entitlements head as a DSSE envelope as with `GET {me}/entitlements` (schema `dsse-envelope` with `entitlements`); the client loads the list via `items_hash`. Unknown code: `404 not_found`, already redeemed: `409 already_owned`.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Key or voucher.",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

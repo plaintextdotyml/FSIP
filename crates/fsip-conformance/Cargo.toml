@@ -1,0 +1,33 @@
+[package]
+name = "fsip-conformance"
+description = "fsip-conformance: checks third-party FSIP servers by URL (public checks without an account, account checks with a test issuer)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+fsip-delivery = { workspace = true, features = ["http"] }
+fsip-inspect.workspace = true
+fsip-admin = { workspace = true, features = ["client"] }
+fsip-keyfile.workspace = true
+fsip-server = { workspace = true, features = ["conformance"] }
+serde_json.workspace = true
+hex.workspace = true
+rand_core.workspace = true
+reqwest.workspace = true
+url.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "fsip-conformance"
+path = "src/bin/fsip-conformance.rs"
+
+[lints]
+workspace = true

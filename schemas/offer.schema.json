@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:offer",
+  "title": "Offer (GET {pub}/offers/{id})",
+  "description": "Price, seller, legal texts (spec §8, spec §10). Price type per target country (country profile `tax.consumer_price`), no longer gross everywhere (change 2027-01-I).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Offer ID."
+    },
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "name": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+    },
+    "price": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/price"
+    },
+    "tax_note": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText",
+      "description": "Tax notice."
+    },
+    "seller": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/seller"
+    },
+    "legal": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks",
+      "description": "Legal texts as blocks."
+    },
+    "consumer": {
+      "type": "boolean",
+      "description": "Offer to consumers; then `price_type` MUST be `gross` (field name assumed)."
+    },
+    "subscription": {
+      "type": "object",
+      "description": "Subscription (change 2027-01-I)",
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^P"
+        },
+        "renewal": {
+          "enum": [
+            "auto",
+            "manual"
+          ]
+        },
+        "min_term": {
+          "type": "string"
+        },
+        "cancel_notice": {
+          "type": "string"
+        },
+        "trial": {
+          "type": "object",
+          "properties": {
+            "period": {
+              "type": "string"
+            },
+            "then_price": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+            }
+          },
+          "required": [
+            "period"
+          ]
+        },
+        "cancel": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "in_client",
+                "url"
+              ]
+            },
+            "url": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+            }
+          },
+          "required": [
+            "method"
+          ]
+        }
+      },
+      "required": [
+        "period"
+      ],
+      "additionalProperties": true
+    },
+    "adult_only": {
+      "type": "boolean",
+      "description": "Adults only (spec §10)."
+    },
+    "age_rating": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/ageRating"
+    },
+    "support_until": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "sbom_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+    },
+    "markets_exclude": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+      },
+      "description": "Countries in which the offer never applies (change 2027-01-I)"
+    },
+    "perpetual": {
+      "type": "boolean",
+      "description": "Permanently usable offline and not revocable (exempt from the California license notice) (change 2027-01-I)"
+    }
+  },
+  "required": [
+    "id",
+    "price",
+    "seller",
+    "legal"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "if": {
+    "properties": {
+      "consumer": {
+        "const": true
+      }
+    },
+    "required": [
+      "consumer"
+    ]
+  },
+  "then": {
+    "properties": {
+      "price": {
+        "properties": {
+          "price_type": {
+            "const": "gross"
+          }
+        }
+      }
+    }
+  }
+}

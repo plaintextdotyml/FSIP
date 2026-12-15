@@ -1,0 +1,33 @@
+{
+  "part": 0,
+  "version": 3,
+  "mode": "lazy",
+  "parts": 1,
+  "categories": [
+    {
+      "id": "produktivitaet",
+      "name": {
+        "de": "Produktivitaet"
+      }
+    }
+  ],
+  "facets": [
+    {
+      "id": "os",
+      "name": "t:facet.os",
+      "values": [
+        {
+          "value": "windows"
+        },
+        {
+          "value": "macos"
+        }
+      ]
+    }
+  ],
+  "sorts": [
+    "title",
+    "updated",
+    "popularity"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:order-confirm-response",
+  "title": "Order confirmed (response to confirm)",
+  "description": "Contains `action`: `hosted_url`, `none` or `pending_approval` (spec §8).",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "Order ID."
+    },
+    "status": {
+      "description": "Order status.",
+      "enum": [
+        "created",
+        "pending_payment",
+        "processing",
+        "paid",
+        "fulfilled",
+        "failed",
+        "expired",
+        "canceled",
+        "refunded",
+        "disputed",
+        "pending_approval"
+      ]
+    },
+    "action": {
+      "description": "Next step.",
+      "enum": [
+        "hosted_url",
+        "none",
+        "pending_approval"
+      ]
+    },
+    "url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl",
+      "description": "Payment page with `hosted_url`."
+    },
+    "host": {
+      "type": "string",
+      "description": "Host of the payment page to display."
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "if": {
+    "properties": {
+      "action": {
+        "const": "hosted_url"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "url",
+      "host"
+    ]
+  }
+}

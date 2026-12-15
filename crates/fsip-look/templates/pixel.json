@@ -1,0 +1,64 @@
+{
+  "look": 1,
+  "name": "Pixel",
+  "schemes": ["dark"],
+  "assets": {
+    "btn": {"kind": "image", "decorative": true},
+    "btn_hover": {"kind": "image", "decorative": true},
+    "btn_press": {"kind": "image", "decorative": true},
+    "btn_off": {"kind": "image", "decorative": true},
+    "btn_2": {"kind": "image", "decorative": true},
+    "btn_2_hover": {"kind": "image", "decorative": true},
+    "chip": {"kind": "image", "decorative": true},
+    "panel": {"kind": "image", "decorative": true},
+    "sky": {"kind": "pattern", "decorative": true},
+    "land": {"kind": "image", "decorative": true}
+  },
+  "palette": {
+    "bg": "#141027", "surface": "#231c42", "surface_2": "#2e2654", "text": "#f6f1e3", "text_muted": "#bdb4dc",
+    "line": "#3b3266", "accent": "#ffc93c", "accent_2": "#4fd1c5", "c1": "#ff6b6b", "c2": "#2b2152"
+  },
+  "type": {
+    "display": {"font": "lib:pixelify", "weight": 700, "tracking": 0.01, "size": 60, "leading": 1.0},
+    "heading": {"font": "lib:pixelify", "weight": 600, "tracking": 0.02, "size": 24},
+    "text": {"font": "lib:inter", "weight": 400},
+    "scale": "expressive"
+  },
+  "shape": {"radius": {"s": 0, "m": 0, "l": 0, "xl": 0},
+            "shadows": {"drop": [{"x": 0, "y": 6, "blur": 0, "color": "#0b0817", "alpha": 0.5}]}},
+  "density": "regular",
+  "surfaces": {
+    "page": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#141027"}, {"at": 1, "color": "#1c1638"}]},
+                       {"pattern": "sky", "size": 64, "alpha": 0.5}],
+             "attach": "fixed", "width": "wide",
+             "layers": [{"kind": "fx", "fx": "stars", "params": {"density": 0.25, "size": 0.35, "speed": 0.2, "alpha": 0.7, "colors": ["#fff1c2", "#9fe8ff"], "seed": 11}, "fallback": "none"}]},
+    "masthead": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#120e24"}, {"at": 0.7, "color": "#2b2152"}, {"at": 1, "color": "#3a2d6b"}]}],
+                 "min_height": 320, "padding": "xl",
+                 "layers": [{"kind": "image", "asset": "land", "anchor": [0.5, 1], "offset": [0, 0], "size": {"pct": 100}, "narrow": "keep"}]},
+    "hero": {"fills": [{"color": "surface"}, {"slice": "panel", "insets": [6, 6, 6, 6], "scale": 3, "pixelated": true}], "radius": "none", "padding": "xl", "shadow": "drop"},
+    "product_header": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#2b2152"}, {"at": 1, "color": "#1b1536"}]},
+                                 {"slice": "panel", "insets": [6, 6, 6, 6], "scale": 3, "pixelated": true, "center": "none"}],
+                       "radius": "none", "shadow": "drop"},
+    "panel": {"fills": [{"slice": "panel", "insets": [6, 6, 6, 6], "scale": 2, "pixelated": true}], "radius": "none"}
+  },
+  "tiles": {"default": {"variant": "frame", "aspect": "16:9", "radius": "none",
+                        "surface": {"fills": [{"slice": "panel", "insets": [6, 6, 6, 6], "scale": 2, "pixelated": true}]},
+                        "shadow": "drop", "hover": "lift", "name": "below"}},
+  "buttons": {
+    "primary": {"fills": [{"slice": "btn", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}],
+                "mask": "rect", "case": "upper", "tracking": 0.08, "min_height": 42, "padding": 22, "motion": "sink",
+                "hover": {"fills": [{"slice": "btn_hover", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}]},
+                "press": {"fills": [{"slice": "btn_press", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}]},
+                "disabled": {"fills": [{"slice": "btn_off", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}]},
+                "busy": {"fills": [{"slice": "btn_off", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}]}},
+    "secondary": {"fills": [{"slice": "btn_2", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}],
+                  "mask": "rect", "case": "upper", "tracking": 0.06, "motion": "sink",
+                  "hover": {"fills": [{"slice": "btn_2_hover", "insets": [3, 3, 3, 3], "scale": 3, "pixelated": true}]}},
+    "link": {"fills": [{"slice": "chip", "insets": [3, 3, 3, 3], "scale": 2, "pixelated": true}],
+             "mask": "rect", "case": "upper", "tracking": 0.06, "min_height": 34, "motion": "sink"}
+  },
+  "motions": {},
+  "styles": {},
+  "product": {"header": {"arrange": "art_right", "title": "text", "backdrop": "none"}},
+  "motion_level": "full"
+}

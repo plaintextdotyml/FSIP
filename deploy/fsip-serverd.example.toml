@@ -1,0 +1,58 @@
+# Example configuration for fsip-serverd (used by the docker-compose setup).
+
+listen = "0.0.0.0:8080"
+# Public base address; also the default audience (aud/resource) of the tokens.
+public_url = "http://localhost:8080"
+# Only for the local Docker demo: allow http for localhost (loud warning at startup).
+# Remove in production and set public_url = "https://…".
+development_mode = true
+# Directory from `fsip publish` (mirrors the URL paths: .well-known/fsip.json, fsip/pub/…, fsip/chunks/…).
+static_dir = "/srv/fsip/public"
+# server_id is computed from fsip/pub/root/1.json if not set.
+# server_id = "sha256:…"
+# entitlements role key: 32-byte seed (hex or Base64, e.g. a Docker secret from
+# `fsip keys export --role entitlements --plain`) or a sealed file from
+# `fsip keys export --role entitlements` (passphrase via FSIP_SERVERD_PASSPHRASE).
+entitlements_key_file = "/run/secrets/entitlements.key"
+# Content keys from `fsip keys export --content <id>` (sealed or plain text).
+# content_keys_files = ["/etc/fsip/org.example.game.content-keys.json"]
+# passphrase_env = "FSIP_SERVERD_PASSPHRASE"
+database = "/var/lib/fsip/fsip.db"
+trust_forwarded = false
+sse_heartbeat_secs = 15
+seed_file = "/etc/fsip/seed.json"
+
+[paths]
+public = "/fsip/pub"
+me = "/fsip/me"
+chunks = "/fsip/chunks"
+webhook = "/webhooks/payment"
+
+[profiles]
+entitlements = true
+commerce = true
+redeem = true
+live = true
+health = true
+reports = true
+
+[auth]
+# Keycloak realm issuer (must exactly match the `iss` of the tokens).
+issuer = "http://localhost:8081/realms/fsip"
+audiences = ["http://localhost:8080"]
+discovery = true
+# Internal JWKS address if the issuer has a different external name (container network):
+jwks_url = "http://keycloak:8080/realms/fsip/protocol/openid-connect/certs"
+# Additional fixed JWKS, e.g. for the test issuer of the conformance check:
+# jwks_file = "/etc/fsip/conformance-issuer.jwks.json"
+
+[payments]
+kind = "fake"
+webhook_secret_file = "/run/secrets/webhook.secret"
+
+[chunks]
+require_grant = false
+
+[secrets]
+chunk_grant_seed_file = "/run/secrets/chunk-grant.key"
+rollout_secret_file = "/run/secrets/rollout.secret"

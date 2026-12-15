@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "badges": [
+  {
+   "system": "USK",
+   "value": "0",
+   "file": "usk-0.png",
+   "alt": "USK ohne Altersbeschränkung"
+  },
+  {
+   "system": "USK",
+   "value": "6",
+   "file": "usk-6.png",
+   "alt": "USK ab 6 Jahren"
+  },
+  {
+   "system": "USK",
+   "value": "12",
+   "file": "usk-12.png",
+   "alt": "USK ab 12 Jahren"
+  },
+  {
+   "system": "USK",
+   "value": "16",
+   "file": "usk-16.png",
+   "alt": "USK ab 16 Jahren"
+  },
+  {
+   "system": "USK",
+   "value": "18",
+   "file": "usk-18.png",
+   "alt": "USK Keine Jugendfreigabe (ab 18 Jahren)"
+  },
+  {
+   "system": "FSK",
+   "value": "0",
+   "file": "fsk-0.png",
+   "alt": "FSK ohne Altersbeschränkung"
+  },
+  {
+   "system": "FSK",
+   "value": "6",
+   "file": "fsk-6.png",
+   "alt": "FSK ab 6 Jahren"
+  },
+  {
+   "system": "FSK",
+   "value": "12",
+   "file": "fsk-12.png",
+   "alt": "FSK ab 12 Jahren"
+  },
+  {
+   "system": "FSK",
+   "value": "16",
+   "file": "fsk-16.png",
+   "alt": "FSK ab 16 Jahren"
+  },
+  {
+   "system": "FSK",
+   "value": "18",
+   "file": "fsk-18.png",
+   "alt": "FSK ab 18 Jahren"
+  }
+ ]
+}

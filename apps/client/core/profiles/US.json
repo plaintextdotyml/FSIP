@@ -1,0 +1,758 @@
+{
+  "fsip_profile": "country@1",
+  "code": "US",
+  "name": {
+    "de": "Vereinigte Staaten",
+    "en": "United States"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "elevated",
+  "inherits": [],
+  "summary": {
+    "de": "Kein Impressum, kein Widerrufsrecht, kein bundesweites Datenschutzgesetz – dafür ein Flickenteppich aus Staatenrecht. Für einen Store entscheidend: Abo-Regeln (ROSCA, Kalifornien), Kaliforniens Lizenz-Hinweis für digitale Güter, Sales Tax je Staat, COPPA und die neuen App-Store-Altersgesetze (Texas, Utah, Louisiana, Kalifornien ab 01.01.2027)."
+  },
+  "subdivision_required": true,
+  "languages": {
+    "required": [],
+    "level": "should",
+    "confidence": "sure",
+    "note": {
+      "de": "Keine Sprachpflicht."
+    },
+    "sources": []
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "Kalifornien: rechtlicher Name und Anschrift vor dem Kauf"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.refund_policy_url",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.terms_url",
+        "level": "should",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data",
+        "note": "CalOPPA: jede kommerzielle Online-Dienstleistung, die Daten von Kaliforniern erhebt"
+      },
+      {
+        "field": "legal.privacy_choices.do_not_sell_url",
+        "level": "must",
+        "when": "ccpa_business_and_sells_or_shares"
+      },
+      {
+        "field": "legal.dmca_agent",
+        "level": "should",
+        "when": "hosting",
+        "note": "Voraussetzung für den Haftungsschutz nach § 512(c)"
+      },
+      {
+        "field": "legal.cancel_url",
+        "level": "must",
+        "when": "subscriptions"
+      }
+    ],
+    "sources": [
+      "us-ca-17538",
+      "us-ccpa",
+      "us-dmca",
+      "us-ca-arl"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "en": "Place order and pay"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "en": "Subscribe and pay"
+      },
+      "get_free": {
+        "en": "Get"
+      },
+      "request_approval": {
+        "en": "Send for approval"
+      }
+    },
+    "label_statutory": false,
+    "license_disclosure": {
+      "level": "must",
+      "regions": [
+        "US-CA"
+      ],
+      "consent_type": "license_not_ownership",
+      "restricted_words": [
+        "buy",
+        "purchase"
+      ],
+      "paths": [
+        "affirmative_acknowledgement",
+        "clear_statement_with_link_to_terms"
+      ],
+      "must_be_separate_from_other_terms": true,
+      "text": {
+        "en": "You are purchasing a license to access this digital item, not ownership. The license is subject to the linked terms and may be revoked."
+      },
+      "exempt": [
+        "subscription_for_its_term",
+        "free",
+        "cannot_be_revoked_permanent_offline_download"
+      ],
+      "basis": "Cal. Bus. & Prof. Code § 17500.6"
+    },
+    "withdrawal": {
+      "right": false,
+      "note": "kein gesetzliches Widerrufsrecht; Erstattungsregeln müssen vor dem Kauf offengelegt sein"
+    },
+    "confidence": "sure",
+    "sources": [
+      "us-ca-2426",
+      "us-ca-17538"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "must",
+      "note": {
+        "de": "ROSCA: einfacher Weg, wiederkehrende Abbuchungen zu stoppen. Kalifornien: online abgeschlossen → online kündbar, ohne Hürden."
+      }
+    },
+    "consent": {
+      "level": "must",
+      "consent_type": "auto_renewal_terms",
+      "separate_express_consent": true,
+      "must_show": [
+        "that_it_renews",
+        "price_and_frequency",
+        "term",
+        "how_to_cancel",
+        "price_after_trial"
+      ]
+    },
+    "acknowledgement": "Bestätigung mit Abo-Bedingungen und Kündigungsweg auf dauerhaftem Datenträger",
+    "renewal_reminder": {
+      "level": "must",
+      "regions": [
+        "US-CA"
+      ],
+      "detail": "jährliche Erinnerung; Hinweis vor Ende von Testphasen; Preisänderung 7–30 Tage vorher"
+    },
+    "note": {
+      "de": "Die „Click-to-Cancel“-Regel der FTC wurde im Juli 2025 aufgehoben; die FTC hat im März 2026 ein neues Verfahren begonnen. ROSCA und Staatenrecht gelten unverändert."
+    },
+    "confidence": "likely",
+    "sources": [
+      "us-rosca",
+      "us-ca-arl"
+    ]
+  },
+  "tax": {
+    "name": {
+      "en": "Sales tax"
+    },
+    "consumer_price": "net_plus_tax_at_checkout",
+    "standard_rate": null,
+    "rate_source": "server",
+    "note": {
+      "de": "Sales Tax ist Sache der Bundesstaaten und Gemeinden; etwa die Hälfte der Staaten besteuert digitale Güter. Pflicht entsteht über wirtschaftliche Präsenz (meist ab 100.000 USD Umsatz im Staat). Marktplatz-Betreiber schulden die Steuer in praktisch allen Staaten selbst. Preise werden ohne Steuer ausgezeichnet, die Steuer erscheint als eigene Zeile vor dem Bezahlen."
+    },
+    "client_collects": [
+      "country",
+      "region",
+      "postal_code"
+    ],
+    "seller_tax_id_display": "none",
+    "confidence": "likely",
+    "sources": []
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "ESRB",
+      "MPA"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "ESRB": {
+        "levels": [
+          "E",
+          "E10+",
+          "T",
+          "M",
+          "AO",
+          "RP"
+        ],
+        "min_ages": {
+          "E": 0,
+          "E10+": 10,
+          "T": 13,
+          "M": 17,
+          "AO": 18
+        },
+        "content_kinds": [
+          "game",
+          "app"
+        ],
+        "binding": "advisory",
+        "interactive_elements": [
+          "in_game_purchases",
+          "in_game_purchases_random_items",
+          "users_interact",
+          "shares_location",
+          "unrestricted_internet"
+        ]
+      },
+      "MPA": {
+        "levels": [
+          "G",
+          "PG",
+          "PG-13",
+          "R",
+          "NC-17"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "advisory"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 13,
+    "age_signal": {
+      "brackets": [
+        "under_13",
+        "13_15",
+        "16_17",
+        "18_plus"
+      ],
+      "regions": {
+        "US-CA": {
+          "since": "2027-01-01",
+          "who": "Betriebssystem-Anbieter liefern Alterssignal; „covered application stores“ und Entwickler müssen es abfragen und beachten; erfasst auch allgemeine Computer",
+          "confidence": "likely"
+        },
+        "US-TX": {
+          "since": "2026-01-01",
+          "who": "App-Stores für Mobilgeräte: Altersprüfung, Elternzustimmung für Downloads und Käufe Minderjähriger; nach Supreme-Court-Beschluss vom 06.07.2026 vorläufig durchsetzbar",
+          "confidence": "likely"
+        },
+        "US-UT": {
+          "since": "2026-05-06",
+          "who": "App-Stores für Mobilgeräte",
+          "confidence": "likely"
+        },
+        "US-LA": {
+          "since": "2026-07-01",
+          "who": "App-Stores für Mobilgeräte",
+          "confidence": "likely"
+        }
+      }
+    },
+    "note": {
+      "de": "ESRB und MPA sind freiwillig; eine gesetzliche Verkaufsbeschränkung für Spiele ist verfassungswidrig (Brown v. EMA, 2011)."
+    },
+    "confidence": "likely",
+    "sources": [
+      "us-esrb",
+      "us-ca-1043",
+      "us-tx-2420"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "FTC Act § 5",
+      "COPPA",
+      "CCPA/CPRA",
+      "CalOPPA",
+      "Datenschutzgesetze weiterer Bundesstaaten"
+    ],
+    "privacy_url": "must",
+    "telemetry": {
+      "consent": "opt_out_minimum",
+      "note": "FSIP-Vorgabe Opt-in ist strenger und genügt"
+    },
+    "rights_links": [
+      "access",
+      "deletion",
+      "correction",
+      "opt_out_of_sale_or_sharing",
+      "limit_sensitive"
+    ],
+    "opt_out_signal": {
+      "level": "must_if_ccpa_business",
+      "name": "Global Privacy Control"
+    },
+    "children": {
+      "consent_age": 13,
+      "law": "COPPA: nachprüfbare Elternzustimmung vor Datenerhebung bei unter 13-Jährigen, wenn der Dienst sich an Kinder richtet oder Kenntnis hat; geänderte Regel seit 23.06.2025, Umsetzungsfrist 22.04.2026",
+      "ccpa_opt_in_below": 16
+    },
+    "confidence": "likely",
+    "sources": [
+      "us-coppa",
+      "us-ccpa"
+    ]
+  },
+  "accessibility": {
+    "law": "ADA Title III (Rechtsprechung, kein Gesetzestext für Websites)",
+    "statement": {
+      "level": "may"
+    },
+    "standard": "WCAG 2.1 AA (Praxis)",
+    "confidence": "unclear",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "copyright_agent": "should_if_hosting",
+    "confidence": "sure",
+    "sources": [
+      "us-dmca"
+    ]
+  },
+  "export_control": {
+    "regime": "EAR (15 CFR 730–774), OFAC",
+    "note": {
+      "de": "US-Betreiber und US-Software unterliegen den EAR weltweit. Veröffentlichter Open-Source-Kryptocode ist nach Meldung gemäß § 742.15(b) nicht erfasst (Meldung seit 2021 nur noch bei nicht standardisierter Kryptografie nötig – prüfen). Proprietäre Massenmarkt-Software: 5D992.c, Selbsteinstufung nach § 740.17. Keine Lieferung in Embargogebiete (Kuba, Iran, Nordkorea, Krim/Donezk/Luhansk; Syrien-Lockerungen prüfen) und an gelistete Personen."
+    },
+    "sanctioned_destinations_hint": [
+      "CU",
+      "IR",
+      "KP",
+      "SY",
+      "RU",
+      "BY"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "us-ear-enc",
+      "us-ear-740-17",
+      "us-ear-746-8"
+    ]
+  },
+  "rules": [
+    {
+      "id": "us.ca.seller",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Rechtlichen Namen, Anschrift und Erstattungsregeln vor dem Kauf zeigen.",
+        "en": "Show the legal name, address and refund policy before the purchase."
+      },
+      "basis": "Cal. Bus. & Prof. Code § 17538",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "us-ca-17538"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.refund_policy_url"
+      ],
+      "regions": [
+        "US-CA"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in California, you need to show your full business name, address and refund policy before the purchase.",
+        "learn_more": [
+          "us-ca-17538"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "us.ca.license",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bei „Buy/Purchase“ für widerrufbare digitale Güter: getrennter Lizenz-Hinweis mit Link zu den Bedingungen oder ausdrückliche Bestätigung.",
+        "en": "For “Buy/Purchase” of revocable digital goods: a separate license notice with a link to the terms, or an express acknowledgement."
+      },
+      "basis": "Cal. Bus. & Prof. Code § 17500.6",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "us-ca-17500-6",
+        "us-ca-2426"
+      ],
+      "when": "revocable_digital_good",
+      "regions": [
+        "US-CA"
+      ],
+      "hint": {
+        "en": "If you use “Buy” for digital goods in California that you could revoke later, you need a separate licence notice or the customer’s acknowledgement.",
+        "learn_more": [
+          "us-ca-17500-6",
+          "us-ca-2426"
+        ]
+      }
+    },
+    {
+      "id": "us.subs.consent",
+      "area": "subscription",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Abo-Bedingungen klar vor Zahlungsdaten; gesonderte ausdrückliche Zustimmung; einfacher Kündigungsweg.",
+        "en": "Subscription terms clearly before payment details; separate express consent; an easy way to cancel."
+      },
+      "basis": "ROSCA 15 U.S.C. § 8403; Cal. Bus. & Prof. Code § 17602",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "us-rosca-8403",
+        "us-ca-arl",
+        "us-rosca"
+      ],
+      "when": "subscriptions",
+      "hint": {
+        "en": "If you sell subscriptions in the US, you need clear terms before payment, separate express consent and an easy way to cancel.",
+        "learn_more": [
+          "us-rosca-8403",
+          "us-ca-arl",
+          "us-rosca"
+        ]
+      }
+    },
+    {
+      "id": "us.tax.line",
+      "area": "tax",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Steuer nach Lieferanschrift berechnen und als eigene Zeile ausweisen.",
+        "en": "Calculate tax by delivery address and show it as its own line."
+      },
+      "basis": "Staatenrecht",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "us-wayfair"
+      ],
+      "when": "consumer_offer",
+      "hint": {
+        "en": "If you sell in the US, check whether you need to charge sales tax by the customer’s address and show it as its own line.",
+        "learn_more": [
+          "us-wayfair"
+        ]
+      }
+    },
+    {
+      "id": "us.coppa",
+      "area": "privacy",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Keine Konten oder Datenerhebung bei unter 13-Jährigen ohne nachprüfbare Elternzustimmung.",
+        "en": "No accounts or data collection for children under 13 without verifiable parental consent."
+      },
+      "basis": "16 CFR Part 312",
+      "confidence": "sure",
+      "client_action": "none",
+      "sources": [
+        "us-coppa"
+      ],
+      "when": "child_directed_or_actual_knowledge",
+      "hint": {
+        "en": "If you let children under 13 in the US use your store, you need verifiable parental consent before you create accounts or collect data.",
+        "learn_more": [
+          "us-coppa"
+        ]
+      }
+    },
+    {
+      "id": "us.age.signal",
+      "area": "age_assurance",
+      "level": "should",
+      "actor": "client",
+      "text": {
+        "de": "Altersbereich des Nutzers lokal führen bzw. vom Betriebssystem übernehmen und Käufe Minderjähriger an Elternfreigabe binden.",
+        "en": "Keep the user’s age range locally or take it from the operating system, and tie purchases by minors to parental approval."
+      },
+      "basis": "Cal. AB 1043; Tex. SB 2420; Utah SB 142; La. HB 570",
+      "confidence": "likely",
+      "client_action": "none",
+      "sources": [
+        "us-ca-1043-bill",
+        "us-tx-2420-bill",
+        "us-ca-1043",
+        "us-tx-2420"
+      ],
+      "hint": {
+        "en": "If you let minors in the US buy from your store, you should check the state laws on age signals and parental approval that apply to app stores.",
+        "learn_more": [
+          "us-ca-1043-bill",
+          "us-tx-2420-bill",
+          "us-ca-1043"
+        ]
+      }
+    },
+    {
+      "id": "us.ccpa.optout",
+      "area": "privacy",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Link „Do Not Sell or Share My Personal Information“ und Beachtung des GPC-Signals, wenn CCPA-Schwellen erreicht sind.",
+        "en": "Link “Do Not Sell or Share My Personal Information” and honour the GPC signal once the CCPA thresholds are met."
+      },
+      "basis": "Cal. Civ. Code § 1798.135",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "us-ccpa"
+      ],
+      "when": "ccpa_business_and_sells_or_shares",
+      "fields": [
+        "legal.privacy_choices.do_not_sell_url"
+      ],
+      "hint": {
+        "en": "If you reach the CCPA thresholds in California, you need a “Do Not Sell or Share My Personal Information” link and to honour the GPC signal.",
+        "learn_more": [
+          "us-ccpa"
+        ],
+        "do": {
+          "en": "Enter your opt-out page under Legal details."
+        },
+        "go": "legal.privacy_choices.do_not_sell_url"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "us.q.states",
+      "ask": {
+        "de": "In welchen Bundesstaaten bist du steuerlich registriert bzw. verkauft ein Merchant of Record?",
+        "en": "In which states are you registered for tax, or does a merchant of record sell?"
+      },
+      "sets": "tax_handler"
+    },
+    {
+      "id": "us.q.revocable",
+      "ask": {
+        "de": "Kannst du den Zugriff auf gekaufte Inhalte später entziehen (kein dauerhafter Offline-Download)?",
+        "en": "Can you revoke access to purchased items later (no permanent offline download)?"
+      },
+      "sets": "revocable_digital_good"
+    },
+    {
+      "id": "us.q.children",
+      "ask": {
+        "de": "Richtet sich dein Store (auch) an Kinder unter 13?",
+        "en": "Is your store directed (also) at children under 13?"
+      },
+      "sets": "child_directed"
+    },
+    {
+      "id": "us.q.ccpa",
+      "ask": {
+        "de": "Erreichst du die CCPA-Schwellen (Umsatz, 100.000 Verbraucher, Datenverkauf)?",
+        "en": "Do you meet the CCPA thresholds (revenue, 100,000 consumers, selling data)?"
+      },
+      "sets": "ccpa_business"
+    },
+    {
+      "id": "us.q.eccn",
+      "ask": {
+        "de": "Exportkontroll-Einstufung deiner Software (ECCN, z. B. EAR99, 5D992.c)?",
+        "en": "Export control classification of your software (ECCN, e.g. EAR99, 5D992.c)?"
+      },
+      "fields": [
+        "item.export_control"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "us-ca-17538",
+      "title": "California Bus. & Prof. Code § 17538 (Name/Anschrift, Erstattungsregeln bei Internetverkauf)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17538.",
+      "checked": false,
+      "official": true,
+      "publisher": "California Legislative Information",
+      "lang": "en"
+    },
+    {
+      "id": "us-ccpa",
+      "title": "California Civil Code § 1798.100 ff. (CCPA/CPRA); CalOPPA Bus. & Prof. Code § 22575",
+      "url": "https://oag.ca.gov/privacy/ccpa",
+      "checked": false,
+      "official": true,
+      "publisher": "California Attorney General",
+      "lang": "en"
+    },
+    {
+      "id": "us-dmca",
+      "title": "17 U.S.C. § 512(c)(2) (Designated Agent)",
+      "url": "https://www.copyright.gov/dmca-directory/",
+      "checked": false,
+      "official": true,
+      "publisher": "U.S. Copyright Office",
+      "lang": "en"
+    },
+    {
+      "id": "us-ca-arl",
+      "title": "California Bus. & Prof. Code §§ 17600-17606 (Automatic Renewal Law, i. d. F. AB 2863, ab 01.07.2025)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=7.&part=3.&chapter=1.&article=9.",
+      "checked": false,
+      "official": true,
+      "publisher": "California Legislative Information",
+      "lang": "en"
+    },
+    {
+      "id": "us-ca-2426",
+      "title": "California Bus. & Prof. Code § 17500.6 (AB 2426, digitale Gueter)",
+      "url": "https://law.justia.com/codes/california/code-bpc/division-7/part-3/chapter-1/article-1/section-17500-6",
+      "checked": true,
+      "official": false,
+      "publisher": "law.justia.com",
+      "lang": "en"
+    },
+    {
+      "id": "us-rosca",
+      "title": "Gibson Dunn, FTC restarts negative option rulemaking; ROSCA gilt weiter (2026)",
+      "url": "https://gibsondunn.com/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues/",
+      "checked": true,
+      "official": false,
+      "publisher": "gibsondunn.com",
+      "lang": "en"
+    },
+    {
+      "id": "us-esrb",
+      "title": "ESRB Ratings Guide",
+      "url": "https://www.esrb.org/ratings-guide/",
+      "checked": false,
+      "official": false,
+      "publisher": "esrb.org",
+      "lang": "en"
+    },
+    {
+      "id": "us-ca-1043",
+      "title": "Kelley Drye, FAQ Digital Age Assurance Act (AB 1043, ab 01.01.2027)",
+      "url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/faq-digital-age-assurance-act-california-youth-safety-on-the-internet",
+      "checked": true,
+      "official": false,
+      "publisher": "kelleydrye.com",
+      "lang": "en"
+    },
+    {
+      "id": "us-tx-2420",
+      "title": "SCOTUSblog, Supreme Court allows Texas to enforce app store law (06.07.2026)",
+      "url": "https://www.scotusblog.com/2026/07/supreme-court-allows-texas-to-enforce-law-requiring-age-verification-and-parental-consent-on-app/",
+      "checked": true,
+      "official": false,
+      "publisher": "scotusblog.com",
+      "lang": "en"
+    },
+    {
+      "id": "us-coppa",
+      "title": "16 CFR Part 312 (COPPA Rule, geaendert FR 22.04.2025)",
+      "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
+      "checked": false,
+      "official": true,
+      "publisher": "Federal Register",
+      "lang": "en"
+    },
+    {
+      "id": "us-ear-enc",
+      "title": "BIS, Encryption items NOT subject to the EAR (§ 734.7, § 742.15(b))",
+      "url": "https://www.bis.gov/learn-support/encryption-controls/encryption-items-not-subject-to-ear",
+      "checked": true,
+      "official": true,
+      "publisher": "U.S. Bureau of Industry and Security",
+      "lang": "en"
+    },
+    {
+      "id": "us-ear-740-17",
+      "title": "15 CFR § 740.17 (License Exception ENC, Massenmarkt 5D992.c)",
+      "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/section-740.17",
+      "checked": false,
+      "official": true,
+      "publisher": "eCFR",
+      "lang": "en"
+    },
+    {
+      "id": "us-ear-746-8",
+      "title": "15 CFR § 746.8 (Russland/Belarus)",
+      "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-746/section-746.8",
+      "checked": false,
+      "official": true,
+      "publisher": "eCFR",
+      "lang": "en"
+    },
+    {
+      "id": "us-ca-17500-6",
+      "title": "California Bus. & Prof. Code § 17500.6 (digital goods)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17500.6",
+      "checked": false,
+      "official": true,
+      "publisher": "California Legislative Information",
+      "lang": "en"
+    },
+    {
+      "id": "us-rosca-8403",
+      "title": "15 U.S.C. § 8403 (Restore Online Shoppers’ Confidence Act)",
+      "url": "https://www.govinfo.gov/link/uscode/15/8403",
+      "checked": true,
+      "official": true,
+      "publisher": "GovInfo",
+      "lang": "en"
+    },
+    {
+      "id": "us-wayfair",
+      "title": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018)",
+      "url": "https://www.supremecourt.gov/opinions/17pdf/17-494_j4el.pdf",
+      "checked": false,
+      "official": true,
+      "publisher": "Supreme Court of the United States",
+      "lang": "en"
+    },
+    {
+      "id": "us-ca-1043-bill",
+      "title": "California AB 1043 (Digital Age Assurance Act), bill text",
+      "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1043",
+      "checked": true,
+      "official": true,
+      "publisher": "California Legislative Information",
+      "lang": "en"
+    },
+    {
+      "id": "us-tx-2420-bill",
+      "title": "Texas SB 2420 (App Store Accountability Act), enrolled",
+      "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02420F.HTM",
+      "checked": true,
+      "official": true,
+      "publisher": "Texas Legislature Online",
+      "lang": "en"
+    }
+  ]
+}

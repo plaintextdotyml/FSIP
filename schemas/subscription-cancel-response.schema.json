@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:subscription-cancel-response",
+  "title": "Receipt of the cancellation",
+  "description": "Response to POST {me}/subscriptions/{id}/cancel (change 2027-01-I).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "received_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "effective_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "confirmation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "status",
+    "received_at",
+    "effective_at",
+    "confirmation"
+  ],
+  "additionalProperties": true
+}

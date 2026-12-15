@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:snapshot-node",
+  "title": "Snapshot node (snapshot-node/{hash}.json)",
+  "description": "Intermediate node (`nodes`) or leaf (`files`) of the snapshot tree; bound to the signed root only via the hash, no signature of its own (spec §6). At most 1 MiB.",
+  "oneOf": [
+    {
+      "type": "object",
+      "description": "Intermediate node.",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "description": "Hashes of the child nodes.",
+          "items": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "files"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "description": "Leaf.",
+      "properties": {
+        "files": {
+          "type": "object",
+          "description": "Logical name -> {hash, version}.",
+          "propertyNames": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/logicalName"
+          },
+          "additionalProperties": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileRef"
+          }
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "nodes"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "since": 8811,
+  "version": 8812,
+  "files": {
+    "releases/de.firma.tool": {
+      "hash": "sha256:30e52f749ba499fc3fda62c9dcf9b7f71ac8a795e9c30104fb77125ac8c51db3",
+      "version": 88
+    },
+    "items/de.alt.tool": null
+  }
+}

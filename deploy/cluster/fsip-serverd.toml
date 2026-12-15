@@ -1,0 +1,31 @@
+# Shared configuration of both instances (deploy/cluster/docker-compose.yml).
+mode = "cluster"
+listen = "0.0.0.0:8080"
+# Exactly the address clients see (Caddy); the server checks DPoP htu against it.
+public_url = "https://localhost:8443"
+static_dir = "/srv/fsip/public"
+
+[state]
+backend = "postgres"
+postgres_url_file = "/run/secrets/postgres-url"
+redis_url_file = "/run/secrets/redis-url"
+
+[proxy]
+# Docker networks; X-Forwarded-For is only honoured from there.
+trusted = ["172.16.0.0/12", "192.168.0.0/16", "10.0.0.0/8"]
+
+[tls]
+mode = "off"
+
+[ops]
+listen = "0.0.0.0:9090"
+
+[log]
+format = "json"
+
+[shutdown]
+drain_secs = 5
+grace_secs = 20
+
+# Public store without accounts. For accounts, add [auth] and mount
+# entitlements_key_file as another secret.

@@ -1,0 +1,644 @@
+{
+  "fsip_profile": "country@1",
+  "code": "RU",
+  "name": {
+    "de": "Russland",
+    "ru": "Россия",
+    "en": "Russia"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "high",
+  "inherits": [],
+  "summary": {
+    "de": "HOCHRISIKO-MARKT. Das Profil beschreibt, was russisches Recht von einem Anbieter verlangt. Es ändert nichts an EU-, UK- und US-Sanktionen und Exportkontrollen, die für Betreiber aus diesen Rechtsräumen vorgehen und Lieferungen nach Russland ganz oder teilweise verbieten. Standard für alle Stores: Russland ist nicht in `markets`; Freischaltung nur nach ausdrücklicher Bestätigung des Betreibers."
+  },
+  "high_risk": {
+    "default_excluded": true,
+    "requires_operator_acknowledgement": true,
+    "notice": {
+      "de": "Russland ist ein Hochrisiko-Markt. Für Betreiber mit Sitz, Staatsangehörigkeit oder Geschäft in der EU, im Vereinigten Königreich oder in den USA (und für US-Software überall) gelten Sanktionen und Exportverbote, die dieses Profil nicht aufhebt. Verstöße sind strafbar. Zahlungen aus Russland sind über westliche Zahlungsdienste praktisch nicht möglich. Lass dich vor einer Freischaltung beraten.",
+      "en": "Russia is a high-risk market. EU, UK and US sanctions and export controls apply regardless of this profile and may prohibit supply entirely. Violations are criminal offences. Obtain legal advice before enabling."
+    },
+    "sanctions": [
+      {
+        "regime": "EU",
+        "text": {
+          "de": "VO (EU) 833/2014: Art. 5n Abs. 2b verbietet seit 18.12.2023, Software für Unternehmensführung (ERP, CRM, BI, SCM, EDW, CMMS, Projektmanagement, PLM und typische Bestandteile wie Buchhaltung, Flotten-, Logistik-, Personalsoftware) sowie für Industriedesign und Fertigung (BIM, CAD, CAM, ETO) an die russische Regierung und an in Russland niedergelassene juristische Personen zu verkaufen, zu liefern oder bereitzustellen – einschließlich Updates. IT-Beratung ist ebenfalls verboten (Art. 5n Abs. 2); das 20. Paket (VO (EU) 2026/506, 24.04.2026) ergänzt Managed-Security-Dienste und verbietet Geschäfte mit russischen Krypto-Dienstleistern. Art. 2 und 2a verbieten Dual-Use- und gelistete Hochtechnologie-Güter einschließlich Software an jede Person in Russland oder zur Verwendung dort. VO (EU) 269/2014 verbietet, gelisteten Personen wirtschaftliche Ressourcen bereitzustellen. Art. 12: Umgehungsverbot."
+        },
+        "confidence": "sure",
+        "sources": [
+          "eu-833",
+          "eu-5n-faq",
+          "eu-20pkg",
+          "eu-269"
+        ]
+      },
+      {
+        "regime": "EU",
+        "text": {
+          "de": "Offen: ob Massenmarkt-Verschlüsselungssoftware als Position des Anhangs VII gegenüber Privatpersonen erfasst ist und wie weit die Ausnahmen (Software-Updates, Verbraucher-Kommunikationsgeräte) reichen. Art. 5n Abs. 2b erfasst nach dem FAQ der Kommission Regierung und juristische Personen; zu Privatpersonen äußert es sich nicht."
+        },
+        "confidence": "unclear",
+        "sources": [
+          "eu-833",
+          "eu-5n-faq"
+        ]
+      },
+      {
+        "regime": "UK",
+        "text": {
+          "de": "Russia (Sanctions) (EU Exit) Regulations 2019, geändert durch SI 2025/504: Verbot, „sectoral software and technology“ (Unternehmens-, Konstruktions-, Öl- und Gas-Software, Sch. 3IA) Personen mit Russland-Bezug oder zur Verwendung in Russland bereitzustellen, ausdrücklich auch per Download, SaaS oder App-Zugang. Allgemein zugängliche Software („public domain“, nicht hinter Zugangskontrolle) ist ausgenommen."
+        },
+        "confidence": "sure",
+        "sources": [
+          "gb-sanctions-sw"
+        ]
+      },
+      {
+        "regime": "US",
+        "text": {
+          "de": "OFAC-Feststellung zu E.O. 14071 (ab 12.09.2024): US-Personen dürfen keine IT-Beratung/-Design sowie keinen IT-Support und keine Cloud-Dienste für Unternehmens- und Konstruktionssoftware an Personen in Russland erbringen. BIS (ab 16.09.2024): Lizenzpflicht mit Ablehnungsvermutung für solche EAR99-Software nach Russland/Belarus; alle Güter der Commerce Control List sind bereits seit 2022 lizenzpflichtig (§ 746.8). Ausnahmen u. a. für bestimmte Massenmarkt-Verschlüsselung, Verbraucher-Kommunikation (GL 25, License Exception CCD) – eng und im Einzelfall zu prüfen. Nicht den EAR unterliegt veröffentlichte Open-Source-Software."
+        },
+        "confidence": "likely",
+        "sources": [
+          "us-ofac-it",
+          "us-ear-746-8",
+          "us-ear-enc"
+        ]
+      },
+      {
+        "regime": "payments",
+        "text": {
+          "de": "Visa und Mastercard haben den Betrieb in Russland 2022 eingestellt; zahlreiche russische Banken sind von SWIFT ausgeschlossen bzw. mit Transaktionsverbot belegt (20. Paket: weitere 20 Banken ab 14.05.2026). Russische Gegenmaßnahmen können Zahlungen an Rechteinhaber aus „unfreundlichen Staaten“ auf Sonderkonten umleiten."
+        },
+        "confidence": "likely",
+        "sources": [
+          "eu-20pkg",
+          "eu-833"
+        ]
+      }
+    ],
+    "operator_must_do": [
+      "sanctions_screening_of_customers_and_sellers",
+      "classify_each_item_against_software_bans",
+      "no_reliance_on_user_stated_country_alone",
+      "legal_advice_before_enabling"
+    ]
+  },
+  "languages": {
+    "required": [
+      "ru"
+    ],
+    "level": "must",
+    "confidence": "likely",
+    "note": {
+      "de": "Verbraucherinformationen auf Russisch (Art. 8 Verbraucherschutzgesetz). Seit 01.03.2026 verlangt der neue Art. 10.1 (Gesetz 168-FZ) Russisch für an Verbraucher gerichtete Informationen, nach Auslegung der Behörden auch auf Websites und in App-Oberflächen; fremdsprachige Fassungen nur gleichrangig daneben. Marken sind ausgenommen."
+    },
+    "sources": [
+      "ru-zozpp",
+      "ru-168"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "volle Firma"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "sells_to_consumers"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "always",
+        "note": "Art. 10 Gesetz 149-FZ für Website-Inhaber"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "OGRN"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=ru_inn]",
+        "level": "must",
+        "when": "registered_for_tax"
+      },
+      {
+        "field": "legal.privacy_url",
+        "level": "must",
+        "when": "processes_personal_data"
+      },
+      {
+        "field": "legal.data_locations",
+        "level": "must",
+        "when": "processes_personal_data",
+        "note": "Speicherort in Russland"
+      }
+    ],
+    "note": "Ausländische Anbieter mit über 500.000 russischen Nutzern täglich: Niederlassungspflicht und Konto bei Roskomnadzor (Gesetz 236-FZ).",
+    "sources": [
+      "ru-zozpp",
+      "ru-152"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "ru": "Оформить заказ и оплатить"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "ru": "Оформить подписку и оплатить"
+      },
+      "get_free": {
+        "ru": "Получить бесплатно"
+      },
+      "request_approval": {
+        "ru": "Отправить на согласование"
+      }
+    },
+    "label_statutory": false,
+    "pre_contract_info": [
+      "seller_identity",
+      "main_characteristics",
+      "price_in_rubles",
+      "payment",
+      "delivery",
+      "return_terms",
+      "term_of_offer"
+    ],
+    "withdrawal": {
+      "right": "unclear",
+      "period_days": 7,
+      "note": "Art. 26.1: Rücktritt bis 7 Tage nach Übergabe bei Fernabsatz von Waren; Anwendung auf digitale Inhalte ungeklärt"
+    },
+    "confidence": "likely",
+    "sources": [
+      "ru-zozpp"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should"
+    },
+    "confidence": "unclear",
+    "sources": [
+      "ru-zozpp"
+    ]
+  },
+  "tax": {
+    "name": {
+      "ru": "НДС"
+    },
+    "consumer_price": "gross",
+    "standard_rate": "22",
+    "rate_since": "2026-01-01",
+    "currency": "RUB",
+    "registration": {
+      "note": "Ausländische Anbieter elektronischer Dienste an Privatpersonen müssen sich bei der Steuerbehörde registrieren und Mehrwertsteuer abführen; bei Geschäftskunden führt der Kunde ab. Abführung ist wegen der Zahlungssanktionen praktisch erschwert."
+    },
+    "seller_tax_id": {
+      "scheme": "ru_inn",
+      "label": {
+        "ru": "ИНН"
+      }
+    },
+    "client_collects": [
+      "country"
+    ],
+    "confidence": "likely",
+    "sources": [
+      "ru-vat"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "RARS"
+    ],
+    "fallback_systems": [
+      "*"
+    ],
+    "systems": {
+      "RARS": {
+        "levels": [
+          "0+",
+          "6+",
+          "12+",
+          "16+",
+          "18+"
+        ],
+        "content_kinds": [
+          "game",
+          "app",
+          "video",
+          "document",
+          "media"
+        ],
+        "binding": "legal",
+        "note": "Kennzeichen durch den Hersteller/Verbreiter selbst zu vergeben"
+      }
+    },
+    "unrated_min_age": 18,
+    "display": "prominent_without_click",
+    "digital_consent_age": null,
+    "content_bans": {
+      "de": "Zahlreiche Inhaltsverbote mit Sperr- und Strafrisiko (u. a. „LGBT-Propaganda“, „extremistische“ Materialien, VPN-Werbung). Ein Store kann wegen einzelner Inhalte insgesamt gesperrt werden."
+    },
+    "confidence": "likely",
+    "sources": [
+      "ru-436"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "152-FZ"
+    ],
+    "privacy_url": "must",
+    "localisation": {
+      "level": "must",
+      "since": "2025-07-01",
+      "text": {
+        "de": "Erfassung, Speicherung und Aktualisierung personenbezogener Daten russischer Bürger über Datenbanken außerhalb Russlands ist unzulässig; ob eine nachgelagerte Kopie im Ausland zulässig bleibt, war bei Inkrafttreten offen."
+      }
+    },
+    "operator_notification": "Anzeige bei Roskomnadzor vor Beginn der Verarbeitung; gesonderte Anzeige vor grenzüberschreitender Übermittlung",
+    "consent": "eigenständiges Dokument, getrennt von anderen Erklärungen (seit 01.09.2025)",
+    "telemetry": {
+      "consent": "opt_in"
+    },
+    "rights_links": [
+      "access",
+      "rectification",
+      "erasure",
+      "withdraw_consent"
+    ],
+    "data_locations": "must",
+    "conflict_note": {
+      "de": "Lokalisierung in Russland und DSGVO-Pflichten (Drittlandtransfer, behördlicher Zugriff) lassen sich für EU-Betreiber kaum gleichzeitig erfüllen."
+    },
+    "confidence": "likely",
+    "sources": [
+      "ru-152",
+      "ru-152-b1"
+    ]
+  },
+  "accessibility": {
+    "law": "keine Pflicht für private Online-Shops bekannt",
+    "statement": {
+      "level": "may"
+    },
+    "confidence": "unclear",
+    "sources": []
+  },
+  "reports": {
+    "report_link": "should",
+    "confidence": "unclear",
+    "sources": []
+  },
+  "export_control": {
+    "note": {
+      "de": "Einfuhr von Verschlüsselungsmitteln in die Eurasische Wirtschaftsunion unterliegt einem Notifizierungs- bzw. Lizenzverfahren (FSB); Reichweite für reine Downloads unklar."
+    },
+    "confidence": "unclear",
+    "sources": [
+      "wa"
+    ]
+  },
+  "rules": [
+    {
+      "id": "ru.highrisk",
+      "area": "sanctions",
+      "level": "must",
+      "actor": "studio+server",
+      "text": {
+        "de": "Russland nur nach ausdrücklicher Bestätigung des Betreibers freischalten; Hinweis auf Sanktionen und Exportkontrolle anzeigen; Server prüft Käufe gegen `markets_exclude`.",
+        "en": "Unlock Russia only after the operator’s express confirmation; show the notice on sanctions and export controls; the server checks purchases against `markets_exclude`."
+      },
+      "basis": "VO (EU) 833/2014; UK SI 2019/855; 15 CFR § 746.8; OFAC",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "eu-833",
+        "gb-sanctions-sw",
+        "us-ear-746-8"
+      ],
+      "hint": {
+        "en": "If you want to offer in Russia, you need to check sanctions and export controls yourself first; the country stays locked until you confirm by name.",
+        "learn_more": [
+          "eu-833",
+          "gb-sanctions-sw",
+          "us-ear-746-8"
+        ],
+        "do": {
+          "en": "Leave Russia locked unless you have checked sanctions with an adviser."
+        }
+      }
+    },
+    {
+      "id": "ru.language",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Oberfläche, Produkttexte und Vertragsinformationen auf Russisch.",
+        "en": "Interface, product texts and contract information in Russian."
+      },
+      "basis": "Art. 8, 10.1 Gesetz 2300-1",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "ru-zozpp",
+        "ru-168"
+      ],
+      "fields": [
+        "item.languages"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Russia, you need the interface, product texts and contract information in Russian.",
+        "learn_more": [
+          "ru-zozpp",
+          "ru-168"
+        ],
+        "go": "item.languages",
+        "source_pending": true
+      }
+    },
+    {
+      "id": "ru.age",
+      "area": "age_rating",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Altersmarke 0+/6+/12+/16+/18+ sichtbar anzeigen; ohne Marke wie 18+.",
+        "en": "Show the age mark 0+/6+/12+/16+/18+; without a mark treat as 18+."
+      },
+      "basis": "436-FZ Art. 6, 12",
+      "confidence": "likely",
+      "client_action": "filter",
+      "sources": [
+        "ru-436"
+      ],
+      "hint": {
+        "en": "If you offer in Russia, you need the age mark 0+, 6+, 12+, 16+ or 18+ on each item.",
+        "learn_more": [
+          "ru-436"
+        ],
+        "source_pending": true
+      }
+    },
+    {
+      "id": "ru.localisation",
+      "area": "privacy",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Personenbezogene Daten russischer Bürger zuerst in Russland speichern; Speicherort angeben.",
+        "en": "Store personal data of Russian citizens in Russia first; state the location."
+      },
+      "basis": "152-FZ Art. 18 Abs. 5",
+      "confidence": "sure",
+      "client_action": "warn",
+      "sources": [
+        "ru-152",
+        "ru-152-b1"
+      ],
+      "when": "processes_personal_data",
+      "fields": [
+        "legal.data_locations"
+      ],
+      "hint": {
+        "en": "If you process personal data of Russian citizens, you need to store it in Russia first and state the location.",
+        "learn_more": [
+          "ru-152",
+          "ru-152-b1"
+        ],
+        "go": "legal.data_locations",
+        "source_pending": true
+      }
+    },
+    {
+      "id": "ru.identity",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Firma, Anschrift, OGRN und E-Mail angeben.",
+        "en": "State company name, address, OGRN and email."
+      },
+      "basis": "Art. 9, 26.1 Gesetz 2300-1; Art. 10 149-FZ",
+      "confidence": "likely",
+      "client_action": "block_purchase",
+      "sources": [
+        "ru-zozpp"
+      ],
+      "when": "sells_to_consumers",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Russia, you need to state company name, address, OGRN and email.",
+        "learn_more": [
+          "ru-zozpp"
+        ],
+        "go": "legal.operator.name",
+        "source_pending": true
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "ru.q.ack",
+      "ask": {
+        "de": "Ich habe geprüft, dass Sanktionen und Exportkontrollen meines Sitzlandes die Lieferung nach Russland nicht verbieten, und übernehme die Verantwortung.",
+        "en": "I have checked that sanctions and export controls of my country of establishment do not prohibit supplying Russia, and I take responsibility."
+      },
+      "sets": "ru_acknowledged",
+      "blocking": true
+    },
+    {
+      "id": "ru.q.origin",
+      "ask": {
+        "de": "Hast du Sitz, Staatsangehörigkeit oder Geschäftstätigkeit in EU/UK/USA oder verbreitest du US-Software? (Dann gelten deren Verbote.)",
+        "en": "Are you established in, a national of, or doing business in the EU, UK or USA, or do you distribute US software? (Then their prohibitions apply.)"
+      },
+      "sets": "sanctions_nexus"
+    },
+    {
+      "id": "ru.q.software",
+      "ask": {
+        "de": "Enthält dein Katalog Unternehmens-, Konstruktions- oder Fertigungssoftware (ERP, CRM, CAD …)? Diese Inhalte müssen für RU gesperrt bleiben.",
+        "en": "Does your catalog contain business, design or manufacturing software (ERP, CRM, CAD …)? These items must stay locked for Russia."
+      },
+      "sets": "restricted_software"
+    },
+    {
+      "id": "ru.q.data",
+      "ask": {
+        "de": "Wo werden Daten russischer Nutzer gespeichert?",
+        "en": "Where are the data of Russian users stored?"
+      },
+      "fields": [
+        "legal.data_locations"
+      ]
+    },
+    {
+      "id": "ru.q.pay",
+      "ask": {
+        "de": "Über welchen Zahlungsweg sollen Käufer aus Russland zahlen – und ist er sanktionsrechtlich zulässig?",
+        "en": "Which payment method should buyers from Russia use, and is it permitted under sanctions law?"
+      },
+      "sets": "ru_payment"
+    }
+  ],
+  "sources": [
+    {
+      "id": "eu-833",
+      "title": "Verordnung (EU) Nr. 833/2014 (Russland-Sanktionen), Art. 2, 2a, 5b, 5n, 12",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/833",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-5n-faq",
+      "title": "EU-Kommission, FAQ Software-Verbot Art. 5n Abs. 2b (Stand 06.02.2024)",
+      "url": "https://finance.ec.europa.eu/system/files/2024-02/faqs-sanctions-russia-software_en%2C.pdf",
+      "checked": true,
+      "official": true,
+      "publisher": "European Commission",
+      "lang": "en"
+    },
+    {
+      "id": "eu-20pkg",
+      "title": "Mayer Brown, EU adopts 20th package (VO (EU) 2026/506, in Kraft 24.04.2026)",
+      "url": "https://www.mayerbrown.com/en/insights/publications/2026/04/eu-adopts-20th-package-against-russia-and-parallel-sanctions-on-belarus",
+      "checked": true,
+      "official": false,
+      "publisher": "mayerbrown.com",
+      "lang": "en"
+    },
+    {
+      "id": "eu-269",
+      "title": "Verordnung (EU) Nr. 269/2014 (gelistete Personen, Bereitstellungsverbot)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/269",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "gb-sanctions-sw",
+      "title": "GOV.UK, Complying with sectoral software sanctions (SI 2025/504, Russia Regulations 2019 Sch. 3IA)",
+      "url": "https://www.gov.uk/government/publications/complying-with-sectoral-software-sanctions/complying-with-sectoral-software-sanctions",
+      "checked": true,
+      "official": true,
+      "publisher": "GOV.UK",
+      "lang": "en"
+    },
+    {
+      "id": "us-ofac-it",
+      "title": "Lowenstein Sandler, New prohibitions on providing SaaS/IT services to Russia (OFAC-Determination E.O. 14071, ab 12.09.2024; BIS ab 16.09.2024)",
+      "url": "https://www.lowenstein.com/news-insights/publications/client-alerts/new-prohibitions-on-providing-saas-services-to-russia-global-trade",
+      "checked": true,
+      "official": false,
+      "publisher": "lowenstein.com",
+      "lang": "en"
+    },
+    {
+      "id": "us-ear-746-8",
+      "title": "15 CFR § 746.8 (Russland/Belarus)",
+      "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-746/section-746.8",
+      "checked": false,
+      "official": true,
+      "publisher": "eCFR",
+      "lang": "en"
+    },
+    {
+      "id": "us-ear-enc",
+      "title": "BIS, Encryption items NOT subject to the EAR (§ 734.7, § 742.15(b))",
+      "url": "https://www.bis.gov/learn-support/encryption-controls/encryption-items-not-subject-to-ear",
+      "checked": true,
+      "official": true,
+      "publisher": "U.S. Bureau of Industry and Security",
+      "lang": "en"
+    },
+    {
+      "id": "ru-zozpp",
+      "title": "Gesetz Nr. 2300-1 (Verbraucherschutz), Art. 8, 10, 10.1, 26.1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_305/",
+      "checked": false,
+      "official": false,
+      "publisher": "consultant.ru",
+      "lang": "ru"
+    },
+    {
+      "id": "ru-168",
+      "title": "Lidings, Gesetz Nr. 168-FZ zum Schutz der russischen Sprache (ab 01.03.2026)",
+      "url": "https://www.lidings.com/media/legalupdates/zakon-o-zashchite-russkogo-yazyka-razbiraemsya-v-detalyakh/",
+      "checked": true,
+      "official": false,
+      "publisher": "lidings.com",
+      "lang": "ru"
+    },
+    {
+      "id": "ru-152",
+      "title": "Föderales Gesetz Nr. 152-FZ (personenbezogene Daten), Art. 18 Abs. 5",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61801/",
+      "checked": false,
+      "official": false,
+      "publisher": "consultant.ru",
+      "lang": "ru"
+    },
+    {
+      "id": "ru-vat",
+      "title": "Thomson Reuters, VAT reform 2026 Russia (22 % ab 01.01.2026)",
+      "url": "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/february-11th/vat-reform-2026-key-changes-russia-and-kazakhstan.html",
+      "checked": true,
+      "official": false,
+      "publisher": "thomsonreuters.com",
+      "lang": "en"
+    },
+    {
+      "id": "ru-436",
+      "title": "Föderales Gesetz Nr. 436-FZ (Schutz von Kindern vor schaedlichen Informationen)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_108808/",
+      "checked": false,
+      "official": false,
+      "publisher": "consultant.ru",
+      "lang": "ru"
+    },
+    {
+      "id": "ru-152-b1",
+      "title": "B1, Localization of personal data of Russian citizens (Aenderung ab 01.07.2025)",
+      "url": "https://b1.ru/en/insights/law-messenger/localization-of-personal-data-of-russian-citizens-6-march-2025/",
+      "checked": true,
+      "official": false,
+      "publisher": "b1.ru",
+      "lang": "en"
+    },
+    {
+      "id": "wa",
+      "title": "Wassenaar Arrangement, Dual-Use List Category 5 Part 2",
+      "url": "https://www.wassenaar.org/control-lists/",
+      "checked": false,
+      "official": false,
+      "publisher": "wassenaar.org",
+      "lang": "en"
+    }
+  ]
+}

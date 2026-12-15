@@ -1,0 +1,12 @@
+# Local load balancer for deploy/cluster (certificate from Caddy's local CA).
+https://localhost:8443 {
+	tls internal
+	@intern path /livez /readyz /metrics
+	respond @intern 404
+	reverse_proxy fsip1:8080 fsip2:8080 {
+		lb_policy round_robin
+		health_uri /readyz
+		health_interval 2s
+		flush_interval -1
+	}
+}

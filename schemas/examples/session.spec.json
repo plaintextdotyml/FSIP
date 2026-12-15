@@ -1,0 +1,11 @@
+{
+  "sub": "a8f3c2",
+  "display_name": "Anna Beispiel",
+  "groups": [
+    "studierende",
+    "fb-informatik"
+  ],
+  "auth_time": "2026-12-11T08:02:00Z",
+  "acr": "urn:fsip:acr:mfa",
+  "session_expires": "2027-01-10T08:02:00Z"
+}

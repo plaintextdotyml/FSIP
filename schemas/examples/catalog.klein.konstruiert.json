@@ -1,0 +1,33 @@
+{
+  "part": 0,
+  "version": 1,
+  "parts": 0,
+  "entries": [
+    {
+      "id": "de.firma.tool",
+      "kind": "app",
+      "name": {
+        "de": "Firma-Tool",
+        "en": "Company Tool"
+      },
+      "summary": {
+        "de": "Internes Werkzeug fuer Berichte"
+      },
+      "icon": "sha256:bd63338bbbc19124ccb291e0cf186a762aa8b6fe34b66a3c4751281be56149ed",
+      "access": "entitlement",
+      "categories": [
+        "produktivitaet"
+      ],
+      "tags": [
+        "berichte"
+      ],
+      "facets": {
+        "os": [
+          "windows",
+          "macos"
+        ]
+      },
+      "updated": "2026-12-10T09:00:00Z"
+    }
+  ]
+}

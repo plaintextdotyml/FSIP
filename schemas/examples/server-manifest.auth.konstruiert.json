@@ -1,0 +1,44 @@
+{
+  "fsip": [
+    "2027-01"
+  ],
+  "version": 3,
+  "server": {
+    "name": "Uni Software",
+    "icon": "sha256:d1fe5904642d44c069cca318aba62952cf10911605278fd3debb10ed991b1352",
+    "account_url": "https://konto.uni.de"
+  },
+  "id": "sha256:4e9ad5ff532e171da475f6b468c4a8e5c8121ed94c6584d66452dc80a816dba6",
+  "profiles": {
+    "core": 1,
+    "auth": 1,
+    "entitlements": 1
+  },
+  "endpoints": {
+    "pub": "/fsip/pub",
+    "me": "/fsip/me",
+    "chunks": [
+      "https://cdn1.uni.de/fsip",
+      "https://cdn2.uni.de/fsip"
+    ]
+  },
+  "auth": {
+    "issuer": "https://login.uni.de/realms/fsip",
+    "methods": [
+      "oidc",
+      "os_sso",
+      "mtls"
+    ],
+    "required_for": "some",
+    "client_id": "fsip-client-7f3a",
+    "resource": "https://software.uni.de/",
+    "scope": "openid fsip offline_access",
+    "negotiate_endpoint": "https://login.uni.de/realms/fsip/negotiate/token",
+    "device_binding": "mtls"
+  },
+  "access": "org_external",
+  "cloud_saves": {
+    "max_slot_size": 67108864,
+    "max_slots": 10
+  }
+}

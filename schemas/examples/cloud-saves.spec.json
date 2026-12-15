@@ -1,0 +1,23 @@
+{
+  "module": "cloud_saves@1",
+  "item": "de.indie.game",
+  "slot": "slot1",
+  "updated": "2026-12-11T09:00:00Z",
+  "device": "Annas Laptop",
+  "size": 1048576,
+  "files": [
+    {
+      "base": "user_data",
+      "path": "Indie/Game/save1.dat",
+      "size": 1048576,
+      "chunks": [
+        {
+          "hash": "sha256:e8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+          "plain_hash": "sha256:48045475b3d0281e17cb080c20a337fa8d9e264b55426ef4a3e03c42861cc0fd",
+          "size": 1048576,
+          "encoding": "zstd"
+        }
+      ]
+    }
+  ]
+}

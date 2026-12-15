@@ -1,0 +1,23 @@
+{
+  "look": 1,
+  "name": "Klar",
+  "schemes": ["light", "dark"],
+  "palette": {
+    "light": {"accent": "#1f6f5c"},
+    "dark": {"accent": "#5cc4a6"}
+  },
+  "type": {
+    "display": {"font": "lib:inter", "weight": 760, "tracking": -0.03},
+    "heading": {"font": "lib:inter", "weight": 650, "tracking": -0.015},
+    "scale": "regular"
+  },
+  "shape": {"radius": {"s": 6, "m": 12, "l": 20, "xl": 28}},
+  "surfaces": {
+    "masthead": {"fills": [{"color": "bg"}], "min_height": 120},
+    "hero": {"fills": [{"gradient": "linear", "angle": 120, "space": "oklab",
+                         "stops": [{"at": 0, "color": "accent", "alpha": 0.1}, {"at": 1, "color": "accent", "alpha": 0.03}]}],
+             "radius": "l"}
+  },
+  "tiles": {"default": {"variant": "row", "hover": "tint"}},
+  "motion_level": "full"
+}

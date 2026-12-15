@@ -1,0 +1,22 @@
+# Caddy in front of several fsip-serverd instances (deployment mode "cluster").
+# Caddy obtains the certificate itself (Let's Encrypt) and speaks HTTP/2 and HTTP/3.
+#
+# fsip-serverd: [tls] mode = "off", public_url = "https://store.example.com",
+#               [proxy] trusted = ["<address of this Caddy>"].
+
+store.example.com {
+	# Do not expose probes and metrics.
+	@intern path /livez /readyz /metrics
+	respond @intern 404
+
+	reverse_proxy fsip1:8080 fsip2:8080 {
+		lb_policy least_conn
+		# Only ready instances (/readyz reports 503 while shutting down).
+		health_uri /readyz
+		health_interval 2s
+		# Caddy sets X-Forwarded-For/-Proto/-Host itself and discards the client's
+		# values as long as the client is not in trusted_proxies.
+		# Pass SSE through immediately.
+		flush_interval -1
+	}
+}

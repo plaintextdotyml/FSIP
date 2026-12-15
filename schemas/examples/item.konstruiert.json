@@ -1,0 +1,102 @@
+{
+  "id": "de.firma.tool",
+  "kind": "app",
+  "name": {
+    "de": "Firma-Tool",
+    "en": "Company Tool"
+  },
+  "summary": {
+    "de": "Internes Werkzeug fuer Berichte"
+  },
+  "icon": "sha256:bd63338bbbc19124ccb291e0cf186a762aa8b6fe34b66a3c4751281be56149ed",
+  "access": "entitlement",
+  "categories": [
+    "produktivitaet"
+  ],
+  "tags": [
+    "berichte"
+  ],
+  "facets": {
+    "os": [
+      "windows",
+      "macos"
+    ]
+  },
+  "updated": "2026-12-10T09:00:00Z",
+  "publisher": "Firma GmbH",
+  "developer": "Firma GmbH IT",
+  "description": [
+    {
+      "type": "heading",
+      "text": {
+        "de": "Ueberblick"
+      },
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": {
+        "de": "Erstellt **Berichte** aus Daten."
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        "Export",
+        "Import"
+      ]
+    },
+    {
+      "type": "image",
+      "asset": "sha256:55876e316eab4b5a0b5b3cbcebfb0bfefc3c82a87abf007c9db55c9c4d25510a",
+      "alt": {
+        "de": "Hauptfenster"
+      }
+    },
+    {
+      "type": "notice",
+      "level": "info",
+      "text": "Nur im Firmennetz."
+    },
+    {
+      "type": "link",
+      "url": "https://firma.de/tool",
+      "text": "Handbuch"
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "asset": "sha256:55876e316eab4b5a0b5b3cbcebfb0bfefc3c82a87abf007c9db55c9c4d25510a",
+      "alt": {
+        "de": "Hauptfenster"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "os": "windows",
+      "arch": "x64",
+      "min_os": "10.0.19045"
+    }
+  ],
+  "requirements": [
+    {
+      "type": "paragraph",
+      "text": "8 GB RAM"
+    }
+  ],
+  "relations": {
+    "requires": [
+      "de.firma.runtime"
+    ]
+  },
+  "age_rating": {
+    "system": "usk",
+    "rating": 0
+  },
+  "legal": {
+    "support_until": "2029-12-31T00:00:00Z",
+    "sbom_url": "https://firma.de/sbom/tool.cdx.json"
+  }
+}

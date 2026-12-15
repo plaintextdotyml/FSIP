@@ -1,0 +1,24 @@
+{
+  "id": "de.anbieter.film",
+  "kind": "media",
+  "name": "Film",
+  "summary": "Ein Film",
+  "icon": "sha256:d0607f7ad2628b2af9158dfba06ce87166e66b15bf68f8f358f9aa27ccb7c321",
+  "access": "purchase",
+  "publisher": "Anbieter",
+  "developer": "Studio",
+  "description": [
+    {
+      "type": "paragraph",
+      "text": "Spielfilm."
+    }
+  ],
+  "drm": {
+    "system": "widevine",
+    "license_url": "https://lic.anbieter.de/wv",
+    "stream": {
+      "format": "dash",
+      "url": "https://cdn.anbieter.de/film.mpd"
+    }
+  }
+}

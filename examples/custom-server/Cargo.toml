@@ -1,0 +1,27 @@
+[package]
+name = "fsip-example-custom-server"
+description = "Example: a custom FSIP server built with the server SDK and its own blob store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+fsip-server = { path = "../../crates/fsip-server", default-features = false, features = ["sqlite"] }
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "fs"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde_json.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+fsip-trust = { workspace = true, features = ["testkit"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

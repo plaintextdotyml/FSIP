@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/plaintextdotyml/FSIP/security/advisories/new
+    about: Please report security issues privately through a GitHub security advisory, never in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/plaintextdotyml/FSIP/discussions
+    about: Ask questions and discuss ideas before opening an issue.

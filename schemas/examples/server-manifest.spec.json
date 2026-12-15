@@ -1,0 +1,82 @@
+{
+  "fsip": [
+    "2027-01"
+  ],
+  "version": 14,
+  "expires": "2027-03-01T00:00:00Z",
+  "server": {
+    "name": {
+      "de": "Firma Apps",
+      "en": "Company Apps"
+    },
+    "icon": "sha256:c2d4b446a44ce54fab8e01150e24dd24f3d850c7c14dcfe31f6321341dd86874",
+    "publisher": "Firma GmbH",
+    "homepage": "https://firma.de",
+    "account_url": "https://konto.firma.de"
+  },
+  "id": "sha256:4e9ad5ff532e171da475f6b468c4a8e5c8121ed94c6584d66452dc80a816dba6",
+  "profiles": {
+    "core": 1,
+    "auth": 1,
+    "entitlements": 1,
+    "live": 1
+  },
+  "requires": [
+    "core@1",
+    "auth@1"
+  ],
+  "endpoints": {
+    "pub": "/fsip/pub",
+    "me": "/fsip/me",
+    "chunks": "https://cdn.firma.de/fsip"
+  },
+  "auth": {
+    "issuer": "https://login.firma.de",
+    "methods": [
+      "oidc",
+      "os_sso"
+    ],
+    "required_for": "all"
+  },
+  "access": "org_only",
+  "content_kinds": [
+    "app",
+    "document",
+    "collection"
+  ],
+  "legal": {
+    "operator": {
+      "name": "Firma GmbH",
+      "form": "GmbH",
+      "address": "Musterstr. 1, 12345 Musterstadt, DE",
+      "email": "kontakt@firma.de",
+      "phone": "+49 30 1234567",
+      "register": "HRB 12345, AG Musterstadt",
+      "vat_id": "DE123456789"
+    },
+    "country": "DE",
+    "eu_representative": null,
+    "contact_points": [
+      {
+        "for": "authorities",
+        "email": "dsa@firma.de",
+        "languages": [
+          "de",
+          "en"
+        ]
+      },
+      {
+        "for": "users",
+        "email": "support@firma.de",
+        "languages": [
+          "de"
+        ]
+      }
+    ],
+    "terms_url": "https://firma.de/agb",
+    "privacy_url": "https://firma.de/datenschutz",
+    "transparency_report_url": null,
+    "security_contact": "https://firma.de/.well-known/security.txt",
+    "dmca_agent": null
+  }
+}

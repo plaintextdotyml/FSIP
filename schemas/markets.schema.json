@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:markets",
+  "title": "Market rules (block `markets` in the server manifest)",
+  "description": "Restrict per country what is offered; high-risk countries only after unlocking (change 2027-01-I). The first matching country wins over a group, a group over `*`.",
+  "type": "object",
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "regions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^([A-Z]{2}|EU|\\*)$"
+            }
+          },
+          "allow": {
+            "type": "object",
+            "properties": {
+              "price": {
+                "enum": [
+                  "free",
+                  "any"
+                ]
+              },
+              "kinds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "editions": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "full",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "sell": {
+            "type": "boolean",
+            "description": "`false`: display only, do not sell"
+          },
+          "include_items": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+            }
+          },
+          "exclude_items": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+            }
+          }
+        },
+        "required": [
+          "regions"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "unlocked": {
+      "type": "array",
+      "description": "Explicitly unlocked high-risk countries",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+      }
+    }
+  },
+  "additionalProperties": true
+}

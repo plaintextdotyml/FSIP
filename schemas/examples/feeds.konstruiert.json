@@ -1,0 +1,10 @@
+{
+  "id": "meine-kurse",
+  "title": {
+    "de": "Fuer deine Kurse"
+  },
+  "items": [
+    "edu.uni.matlab"
+  ],
+  "next_cursor": null
+}

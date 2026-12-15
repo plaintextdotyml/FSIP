@@ -1,0 +1,56 @@
+name: Specification change
+description: Propose a normative change or addition to the FSIP specification.
+labels: ["spec", "proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specification changes start as a proposal issue, then a pull request to `docs/spec/`
+        with an entry in `docs/spec/changelog.md`. See CONTRIBUTING.md ("Changing the
+        specification"). Editorial fixes can go straight to a pull request.
+  - type: input
+    id: sections
+    attributes:
+      label: Affected sections
+      placeholder: "e.g. 05-trust.md, look@1, admin@1"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What can implementers or users not do today, or what is ambiguous?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The change in normative terms (MUST/SHOULD/MAY), with examples if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Impact on existing clients, servers, signed metadata and stored content. Is a new profile version needed?
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and privacy considerations
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation and tests
+      description: Changes needed in the reference implementation, schemas and conformance tests. Is a prototype available?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and docs/spec/open-issues.md for related proposals.
+          required: true

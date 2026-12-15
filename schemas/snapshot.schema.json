@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:snapshot",
+  "title": "Snapshot root (snapshot/{hash}.json)",
+  "description": "Signed root of the snapshot tree (Merkle tree), role `snapshot` (spec §4, spec §6). With `fanout: []` it contains the file list directly (`files`), otherwise the hashes of the first level (`nodes`, count = `fanout[0]`). A node MUST NOT be larger than 1 MiB.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "fanout": {
+      "type": "array",
+      "description": "Buckets per level, e.g. `[64, 64]`; `[]` = flat list. A name's bucket comes from the SHA-256 of the name (spec §6).",
+      "items": {
+        "type": "integer",
+        "minimum": 2
+      },
+      "maxItems": 8
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Hashes of the first-level nodes at `{pub}/snapshot-node/{hash}.json`.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+      },
+      "minItems": 2
+    },
+    "files": {
+      "type": "object",
+      "description": "Logical name -> {hash, version}.",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/logicalName"
+      },
+      "additionalProperties": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileRef"
+      }
+    },
+    "deltas": {
+      "type": "array",
+      "description": "Delta files to predecessors (spec §13): at most 32, newest first, without gaps (`deltas[0].to` = `version`, `deltas[i].from` = `deltas[i+1].to`).",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+          },
+          "to": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+          },
+          "hash": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+            "description": "Delta file at `{pub}/snapshot-delta/{hash}.json`."
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "hash"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "prev": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Deprecated since spec §13 (replaced by `deltas`); clients only read it as a single delta entry, servers no longer write it. Previous version and delta (spec §6).",
+      "properties": {
+        "version": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+        },
+        "delta": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+          "description": "Delta file at `{pub}/snapshot-delta/{hash}.json` from `prev.version` to this version."
+        }
+      },
+      "required": [
+        "version",
+        "delta"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "version",
+    "expires",
+    "fanout"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fanout": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "fanout"
+        ]
+      },
+      "then": {
+        "required": [
+          "files"
+        ],
+        "not": {
+          "required": [
+            "nodes"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "nodes"
+        ],
+        "not": {
+          "required": [
+            "files"
+          ]
+        }
+      }
+    }
+  ]
+}

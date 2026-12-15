@@ -1,0 +1,25 @@
+[package]
+name = "fsip-inspect"
+description = "FSIP inspector: verifies a published server like a client does (root chain down to chunks); shared by fsip verify, the C API and conformance tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+fsip-delivery.workspace = true
+fsip-look.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+fsip-trust = { workspace = true, features = ["testkit"] }
+
+[lints]
+workspace = true

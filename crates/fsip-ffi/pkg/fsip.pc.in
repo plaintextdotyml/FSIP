@@ -1,0 +1,12 @@
+# pkg-config for libfsip (C ABI of the FSIP core). Version = ABI version (semver).
+prefix=@PREFIX@
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: fsip
+Description: FSIP – client, publisher and server (C ABI over the Rust implementation)
+URL: https://example.invalid/fsip
+Version: @ABI_VERSION@
+Libs: -L${libdir} -lfsip
+Libs.private: @NATIVE_LIBS@
+Cflags: -I${includedir}

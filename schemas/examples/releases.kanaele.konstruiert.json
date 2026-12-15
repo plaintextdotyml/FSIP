@@ -1,0 +1,37 @@
+{
+  "item": "de.indie.game",
+  "version": 9,
+  "default_channel": "stable",
+  "releases": [
+    {
+      "seq": 9,
+      "version": "1.1.0",
+      "targets": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "manifest": "sha256:00d060262511fc0834412cf60b2b362861c7255f2d18937c477a2554454a1203"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "version": "1.2.0-beta",
+      "channel": "beta",
+      "release_at": "2026-12-20T00:00:00Z",
+      "update_policy": {
+        "type": "optional"
+      },
+      "rollout": {
+        "percent": 25
+      },
+      "targets": [
+        {
+          "os": "any",
+          "arch": "any",
+          "manifest": "sha256:d8ac81dbad9116c9bfb8c1bbe9e0998522beb422830ccce5dfcedd3b3b7a41c3"
+        }
+      ]
+    }
+  ]
+}

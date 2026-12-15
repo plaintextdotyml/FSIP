@@ -1,0 +1,37 @@
+# CMake package for libfsip:  find_package(fsip 1 CONFIG REQUIRED)
+#   target_link_libraries(app PRIVATE fsip::fsip)          # shared, if available
+#   target_link_libraries(app PRIVATE fsip::fsip_static)   # static
+# Package version = ABI version (same major version = compatible).
+get_filename_component(_fsip_prefix "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(fsip_LIBRARY_VERSION "@LIB_VERSION@")
+set(FSIP_ABI_VERSION "@ABI_VERSION@")
+
+if(NOT TARGET fsip::fsip_static AND EXISTS "${_fsip_prefix}/lib/@STATIC_NAME@")
+  add_library(fsip::fsip_static STATIC IMPORTED)
+  set_target_properties(fsip::fsip_static PROPERTIES
+    IMPORTED_LOCATION "${_fsip_prefix}/lib/@STATIC_NAME@"
+    INTERFACE_INCLUDE_DIRECTORIES "${_fsip_prefix}/include"
+    INTERFACE_LINK_LIBRARIES "@NATIVE_CMAKE@")
+endif()
+
+if(NOT TARGET fsip::fsip_shared AND EXISTS "${_fsip_prefix}/@SHARED_DIR@/@SHARED_NAME@")
+  add_library(fsip::fsip_shared SHARED IMPORTED)
+  set_target_properties(fsip::fsip_shared PROPERTIES
+    IMPORTED_LOCATION "${_fsip_prefix}/@SHARED_DIR@/@SHARED_NAME@"
+    INTERFACE_INCLUDE_DIRECTORIES "${_fsip_prefix}/include")
+  if(WIN32)
+    set_target_properties(fsip::fsip_shared PROPERTIES IMPORTED_IMPLIB "${_fsip_prefix}/lib/@IMPLIB_NAME@")
+  endif()
+endif()
+
+if(NOT TARGET fsip::fsip)
+  add_library(fsip::fsip INTERFACE IMPORTED)
+  if(TARGET fsip::fsip_shared AND NOT FSIP_USE_STATIC)
+    set_target_properties(fsip::fsip PROPERTIES INTERFACE_LINK_LIBRARIES fsip::fsip_shared)
+  else()
+    set_target_properties(fsip::fsip PROPERTIES INTERFACE_LINK_LIBRARIES fsip::fsip_static)
+  endif()
+endif()
+
+set(fsip_FOUND TRUE)
+unset(_fsip_prefix)

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:order-create-request",
+  "title": "Create order (POST {me}/orders)",
+  "description": "Request with header `Idempotency-Key` (spec §8).",
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "description": "Line items.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "type": "string",
+            "description": "Offer ID.",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity.",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "offer",
+          "quantity"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "country": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode",
+      "description": "Buyer's country for tax (MAY); if missing, the server determines it itself."
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$",
+      "description": "Subdivision per ISO 3166-2 (`US-CA`) (change 2027-01-I)"
+    },
+    "postal_code": {
+      "type": "string",
+      "description": "Only if the country profile requires it (change 2027-01-I)"
+    }
+  },
+  "required": [
+    "lines"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

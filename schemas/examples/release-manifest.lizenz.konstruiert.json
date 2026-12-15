@@ -1,0 +1,31 @@
+{
+  "item": "de.indie.game",
+  "seq": 9,
+  "target": {
+    "os": "linux",
+    "arch": "x64"
+  },
+  "size": 104857600,
+  "parts": [
+    {
+      "hash": "sha256:753ef0dbae5b9806bd47aaf792d7cd045053ada5e9504d2e0fd1aafc70469509",
+      "bucket": 17
+    }
+  ],
+  "launch": [
+    {
+      "id": "default",
+      "exec": "game",
+      "env": {
+        "DE_INDIE_GAME_LANG": "de"
+      }
+    }
+  ],
+  "license_wrapped_keys": [
+    {
+      "key_id": "e1",
+      "nonce": "AAECAwQFBgcICQoL",
+      "wrapped": "7tiixS9z3OZxfcbxG6cCbQ73FVO7rwOiy+Cgn4XllnNIB7SMRCU+Sd3JA7a9JOFl"
+    }
+  ]
+}

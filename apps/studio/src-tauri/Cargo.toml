@@ -1,0 +1,60 @@
+[package]
+name = "fsip-studio"
+description = "FSIP Studio (Tauri 2): edit items, pack releases, sign and publish over admin@1"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/plaintextdotyml/FSIP"
+authors = ["The FSIP Authors"]
+publish = false
+default-run = "fsip-studio"
+
+# Separate workspace like the client: Tauri needs the system WebView libraries;
+# the core (`fsip-studio-core`) stays testable in the main workspace.
+[workspace]
+
+[lib]
+name = "fsip_studio_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# Rust side only (folder dialog via a dedicated command); no permissions in the WebView.
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+fsip-studio-core = { path = "../core" }
+fsip-look = { path = "../../../crates/fsip-look" }
+fsip-auth = { path = "../../../crates/fsip-auth" }
+fsip-admin = { path = "../../../crates/fsip-admin", features = ["client"] }
+fsip-client-core = { path = "../../client/core" }
+sys-locale = "0.3"
+
+# Explicitly the native system keychain (no in-memory mock of `keyring`):
+# the same features as in `fsip-auth`, set again per target here.
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+codegen-units = 4
+lto = false
+strip = true

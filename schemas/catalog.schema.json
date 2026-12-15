@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:catalog",
+  "title": "Catalog part (catalog/{hash}.json)",
+  "description": "Catalog part, signed with `targets` (spec §6). `catalog/0` (`part: 0`) is the catalog head with `mode`, `parts`, `categories`, `facets`, `sorts` and MAY carry entries itself. The parts from `catalog/1` on carry only `part`, `version` and `entries`. No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "part": {
+      "type": "integer",
+      "description": "Number of the part; 0 = catalog head (logical name `catalog/0`).",
+      "minimum": 0
+    },
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "mode": {
+      "description": "Only in the head. `full` (default): the client loads all parts. `lazy`: the client loads only the parts it needs for display and installed content; servers with more than about 20,000 entries SHOULD use `lazy` and offer `search` (spec §6).",
+      "enum": [
+        "full",
+        "lazy"
+      ]
+    },
+    "parts": {
+      "type": "integer",
+      "description": "Only in the head: number of further parts `catalog/1` to `catalog/<parts>`.",
+      "minimum": 0
+    },
+    "sorts": {
+      "type": "array",
+      "description": "Only in the head: sort orders the client offers; if the field is missing, all five.",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/sortKey"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "entries": {
+      "type": "array",
+      "description": "Entries.",
+      "items": {
+        "type": "object",
+        "description": "Catalog entry (short).",
+        "properties": {
+          "id": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          },
+          "kind": {
+            "description": "Content kind (spec §6).",
+            "anyOf": [
+              {
+                "enum": [
+                  "app",
+                  "package",
+                  "document",
+                  "collection",
+                  "feed",
+                  "media",
+                  "course",
+                  "link",
+                  "server-directory"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "name": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "summary": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "icon": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+            "description": "Icon asset."
+          },
+          "categories": {
+            "type": "array",
+            "description": "Category IDs.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags.",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+            }
+          },
+          "facets": {
+            "type": "object",
+            "description": "Filter values: facet -> value or values.",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "updated": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "released": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "price_hint": {
+            "description": "Price information for the list (assumption: price object or text).",
+            "oneOf": [
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/price"
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+              }
+            ]
+          },
+          "rating_age": {
+            "type": "integer",
+            "description": "Minimum age for the list (assumption).",
+            "minimum": 0,
+            "maximum": 21
+          },
+          "access": {
+            "description": "Access to the item (spec §6).",
+            "enum": [
+              "free",
+              "login",
+              "entitlement",
+              "purchase"
+            ]
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([A-Z]{2}|EU|\\*)$"
+            },
+            "description": "Countries and groups in which the item is visible and available (change 2027-01-F)"
+          },
+          "markets_exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+            },
+            "description": "Countries in which the item is never available (change 2027-01-I)"
+          },
+          "edition": {
+            "enum": [
+              "full",
+              "demo"
+            ],
+            "description": "Edition; `demo` for demos (change 2027-01-I)"
+          },
+          "demo_of": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId",
+            "description": "With `edition: demo`: the full product (change 2027-01-I)"
+          },
+          "extends": {
+            "type": "array",
+            "maxItems": 1,
+            "description": "Base of an add-on; lists and search show add-ons only if the source names them (change 2027-01-J1).",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+            }
+          },
+          "companion_of": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "Extra for these items (change 2027-01-J1).",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "summary",
+          "icon",
+          "access"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Categories.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Category ID."
+          },
+          "name": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "parent": {
+            "type": "string",
+            "description": "Parent category."
+          },
+          "icon": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "facets": {
+      "type": "array",
+      "description": "Filters (facets).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Facet name."
+          },
+          "name": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "values": {
+            "type": "array",
+            "description": "Values.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "label": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "patternProperties": {
+                "^x-[a-z0-9]+-": {
+                  "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "part"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "part": {
+            "const": 0
+          }
+        },
+        "required": [
+          "part"
+        ]
+      },
+      "else": {
+        "required": [
+          "entries"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "mode"
+              ]
+            },
+            {
+              "required": [
+                "parts"
+              ]
+            },
+            {
+              "required": [
+                "categories"
+              ]
+            },
+            {
+              "required": [
+                "facets"
+              ]
+            },
+            {
+              "required": [
+                "sorts"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "look": 1,
+  "name": "Winter",
+  "schemes": ["dark"],
+  "assets": {
+    "peaks": {"kind": "vector", "decorative": true},
+    "moon": {"kind": "vector", "decorative": true}
+  },
+  "palette": {
+    "bg": "#0a1424", "surface": "#122038", "surface_2": "#192b49", "text": "#eef5ff", "text_muted": "#a9bbd8",
+    "line": "#243a60", "accent": "#8fd3ff", "accent_2": "#ffffff", "c1": "#1d3a68", "c2": "#3c6ea8", "c3": "#0a1424"
+  },
+  "type": {
+    "display": {"font": "lib:fraunces", "weight": 500, "tracking": -0.025, "size": 66, "leading": 0.98},
+    "heading": {"font": "lib:inter", "weight": 650, "tracking": -0.01},
+    "text": {"font": "lib:inter", "weight": 400},
+    "scale": "expressive"
+  },
+  "shape": {"radius": {"s": 8, "m": 14, "l": 22, "xl": 30},
+            "shadows": {"frost": [{"y": 16, "blur": 40, "color": "#000000", "alpha": 0.35}],
+                        "ice": [{"y": 6, "blur": 18, "color": "#000000", "alpha": 0.3}]}},
+  "density": "airy",
+  "surfaces": {
+    "page": {"fills": [{"gradient": "linear", "angle": 180, "space": "oklab", "stops": [{"at": 0, "color": "#0a1424"}, {"at": 1, "color": "#122a4d"}]}],
+             "attach": "fixed",
+             "layers": [{"kind": "fx", "fx": "snow", "z": "front", "params": {"density": 0.5, "speed": 0.35, "size": 0.55, "wind": -0.15, "alpha": 0.4, "seed": 7}, "fallback": "none"}]},
+    "masthead": {"fills": [{"gradient": "linear", "angle": 180, "space": "oklab", "stops": [{"at": 0, "color": "#081120"}, {"at": 0.7, "color": "#14294a"}, {"at": 1, "color": "#1d3a62"}]}],
+                 "radius": "xl", "min_height": 340, "padding": "xl", "shadow": "frost", "text": "#ffffff",
+                 "layers": [
+                   {"kind": "fx", "fx": "aurora", "params": {"colors": ["#46c9a7", "#6f8cff"], "speed": 0.2, "alpha": 0.4, "height": 0.55, "seed": 5}, "fallback": "none"},
+                   {"kind": "vector", "asset": "moon", "anchor": [0.84, 0.1], "offset": [0, 0], "size": {"w": 170}, "opacity": 0.9, "narrow": "hide",
+                    "motion": [{"on": "loop", "use": "float"}]},
+                   {"kind": "vector", "asset": "peaks", "anchor": [0.5, 1], "offset": [0, 2], "size": {"pct": 100}, "narrow": "keep"}
+                 ]},
+    "hero": {"fills": [{"color": "surface", "alpha": 0.72}], "radius": "xl", "padding": "xl", "shadow": "frost", "glass": 14,
+             "border": {"color": "#ffffff", "width": 1, "alpha": 0.1}},
+    "panel": {"fills": [{"color": "surface", "alpha": 0.8}], "radius": "l", "border": {"color": "#ffffff", "width": 1, "alpha": 0.08}},
+    "product_header": {"fills": [{"gradient": "linear", "angle": 165, "space": "oklab", "stops": [{"at": 0, "color": "#1b3459"}, {"at": 1, "color": "#0b1628"}]}],
+                       "radius": "xl", "shadow": "frost", "border": {"color": "#ffffff", "width": 1, "alpha": 0.08}}
+  },
+  "tiles": {"default": {"variant": "card", "aspect": "16:9", "radius": "l",
+                        "surface": {"fills": [{"color": "surface", "alpha": 0.86}], "border": {"color": "#ffffff", "width": 1, "alpha": 0.08}},
+                        "shadow": "frost", "hover": "lift", "name": "below"}},
+  "buttons": {
+    "primary": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#e9f7ff"}, {"at": 1, "color": "#9ad7ff"}]}],
+                "mask": "pill", "min_height": 42, "padding": 24, "text": "#0a1424", "motion": "sink", "shadow": "ice",
+                "glow": {"color": "#8fd3ff", "size": 10, "alpha": 0.25},
+                "hover": {"glow": {"color": "#bfe8ff", "size": 20, "alpha": 0.5}},
+                "press": {"fills": [{"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#bfe6ff"}, {"at": 1, "color": "#7cc6f5"}]}], "glow": "none"}},
+    "secondary": {"fills": [{"color": "#ffffff", "alpha": 0.06}], "border": {"color": "#8fd3ff", "width": 1, "alpha": 1}, "mask": "pill", "text": "#dff2ff",
+                  "hover": {"fills": [{"color": "#ffffff", "alpha": 0.14}]}},
+    "link": {"fills": [{"color": "#ffffff", "alpha": 0.08}], "mask": "pill", "text": "#cfeaff", "padding": 16,
+             "hover": {"fills": [{"color": "#ffffff", "alpha": 0.16}]}}
+  },
+  "motions": {},
+  "styles": {},
+  "product": {"header": {"arrange": "art_right", "title": "text", "backdrop": "none"}},
+  "motion_level": "full"
+}

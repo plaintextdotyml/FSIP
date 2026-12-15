@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:legal",
+  "title": "Legal details (block legal)",
+  "description": "Block `legal` in the server manifest (spec §10). `operator.name`, `country` and at least one contact for users SHOULD be present; servers with access `public`/`public_login` that offer commercially MUST provide them. This is not a schema requirement because \"commercially\" cannot be derived from the data; the reference client checks via country profiles (appendix B).",
+  "type": "object",
+  "properties": {
+    "operator": {
+      "type": "object",
+      "description": "Operator of the server.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the operator."
+        },
+        "form": {
+          "type": "string",
+          "description": "Legal form."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address."
+        },
+        "email": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone."
+        },
+        "register": {
+          "type": "string",
+          "description": "Register entry."
+        },
+        "vat_id": {
+          "type": "string",
+          "description": "VAT ID."
+        },
+        "capital": {
+          "type": "string"
+        },
+        "legal_representatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supervisory_authority": {
+          "type": "string"
+        },
+        "tax_ids": {
+          "type": "array",
+          "description": "Tax numbers by scheme; `vat_id` stays readable and counts as `eu_vat` (change 2027-01-I)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "type": "string",
+                "pattern": "^(eu_vat|de_widnr|gb_vat|es_nif|it_piva|fr_siren|ca_gst|ca_qst|mx_rfc|jp_invoice|ru_inn|x-[a-z0-9_-]+)$"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "scheme",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "country": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode",
+      "description": "Country of establishment."
+    },
+    "eu_representative": {
+      "description": "Representative in the EU, if not established in the EU.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/seller"
+        }
+      ]
+    },
+    "contact_points": {
+      "type": "array",
+      "description": "Contact points; at least one for `users` SHOULD be present (spec §10).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "for": {
+            "description": "Who the contact point is for.",
+            "anyOf": [
+              {
+                "enum": [
+                  "authorities",
+                  "users"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "email": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/email"
+          },
+          "url": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone."
+          },
+          "languages": {
+            "type": "array",
+            "description": "Languages.",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/language"
+            }
+          }
+        },
+        "required": [
+          "for"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "email"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "phone"
+            ]
+          }
+        ]
+      }
+    },
+    "terms_url": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        }
+      ],
+      "description": "Terms and conditions."
+    },
+    "privacy_url": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        }
+      ],
+      "description": "Privacy policy."
+    },
+    "transparency_report_url": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        }
+      ],
+      "description": "Transparency report."
+    },
+    "security_contact": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/url"
+        }
+      ],
+      "description": "Security contact (e.g. security.txt)."
+    },
+    "dmca_agent": {
+      "description": "DMCA agent.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "description": "Declared country profiles: only then does the client apply blocks and required flows (change 2027-01-I)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^([A-Z]{2}|EU)$"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "representatives": {
+      "type": "array",
+      "description": "Representatives per legal basis (`dsa`, `gdpr`, `uk_gdpr`, `x-…`) (change 2027-01-I)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "for": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "for",
+          "name"
+        ]
+      }
+    },
+    "privacy_requests_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "privacy_choices": {
+      "type": "object",
+      "properties": {
+        "do_not_sell_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+        },
+        "honors_gpc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_locations": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+      }
+    },
+    "accessibility_statement_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "commerce_disclosure_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "refund_policy_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "withdrawal_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "cancel_url": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+    },
+    "editorial_responsible": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "publication_director": {
+      "type": "string"
+    },
+    "hosting_provider": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "youth_protection_officer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "privacy_officer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "dispute_resolution": {
+      "type": "object",
+      "properties": {
+        "participates": {
+          "type": "boolean"
+        },
+        "body": {
+          "type": "string"
+        },
+        "mediator": {
+          "type": "string"
+        }
+      }
+    },
+    "dsa": {
+      "type": "object",
+      "properties": {
+        "hosting": {
+          "type": "boolean"
+        },
+        "platform": {
+          "type": "boolean"
+        },
+        "size": {
+          "enum": [
+            "micro_small",
+            "other"
+          ]
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        },
+        "sanctions_policy_url": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/httpsUrl"
+        }
+      }
+    },
+    "markets_exclude": {
+      "type": "array",
+      "description": "Countries the store never delivers to; takes precedence over `markets` (change 2027-01-I)",
+      "items": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

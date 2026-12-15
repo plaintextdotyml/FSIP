@@ -1,0 +1,27 @@
+FSIP - Federated Store Interface Protocol
+Specification and reference implementation
+Copyright 2026 The FSIP Authors
+
+This product includes software licensed under the Apache License, Version 2.0
+(see LICENSE). The specification and documentation are licensed under the
+Creative Commons Attribution 4.0 International licence (see LICENSE-docs).
+
+"The FSIP Authors" means the contributors listed in the Git history of this
+repository.
+
+Third-party dependencies (Rust crates) are licensed under their own terms; see
+Cargo.lock and the Cargo.lock files of the Tauri apps under apps/*/src-tauri.
+Built packages (deb, AppImage, dmg, msi) contain these dependencies.
+
+Fonts bundled with the client and FSIP Studio (apps/shared-ui/shared/fonts, subset
+to Latin characters, WOFF2), all under the SIL Open Font License 1.1; the licence
+texts are next to the fonts (OFL-*.txt), see README.txt there for sources:
+Inter, Atkinson Hyperlegible Mono, Fraunces, Space Grotesk, Bebas Neue, Nunito,
+Pixelify Sans.
+
+Images of the demo store (examples/demo-store/content/*/art) and of the store
+design templates (crates/fsip-look/templates/assets) were made for this project
+and are released under CC0 1.0.
+
+Note: this is a reference implementation of a draft specification ("Draft 2027-01").
+It has not been independently audited and is not intended for production use yet.

@@ -1,0 +1,30 @@
+{
+  "id": "de.indie.game",
+  "kind": "app",
+  "name": "Indie Game",
+  "summary": "Ein kleines Spiel",
+  "icon": "sha256:6ca5cab77e702c787b4c14b3d3bf26bad43da606be6eed04ab0b9720120ae081",
+  "access": "purchase",
+  "publisher": "Indie Studio",
+  "developer": "Indie Studio",
+  "description": [
+    {
+      "type": "paragraph",
+      "text": "Puzzle-Spiel."
+    }
+  ],
+  "platforms": [
+    {
+      "os": "linux",
+      "arch": "x64"
+    },
+    {
+      "os": "macos",
+      "arch": "universal"
+    }
+  ],
+  "requirements": {
+    "ram_gb": 4
+  },
+  "external_purchase_url": "https://indie.example/kaufen"
+}

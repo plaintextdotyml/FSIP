@@ -1,0 +1,75 @@
+[package]
+name = "fsip-serverd"
+description = "fsip-serverd: ready-to-run FSIP server (single host, multiple instances behind a load balancer, or Kubernetes) with setup wizard, TLS (including ACME), HTTP/2, metrics and service setup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+default = ["sqlite", "acme"]
+## Everything for multiple instances and cloud (prebuilt binaries and containers use this).
+full = ["sqlite", "acme", "postgres", "redis", "s3"]
+## SQLite state (single server).
+sqlite = ["fsip-server/sqlite"]
+## Automatic certificates via ACME (Let's Encrypt).
+acme = ["dep:rustls-acme"]
+## State in PostgreSQL.
+postgres = ["fsip-server/postgres"]
+## Short-lived state and live notices in Redis.
+redis = ["fsip-server/redis"]
+## Files from S3-compatible object storage; `fsip-serverd upload`.
+s3 = ["fsip-server/s3"]
+## OpenTelemetry tracing (OTLP/HTTP).
+otel = ["dep:opentelemetry", "dep:opentelemetry_sdk", "dep:opentelemetry-otlp", "dep:tracing-opentelemetry"]
+
+[dependencies]
+fsip-server = { workspace = true, features = ["jwks-http"] }
+fsip-admin.workspace = true
+fsip-keyfile.workspace = true
+fsip-trust.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+zstd = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal", "io-util"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "tokio", "original-uri"] }
+hyper = { version = "1", features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["server-auto", "server-graceful", "service", "tokio", "http1", "http2"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = { version = "1", features = ["std"] }
+rustls-acme = { version = "0.15", default-features = false, features = ["ring", "tokio", "webpki-roots", "tls12"], optional = true }
+clap = { version = "4", features = ["derive", "env"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std", "display"] }
+toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi", "json", "registry"] }
+brotli = { version = "8", default-features = false, features = ["std"] }
+url.workspace = true
+time.workspace = true
+reqwest = { workspace = true }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+opentelemetry = { version = "0.31", optional = true }
+opentelemetry_sdk = { version = "0.31", optional = true, features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.31", optional = true, default-features = false, features = ["http-proto", "reqwest-client", "trace"] }
+tracing-opentelemetry = { version = "0.32", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"
+
+[dev-dependencies]
+fsip-protocol.workspace = true
+fsip-server = { workspace = true, features = ["jwks-http", "conformance"] }
+tempfile.workspace = true
+fsip-trust = { workspace = true, features = ["testkit"] }
+reqwest = { workspace = true, features = ["http2"] }
+rcgen = "0.13"
+
+[lints]
+workspace = true

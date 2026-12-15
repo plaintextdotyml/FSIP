@@ -1,0 +1,52 @@
+[package]
+name = "fsip-client-core"
+description = "Core service of the FSIP reference client: server list, catalog, library, install, updates, sign-in, policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+default = []
+## Test helpers: signed example store in a folder (`testkit::TestStore`).
+testkit = ["fsip-trust/testkit"]
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+fsip-delivery = { workspace = true, features = ["http"] }
+fsip-policy.workspace = true
+fsip-look.workspace = true
+fsip-auth.workspace = true
+fsip-install.workspace = true
+fsip-profiles.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+sha2.workspace = true
+aes-gcm.workspace = true
+hkdf.workspace = true
+hmac = "0.12"
+rand_core.workspace = true
+zeroize.workspace = true
+url.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "net"] }
+reqwest = { workspace = true, features = ["stream"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+fs4 = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+open = "5"
+
+[dev-dependencies]
+fsip-client-core = { path = ".", features = ["testkit"] }
+fsip-trust = { workspace = true, features = ["testkit"] }
+tokio = { workspace = true, features = ["rt", "macros", "time"] }
+tempfile.workspace = true
+fsip-cli = { path = "../../../crates/fsip-cli" }
+
+[lints]
+workspace = true

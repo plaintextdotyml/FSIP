@@ -1,0 +1,9 @@
+{
+  "files": [
+    {
+      "type": "symlink",
+      "path": "Tool.framework/Versions/Current",
+      "target": "A"
+    }
+  ]
+}

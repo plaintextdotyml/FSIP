@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:search-index",
+  "title": "Search data (search-index/{hash}.json)",
+  "description": "Search data for local search: `id`, `title`, `tags`, `text` per entry (spec §6). No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "entries": {
+      "type": "array",
+      "description": "Entries.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+          },
+          "title": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags.",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+            }
+          },
+          "text": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "required": [
+      "expires"
+    ],
+    "description": "`targets` files carry no expiry of their own; freshness via snapshot and timestamp (spec §6)."
+  }
+}

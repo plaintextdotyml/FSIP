@@ -1,0 +1,920 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:release-manifest",
+  "title": "Release manifest, head (manifests/{hash}.json)",
+  "description": "Signed head (`targets`, with a delegation additionally publisher keys) with launch, storage and install details and the hash-bound parts (`parts`, one per bucket) (spec §7). The file lists are in the parts (schema `manifest-part`). At most 16 MiB. No `expires` (spec §6).",
+  "type": "object",
+  "properties": {
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "seq": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/seq"
+    },
+    "target": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/platformTarget"
+    },
+    "size": {
+      "type": "integer",
+      "description": "Total installed size in bytes; basis for the storage check (spec §7).",
+      "minimum": 0
+    },
+    "parts": {
+      "type": "array",
+      "description": "Parts, at most 256; each bucket at most once (checked by `validate.py`).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+            "description": "Part at `{pub}/manifests/{hash}.json`."
+          },
+          "bucket": {
+            "type": "integer",
+            "description": "Bucket: first byte of SHA-256(path) (spec §7).",
+            "minimum": 0,
+            "maximum": 255
+          }
+        },
+        "required": [
+          "hash",
+          "bucket"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "maxItems": 256
+    },
+    "launch": {
+      "type": "array",
+      "description": "Launch options.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Launch ID."
+          },
+          "label": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "exec": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          },
+          "args": {
+            "type": "array",
+            "description": "Arguments.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "workdir": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          },
+          "env": {
+            "type": "object",
+            "description": "Environment variables; only with the item ID's prefix in uppercase (spec §7).",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*_[A-Z0-9_]+$",
+              "not": {
+                "anyOf": [
+                  {
+                    "const": "PATH"
+                  },
+                  {
+                    "pattern": "^LD_"
+                  },
+                  {
+                    "pattern": "^DYLD_"
+                  }
+                ]
+              },
+              "description": "Uppercase letters, digits, `_`. MUST start with the item ID's prefix in uppercase (`de.company.tool` -> `DE_COMPANY_TOOL_`; checked by `validate.py`). `PATH`, `LD_*`, `DYLD_*` are forbidden (spec §7)."
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "components": {
+            "type": "array",
+            "description": "Applies only with these components (change 2027-01-J1).",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "exec"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "save_paths": {
+      "type": "array",
+      "description": "Save paths.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "description": "Base folder.",
+            "enum": [
+              "user_data",
+              "user_config",
+              "user_documents"
+            ]
+          },
+          "path": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          }
+        },
+        "required": [
+          "base",
+          "path"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "install_steps": {
+      "type": "array",
+      "description": "Fixed install steps (spec §7).",
+      "items": {
+        "type": "object",
+        "description": "Fixed install step (spec §7) with `type` and the fields from the table in spec §7. `launch` refers to an `id` from the manifest's `launch` (checked by `validate.py`). The client MUST reject unknown steps with a clear message. `url_handler.scheme` MUST NOT be `fsip` (nor any other reserved scheme such as `http`, `https`, `file`, `mailto`) (change 2027-01-J1).",
+        "properties": {
+          "type": {
+            "description": "Step.",
+            "anyOf": [
+              {
+                "enum": [
+                  "shortcut",
+                  "file_association",
+                  "url_handler",
+                  "env_var",
+                  "registry",
+                  "runtime",
+                  "firewall_rule",
+                  "service",
+                  "kernel_driver"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "component": {
+            "type": "string",
+            "description": "Applies only with this component (change 2027-01-J1)."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "shortcut"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "shortcut"
+                },
+                "launch": {
+                  "type": "string",
+                  "description": "Launch ID from `launch`.",
+                  "minLength": 1
+                },
+                "label": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                },
+                "desktop": {
+                  "type": "boolean",
+                  "description": "`true` = additionally on the desktop; default `false`."
+                }
+              },
+              "required": [
+                "type",
+                "launch"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "file_association"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "file_association"
+                },
+                "extension": {
+                  "type": "string",
+                  "pattern": "^\\.[A-Za-z0-9][A-Za-z0-9_+-]{0,31}$",
+                  "not": {
+                    "anyOf": [
+                      {
+                        "pattern": "^\\.[eE][xX][eE]$"
+                      },
+                      {
+                        "pattern": "^\\.[cC][oO][mM]$"
+                      },
+                      {
+                        "pattern": "^\\.[bB][aA][tT]$"
+                      },
+                      {
+                        "pattern": "^\\.[cC][mM][dD]$"
+                      },
+                      {
+                        "pattern": "^\\.[pP][sS]1$"
+                      },
+                      {
+                        "pattern": "^\\.[pP][sS][mM]1$"
+                      },
+                      {
+                        "pattern": "^\\.[vV][bB][sS]$"
+                      },
+                      {
+                        "pattern": "^\\.[vV][bB][eE]$"
+                      },
+                      {
+                        "pattern": "^\\.[jJ][sS]$"
+                      },
+                      {
+                        "pattern": "^\\.[jJ][sS][eE]$"
+                      },
+                      {
+                        "pattern": "^\\.[wW][sS][fF]$"
+                      },
+                      {
+                        "pattern": "^\\.[wW][sS][hH]$"
+                      },
+                      {
+                        "pattern": "^\\.[hH][tT][aA]$"
+                      },
+                      {
+                        "pattern": "^\\.[mM][sS][iI]$"
+                      },
+                      {
+                        "pattern": "^\\.[mM][sS][pP]$"
+                      },
+                      {
+                        "pattern": "^\\.[mM][sS][cC]$"
+                      },
+                      {
+                        "pattern": "^\\.[lL][nN][kK]$"
+                      },
+                      {
+                        "pattern": "^\\.[uU][rR][lL]$"
+                      },
+                      {
+                        "pattern": "^\\.[sS][cC][rR]$"
+                      },
+                      {
+                        "pattern": "^\\.[pP][iI][fF]$"
+                      },
+                      {
+                        "pattern": "^\\.[rR][eE][gG]$"
+                      },
+                      {
+                        "pattern": "^\\.[iI][nN][fF]$"
+                      },
+                      {
+                        "pattern": "^\\.[cC][pP][lL]$"
+                      },
+                      {
+                        "pattern": "^\\.[dD][lL][lL]$"
+                      },
+                      {
+                        "pattern": "^\\.[sS][yY][sS]$"
+                      },
+                      {
+                        "pattern": "^\\.[jJ][aA][rR]$"
+                      },
+                      {
+                        "pattern": "^\\.[aA][pP][pP][xX]$"
+                      },
+                      {
+                        "pattern": "^\\.[mM][sS][iI][xX]$"
+                      },
+                      {
+                        "pattern": "^\\.[aA][pP][pP][iI][nN][sS][tT][aA][lL][lL][eE][rR]$"
+                      },
+                      {
+                        "pattern": "^\\.[aA][pP][pP][lL][iI][cC][aA][tT][iI][oO][nN]$"
+                      },
+                      {
+                        "pattern": "^\\.[sS][hH]$"
+                      },
+                      {
+                        "pattern": "^\\.[bB][aA][sS][hH]$"
+                      },
+                      {
+                        "pattern": "^\\.[zZ][sS][hH]$"
+                      },
+                      {
+                        "pattern": "^\\.[rR][uU][nN]$"
+                      },
+                      {
+                        "pattern": "^\\.[cC][oO][mM][mM][aA][nN][dD]$"
+                      },
+                      {
+                        "pattern": "^\\.[aA][pP][pP]$"
+                      },
+                      {
+                        "pattern": "^\\.[pP][kK][gG]$"
+                      },
+                      {
+                        "pattern": "^\\.[dD][mM][gG]$"
+                      },
+                      {
+                        "pattern": "^\\.[sS][oO]$"
+                      },
+                      {
+                        "pattern": "^\\.[dD][yY][lL][iI][bB]$"
+                      },
+                      {
+                        "pattern": "^\\.[dD][eE][sS][kK][tT][oO][pP]$"
+                      },
+                      {
+                        "pattern": "^\\.[aA][pP][pP][iI][mM][aA][gG][eE]$"
+                      }
+                    ]
+                  },
+                  "description": "File extension with a dot. The block list from spec §7 applies regardless of case; in addition the client rejects everything the operating system treats as executable."
+                },
+                "launch": {
+                  "type": "string",
+                  "description": "Launch ID that opens the file; the path comes as the last argument.",
+                  "minLength": 1
+                },
+                "mime_type": {
+                  "type": "string",
+                  "description": "Media type.",
+                  "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"
+                },
+                "label": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                }
+              },
+              "required": [
+                "type",
+                "extension",
+                "launch"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "url_handler"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "url_handler"
+                },
+                "scheme": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9+.-]*$",
+                  "not": {
+                    "enum": [
+                      "http",
+                      "https",
+                      "file",
+                      "ftp",
+                      "mailto",
+                      "data",
+                      "javascript",
+                      "fsip",
+                      "ms-settings",
+                      "about",
+                      "blob",
+                      "ws",
+                      "wss"
+                    ]
+                  },
+                  "description": "Link scheme; MUST be the item ID, e.g. `de.company.tool` (spec §7; equality checked by `validate.py`)."
+                },
+                "launch": {
+                  "type": "string",
+                  "description": "Launch ID; the link comes as the last argument.",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "scheme",
+                "launch"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "env_var"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "env_var"
+                },
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*_[A-Z0-9_]+$",
+                  "not": {
+                    "anyOf": [
+                      {
+                        "const": "PATH"
+                      },
+                      {
+                        "pattern": "^LD_"
+                      },
+                      {
+                        "pattern": "^DYLD_"
+                      }
+                    ]
+                  },
+                  "description": "Uppercase letters, digits, `_`. MUST start with the item ID's prefix in uppercase (`de.company.tool` -> `DE_COMPANY_TOOL_`; checked by `validate.py`). `PATH`, `LD_*`, `DYLD_*` are forbidden (spec §7)."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Value."
+                }
+              },
+              "required": [
+                "type",
+                "name",
+                "value"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "registry"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "registry"
+                },
+                "hive": {
+                  "description": "Hive; `HKLM` requires admin.",
+                  "enum": [
+                    "HKCU",
+                    "HKLM"
+                  ]
+                },
+                "key": {
+                  "type": "string",
+                  "pattern": "^Software\\\\[^\\\\]+\\\\[^\\\\]+(\\\\[^\\\\]+)*$",
+                  "not": {
+                    "pattern": "\\\\\\.\\.(\\\\|$)"
+                  },
+                  "description": "Only under `Software\\<Publisher>\\<App>` (spec §7)."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Value name; if missing, the default value applies."
+                },
+                "value_type": {
+                  "description": "Type.",
+                  "enum": [
+                    "string",
+                    "expand_string",
+                    "multi_string",
+                    "dword",
+                    "qword"
+                  ]
+                },
+                "value": {
+                  "description": "Value: string, number (`dword`, `qword`) or list of strings (`multi_string`).",
+                  "type": [
+                    "string",
+                    "integer",
+                    "array"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "hive",
+                "key",
+                "value_type",
+                "value"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "runtime"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "runtime"
+                },
+                "ref": {
+                  "type": "object",
+                  "description": "FSIP content with publisher signature (spec §7).",
+                  "properties": {
+                    "server": {
+                      "$ref": "urn:fsip:schema:2027-01:common#/$defs/serverId",
+                      "description": "Server ID of the server that offers the runtime."
+                    },
+                    "origin": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://[^/?#]+/?$",
+                      "description": "HTTPS address from which the client loads `/.well-known/fsip.json`; its host MUST be in `origins` of the root."
+                    },
+                    "item": {
+                      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+                    },
+                    "min_seq": {
+                      "$ref": "urn:fsip:schema:2027-01:common#/$defs/seq",
+                      "description": "Minimum `seq`."
+                    }
+                  },
+                  "required": [
+                    "server",
+                    "origin",
+                    "item",
+                    "min_seq"
+                  ],
+                  "patternProperties": {
+                    "^x-[a-z0-9]+-": {
+                      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "type",
+                "ref"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "firewall_rule"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "firewall_rule"
+                },
+                "program": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+                  "description": "Program file in the install folder."
+                },
+                "protocol": {
+                  "description": "Protocol.",
+                  "enum": [
+                    "tcp",
+                    "udp"
+                  ]
+                },
+                "ports": {
+                  "type": "array",
+                  "description": "Ports or ranges `from-to`.",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,5}-[0-9]{1,5}$"
+                      }
+                    ]
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "type",
+                "program",
+                "protocol",
+                "ports"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "service"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "service"
+                },
+                "program": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+                  "description": "Program file."
+                },
+                "start": {
+                  "description": "Launch kind.",
+                  "enum": [
+                    "auto",
+                    "delayed",
+                    "manual"
+                  ]
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Arguments.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "label": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                }
+              },
+              "required": [
+                "type",
+                "program",
+                "start"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "kernel_driver"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "kernel_driver"
+                },
+                "driver": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+                  "description": "Signed driver file; the client always shows a warning (spec §7)."
+                }
+              },
+              "required": [
+                "type",
+                "driver"
+              ]
+            }
+          }
+        ],
+        "not": {
+          "properties": {
+            "type": {
+              "const": "service"
+            }
+          },
+          "required": [
+            "type",
+            "account"
+          ],
+          "description": "Services always run under their own restricted service account; there is no `account` field (spec §7)."
+        },
+        "patternProperties": {
+          "^x-[a-z0-9]+-": true
+        },
+        "additionalProperties": true
+      }
+    },
+    "target_dir": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath",
+      "description": "With `relations.extends`: target folder relative to the base app's install folder (spec §7)."
+    },
+    "license_wrapped_keys": {
+      "type": "array",
+      "description": "Selling without an own backend (spec §8): key = HKDF-SHA-256(IKM = normalized license key in UTF-8, salt = 32 bytes of the server ID, info = `fsip license v1|<item>`, L = 32); wrapping AES-256-GCM.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "description": "Key ID as in `chunks[].key_id`; also the AAD of the wrapping.",
+            "minLength": 1
+          },
+          "nonce": {
+            "type": "string",
+            "description": "12 random bytes in Base64.",
+            "pattern": "^[A-Za-z0-9+/]{16}$"
+          },
+          "wrapped": {
+            "type": "string",
+            "description": "AES-256-GCM ciphertext of the 32-byte content key plus 16-byte tag, 48 bytes in total, in Base64.",
+            "pattern": "^[A-Za-z0-9+/]{64}$"
+          }
+        },
+        "required": [
+          "key_id",
+          "nonce",
+          "wrapped"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "chunking": {
+      "type": "string",
+      "description": "Hint at the chunking method, e.g. `fastcdc`."
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 64,
+      "description": "Selectable parts of the files of the same release (change 2027-01-J1).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "not": {
+              "const": "base"
+            }
+          },
+          "label": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "default": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "const": "language"
+              }
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "group": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "download_size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "component_groups": {
+      "type": "array",
+      "description": "Groups of components (change 2027-01-J1).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "select": {
+            "enum": [
+              "any",
+              "one"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "item",
+    "seq",
+    "target",
+    "size",
+    "parts"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "expires"
+        ]
+      },
+      {
+        "required": [
+          "files"
+        ]
+      }
+    ],
+    "description": "No `expires` (spec §6); `files` is only in the parts (spec §7)."
+  }
+}

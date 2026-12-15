@@ -1,0 +1,386 @@
+/* Shell: sidebar, main area, page frame. */
+
+#app {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.sidebar-collapsed #app {
+  grid-template-columns: var(--sidebar-min) minmax(0, 1fr);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+  padding: var(--s-4) var(--s-3) var(--s-3);
+  background: var(--c-sunken);
+  border-right: var(--line) solid var(--c-line);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--h-m);
+  padding: 0 var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+/* Brand mark: a rounded square with two bars – the plate of a store entry. */
+.brand-mark {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--c-ink);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--c-on-ink);
+}
+
+.brand-mark::before {
+  top: 7px;
+  right: 5px;
+}
+
+.brand-mark::after {
+  top: 11px;
+  right: 9px;
+}
+
+.brand-name {
+  font-size: var(--t-s);
+  font-weight: var(--w-strong);
+}
+
+.nav,
+.nav-servers {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--h-m);
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-2);
+  background: transparent;
+  color: var(--c-text-2);
+  text-align: left;
+  font-size: var(--t-s);
+  font-weight: var(--w-medium);
+}
+
+.nav-item .ico {
+  width: var(--i-s);
+  height: var(--i-s);
+}
+
+.nav-item:hover {
+  background: var(--c-hover);
+  color: var(--c-text);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: var(--c-active);
+  color: var(--c-text);
+}
+
+.nav-item:focus-visible {
+  outline-offset: -2px;
+}
+
+.nav-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-count {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-full);
+  background: var(--c-line-strong);
+  color: var(--c-text);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: var(--w-strong);
+  text-align: center;
+}
+
+.nav-count-alert {
+  background: var(--c-danger);
+  color: #ffffff;
+}
+
+.nav-label {
+  margin: var(--s-6) var(--s-2) var(--s-1);
+  color: var(--c-text-3);
+  font-size: var(--t-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--w-medium);
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.nav-collapse {
+  width: var(--h-m);
+  justify-content: center;
+  padding: 0;
+  color: var(--c-text-3);
+}
+
+/* Store entry: round icon, name, state dot at the end. */
+.nav-server .tile {
+  border-radius: 50%;
+}
+
+.tile-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+}
+
+.tile-dot-ok {
+  background: var(--c-ok);
+}
+
+/* Locked: a square, not only a colour. */
+.tile-dot-danger {
+  background: var(--c-danger);
+  border-radius: 1px;
+}
+
+/* Not reachable: a ring. */
+.tile-dot-off {
+  box-shadow: inset 0 0 0 1.5px var(--c-text-3);
+}
+
+.tile-dot-muted {
+  background: var(--c-line-strong);
+}
+
+/* Collapsed: icons only; the dot sits on the store icon. */
+body.sidebar-collapsed .nav-text,
+body.sidebar-collapsed .nav-label {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar {
+  padding-left: var(--s-2);
+  padding-right: var(--s-2);
+}
+
+body.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+body.sidebar-collapsed .brand {
+  justify-content: center;
+  padding: 0;
+}
+
+body.sidebar-collapsed .nav-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  line-height: 15px;
+  font-size: 10px;
+}
+
+body.sidebar-collapsed .nav-servers {
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: var(--line) solid var(--c-line);
+}
+
+body.sidebar-collapsed .tile-dot {
+  position: absolute;
+  right: 9px;
+  bottom: 5px;
+  box-shadow: 0 0 0 2px var(--c-sunken);
+}
+
+body.sidebar-collapsed .tile-dot-off {
+  background: var(--c-sunken);
+  box-shadow: 0 0 0 2px var(--c-sunken), inset 0 0 0 1.5px var(--c-text-3);
+}
+
+/* ------------------------------------------------------------- main area */
+
+.main {
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--c-bg);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-10) var(--s-16);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 40px;
+  margin-bottom: var(--s-6);
+}
+
+.page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.page-sub {
+  color: var(--c-text-2);
+  max-width: 72ch;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.page-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
+}
+
+.page-tools .source {
+  margin-left: auto;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --page-max: 1280px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .page {
+    padding: var(--s-6) var(--s-6) var(--s-12);
+  }
+}
+
+/* Connecting: a spinning ring (only the open store). */
+.tile-dot-busy {
+  border: 1.5px solid var(--c-line-strong);
+  border-top-color: var(--c-text-2);
+  animation: spin 900ms linear infinite;
+}
+
+/* Sign-in expired: a short key stroke under the store icon (shape, not colour). */
+.nav-server-expired .tile {
+  position: relative;
+  overflow: visible;
+}
+
+.nav-server-expired .tile::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -1px;
+  width: 9px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--c-warn);
+  box-shadow: 0 0 0 1.5px var(--c-sunken);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-dot-busy {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------ account chip */
+
+.acct-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 200px;
+  height: 28px;
+  padding: 0 var(--s-3) 0 var(--s-2);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-full);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-size: var(--t-s);
+  font-weight: var(--w-medium);
+}
+
+.acct-chip:hover {
+  background: var(--c-hover);
+}
+
+.acct-chip .ico {
+  width: 15px;
+  height: 15px;
+  color: var(--c-text-2);
+}
+
+.acct-out {
+  border-color: transparent;
+  background: var(--c-hover);
+}
+
+.acct-expired .ico {
+  color: var(--c-warn);
+}
+
+.acct-name {
+  min-width: 0;
+}
+
+.nav-server-expired {
+  position: relative;
+}

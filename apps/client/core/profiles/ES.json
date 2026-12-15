@@ -1,0 +1,451 @@
+{
+  "fsip_profile": "country@1",
+  "code": "ES",
+  "name": {
+    "de": "Spanien",
+    "es": "España",
+    "en": "Spain"
+  },
+  "version": "2027-01-draft.1",
+  "as_of": "2026-12-14",
+  "review_by": "2027-06-30",
+  "status": "draft",
+  "not_legal_advice": true,
+  "disclaimer": {
+    "de": "Entwurf, keine Rechtsberatung. Das Profil ist ein Angebot an Betreiber; die Verantwortung für die Einhaltung des Rechts bleibt beim Betreiber. Vor Einsatz anwaltlich prüfen lassen."
+  },
+  "risk_level": "normal",
+  "inherits": [
+    "EU"
+  ],
+  "summary": {
+    "de": "Wie EU, zusätzlich: Informationen mindestens auf Kastilisch, 15-Tage-Hinweis vor Abo-Verlängerung (Ley 10/2025), Einwilligungsalter 14."
+  },
+  "languages": {
+    "required": [
+      "es"
+    ],
+    "level": "must",
+    "regional": {
+      "ES-CT": [
+        "ca"
+      ]
+    },
+    "confidence": "likely",
+    "note": {
+      "de": "Vorvertragliche Informationen „mindestens auf Kastilisch“ (Art. 60, 98 TRLGDCU). In Katalonien haben Verbraucher nach dem Codi de consum Anspruch auf Katalanisch – Reichweite für auswärtige Online-Anbieter unklar."
+    },
+    "sources": [
+      "es-trlgdcu"
+    ]
+  },
+  "operator": {
+    "required_fields": [
+      {
+        "field": "legal.operator.name",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.address",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.email",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.register",
+        "level": "must",
+        "when": "registered",
+        "note": "Registro Mercantil"
+      },
+      {
+        "field": "legal.operator.tax_ids[scheme=es_nif]",
+        "level": "must",
+        "when": "commercial"
+      },
+      {
+        "field": "legal.operator.supervisory_authority",
+        "level": "must",
+        "when": "regulated_activity"
+      },
+      {
+        "field": "legal.contact_points[for=users]",
+        "level": "must",
+        "when": "sells_to_consumers",
+        "note": "kostenfreier Kundendienst; Ley 10/2025 stellt für größere Unternehmen zusätzliche Anforderungen"
+      }
+    ],
+    "sources": [
+      "es-lssi",
+      "es-sac"
+    ]
+  },
+  "purchase": {
+    "confirm_labels": {
+      "order_with_obligation_to_pay": {
+        "es": "Pedido con obligación de pago"
+      },
+      "subscribe_with_obligation_to_pay": {
+        "es": "Suscribirse con obligación de pago"
+      },
+      "get_free": {
+        "es": "Obtener gratis"
+      },
+      "request_approval": {
+        "es": "Enviar para aprobación"
+      }
+    },
+    "label_statutory": true,
+    "label_equivalents_allowed": true,
+    "withdrawal": {
+      "right": true,
+      "period_days": 14,
+      "digital_content_waiver": {
+        "allowed": true,
+        "consent_type": "digital_withdrawal_waiver",
+        "consent_text": {
+          "es": "Consiento expresamente que la ejecución comience de inmediato y reconozco que pierdo mi derecho de desistimiento."
+        },
+        "basis": "art. 103 m) TRLGDCU"
+      },
+      "withdrawal_function": {
+        "level": "must",
+        "since": "2026-06-19",
+        "two_step": true,
+        "label": {
+          "es": "Desistir del contrato aquí"
+        },
+        "confirm_label": {
+          "es": "Confirmar desistimiento"
+        },
+        "label_confidence": "unclear",
+        "note": "Stand und Wortlaut der spanischen Umsetzung nicht geprüft."
+      }
+    },
+    "order_receipt": "Eingangsbestätigung binnen 24 Stunden (Art. 28 LSSI)",
+    "confidence": "sure",
+    "sources": [
+      "es-trlgdcu",
+      "es-lssi",
+      "eu-2023-2673"
+    ]
+  },
+  "subscription": {
+    "cancel_function": {
+      "level": "should",
+      "note": {
+        "de": "Kündigung muss „einfach und ohne Hindernisse“ möglich sein; kein festgelegter Knopftext."
+      }
+    },
+    "renewal_reminder": {
+      "level": "must",
+      "days_before_charge": 15,
+      "basis": "art. 97.1 p) TRLGDCU i. d. F. Ley 10/2025"
+    },
+    "confidence": "likely",
+    "sources": [
+      "es-sac"
+    ]
+  },
+  "tax": {
+    "name": {
+      "es": "IVA"
+    },
+    "consumer_price": "gross",
+    "tax_included_note": {
+      "es": "IVA incluido"
+    },
+    "standard_rate": "21",
+    "reduced_rates": {
+      "ebook": "4"
+    },
+    "seller_tax_id": {
+      "scheme": "es_nif",
+      "label": {
+        "es": "NIF"
+      }
+    },
+    "special_territories": {
+      "note": "Kanaren (IGIC), Ceuta und Melilla (IPSI) liegen außerhalb des MwSt-Gebiets"
+    },
+    "client_collects": [
+      "country",
+      "region_if_special_territory"
+    ],
+    "confidence": "sure",
+    "sources": [
+      "eu-vat",
+      "es-lssi"
+    ]
+  },
+  "age_ratings": {
+    "preferred_systems": [
+      "PEGI",
+      "ICAA"
+    ],
+    "fallback_systems": [
+      "IARC",
+      "*"
+    ],
+    "systems": {
+      "PEGI": {
+        "levels": [
+          "3",
+          "7",
+          "12",
+          "16",
+          "18"
+        ],
+        "content_kinds": [
+          "game"
+        ],
+        "binding": "advisory"
+      },
+      "ICAA": {
+        "levels": [
+          "A",
+          "7",
+          "12",
+          "16",
+          "18",
+          "X"
+        ],
+        "content_kinds": [
+          "video"
+        ],
+        "binding": "legal"
+      }
+    },
+    "unrated_min_age": null,
+    "display": "product_page",
+    "digital_consent_age": 14,
+    "note": {
+      "de": "Ein Gesetz zum Schutz Minderjähriger in digitalen Umgebungen (u. a. Anhebung des Einwilligungsalters auf 16, Regeln zu Lootboxen) war in Beratung; Stand nicht geprüft."
+    },
+    "confidence": "likely",
+    "sources": [
+      "pegi",
+      "es-lopdgdd"
+    ]
+  },
+  "privacy": {
+    "laws": [
+      "RGPD",
+      "LOPDGDD",
+      "LSSI art. 22.2"
+    ],
+    "children": {
+      "consent_age": 14
+    },
+    "confidence": "sure",
+    "sources": [
+      "es-lopdgdd"
+    ]
+  },
+  "accessibility": {
+    "law": "Ley 11/2023",
+    "statement": {
+      "level": "must"
+    },
+    "confidence": "likely",
+    "sources": [
+      "es-acc"
+    ]
+  },
+  "rules": [
+    {
+      "id": "es.aviso",
+      "area": "operator_identity",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Aviso legal: Name, Sitz, E-Mail, Registerdaten, NIF.",
+        "en": "Aviso legal: name, seat, email, register details, NIF."
+      },
+      "basis": "art. 10 LSSI",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "es-lssi"
+      ],
+      "when": "commercial",
+      "fields": [
+        "legal.operator.name",
+        "legal.operator.address",
+        "legal.operator.email"
+      ],
+      "hint": {
+        "en": "If you offer commercially in Spain, you need an imprint page with name, registered office, email, register details and tax number (NIF).",
+        "learn_more": [
+          "es-lssi"
+        ],
+        "go": "legal.operator.name"
+      }
+    },
+    {
+      "id": "es.button",
+      "area": "order",
+      "level": "must",
+      "actor": "client",
+      "text": {
+        "de": "Bestellknopf «Pedido con obligación de pago».",
+        "en": "Order button «Pedido con obligación de pago»."
+      },
+      "basis": "art. 98.2 TRLGDCU",
+      "confidence": "sure",
+      "client_action": "block_purchase",
+      "sources": [
+        "es-trlgdcu"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Spain, you need the order button «Pedido con obligación de pago».",
+        "learn_more": [
+          "es-trlgdcu"
+        ]
+      }
+    },
+    {
+      "id": "es.renewal",
+      "area": "subscription",
+      "level": "must",
+      "actor": "server",
+      "text": {
+        "de": "Mindestens 15 Tage vor Abbuchung einer Verlängerung informieren.",
+        "en": "Inform at least 15 days before charging a renewal."
+      },
+      "basis": "art. 97.1 p) TRLGDCU",
+      "confidence": "likely",
+      "client_action": "show",
+      "sources": [
+        "es-sac"
+      ],
+      "when": "subscriptions",
+      "hint": {
+        "en": "If you sell subscriptions in Spain, you need to inform customers at least 15 days before you charge a renewal.",
+        "learn_more": [
+          "es-sac"
+        ]
+      }
+    },
+    {
+      "id": "es.language",
+      "area": "language",
+      "level": "must",
+      "actor": "operator",
+      "text": {
+        "de": "Pflichtinformationen mindestens auf Kastilisch.",
+        "en": "Required information at least in Castilian Spanish."
+      },
+      "basis": "art. 60, 98 TRLGDCU",
+      "confidence": "likely",
+      "client_action": "warn",
+      "sources": [
+        "es-trlgdcu"
+      ],
+      "hint": {
+        "en": "If you sell to consumers in Spain, you need the required information at least in Castilian Spanish.",
+        "learn_more": [
+          "es-trlgdcu"
+        ]
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "es.q.nif",
+      "ask": {
+        "de": "NIF des Betreibers?",
+        "en": "The operator’s NIF?"
+      },
+      "fields": [
+        "legal.operator.tax_ids"
+      ]
+    },
+    {
+      "id": "es.q.renew",
+      "ask": {
+        "de": "Versendest du 15 Tage vor jeder Abo-Verlängerung einen Hinweis?",
+        "en": "Do you send a notice 15 days before every subscription renewal?"
+      },
+      "sets": "renewal_notice"
+    }
+  ],
+  "sources": [
+    {
+      "id": "es-trlgdcu",
+      "title": "RDL 1/2007 (TRLGDCU), art. 60, 97, 98, 103",
+      "url": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
+      "checked": false,
+      "official": true,
+      "publisher": "BOE",
+      "lang": "es"
+    },
+    {
+      "id": "es-lssi",
+      "title": "Ley 34/2002 (LSSI), art. 10, 27, 28",
+      "url": "https://www.boe.es/eli/es/l/2002/07/11/34/con",
+      "checked": false,
+      "official": true,
+      "publisher": "BOE",
+      "lang": "es"
+    },
+    {
+      "id": "es-sac",
+      "title": "Ley 10/2025 de servicios de atención a la clientela (BOE 27.12.2025); nota informativa suscripciones",
+      "url": "https://www.dsca.gob.es/es/consumo/nota-informativa-nueva-regulacion-suscripciones-ley-servicios-atencion-clientela",
+      "checked": true,
+      "official": true,
+      "publisher": "Ministerio de Derechos Sociales, Consumo y Agenda 2030",
+      "lang": "es"
+    },
+    {
+      "id": "eu-2023-2673",
+      "title": "Richtlinie (EU) 2023/2673 (Widerrufsfunktion, Art. 11a VRRL; anzuwenden ab 19.06.2026)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "eu-vat",
+      "title": "Richtlinie 2006/112/EG (MwSt), Art. 58, 369a ff. (OSS); DVO (EU) 282/2011 Art. 24a-24f",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj",
+      "checked": false,
+      "official": true,
+      "publisher": "EUR-Lex",
+      "lang": "en"
+    },
+    {
+      "id": "pegi",
+      "title": "PEGI, Alterskennzeichen 3/7/12/16/18",
+      "url": "https://pegi.info/",
+      "checked": false,
+      "official": false,
+      "publisher": "pegi.info",
+      "lang": "en"
+    },
+    {
+      "id": "es-lopdgdd",
+      "title": "Ley Orgánica 3/2018 (LOPDGDD), art. 7 (14 años)",
+      "url": "https://www.boe.es/eli/es/lo/2018/12/05/3/con",
+      "checked": false,
+      "official": true,
+      "publisher": "BOE",
+      "lang": "es"
+    },
+    {
+      "id": "es-acc",
+      "title": "Ley 11/2023 (transposición EAA), título I",
+      "url": "https://www.boe.es/eli/es/l/2023/05/08/11/con",
+      "checked": false,
+      "official": true,
+      "publisher": "BOE",
+      "lang": "es"
+    }
+  ]
+}

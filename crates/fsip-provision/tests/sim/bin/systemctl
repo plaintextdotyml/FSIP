@@ -1,0 +1,58 @@
+#!/bin/sh
+# Fake systemctl for the FSIP setup simulation (tests/ssh_sim.rs). State in $SIM/state.
+st="$SIM/state"
+mkdir -p "$st"
+echo "systemctl $*" >> "$st/calls"
+quiet=
+cmd=$1
+shift
+[ "${1:-}" = "--quiet" ] && { quiet=1; shift; }
+[ "${1:-}" = "--now" ] && { now=1; shift; }
+unit=${1:-}
+start() {
+  # SIM_SLOW: seconds to wait (only for demos with screenshots).
+  [ -n "${SIM_SLOW:-}" ] && sleep "$SIM_SLOW"
+  if [ "$1" = fsip-serverd ]; then
+    exe=$(sed -n 's/^ExecStart=//p' "$SIM/root/etc/systemd/system/fsip-serverd.service")
+    # shellcheck disable=SC2086
+    setsid sh -c "exec $exe" </dev/null >"$st/fsip-serverd.log" 2>&1 &
+    echo $! > "$st/pid-$1"
+  fi
+  touch "$st/active-$1"
+}
+stop() {
+  if [ -f "$st/pid-$1" ]; then
+    pid=$(cat "$st/pid-$1")
+    kill "$pid" 2>/dev/null
+    i=0
+    while kill -0 "$pid" 2>/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
+    rm -f "$st/pid-$1"
+  fi
+  rm -f "$st/active-$1"
+}
+case "$cmd" in
+  is-active)
+    if [ -f "$st/active-$unit" ]; then [ -n "$quiet" ] || echo active; exit 0; fi
+    [ -n "$quiet" ] || echo inactive; exit 3 ;;
+  is-enabled)
+    [ -f "$st/enabled-$unit" ] ;;
+  show)
+    if [ "$*" = "-p ExecStart caddy" ] || [ "$unit" = "-p" ]; then
+      echo "ExecStart={ path=/usr/bin/caddy ; argv[]=/usr/bin/caddy run --environ --config $SIM/root/etc/caddy/Caddyfile ; }"
+    fi ;;
+  daemon-reload) : ;;
+  is-system-running) echo running ;;
+  enable) touch "$st/enabled-$unit"; [ -n "${now:-}" ] && start "$unit" ;;
+  disable) rm -f "$st/enabled-$unit"; [ -n "${now:-}" ] && stop "$unit" ;;
+  start) start "$unit" ;;
+  stop) stop "$unit" ;;
+  restart) stop "$unit"; start "$unit" ;;
+  reload)
+    [ -n "${SIM_SLOW:-}" ] && sleep "$SIM_SLOW"
+    if [ "$unit" = caddy ]; then
+      caddy validate --config "$SIM/root/etc/caddy/Caddyfile" --adapter caddyfile >/dev/null 2>&1 || { echo "Job for caddy.service failed." >&2; exit 1; }
+    fi
+    echo "$unit" >> "$st/reloads" ;;
+  *) : ;;
+esac
+exit 0

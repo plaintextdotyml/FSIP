@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:health",
+  "title": "Health (GET {pub}/health)",
+  "description": "State of individual services (spec §9). `status` is the worst value of all services (checked by `validate.py`); services not offered are missing.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "description": "State.",
+      "enum": [
+        "ok",
+        "degraded",
+        "down"
+      ]
+    },
+    "checked_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Time of the check."
+    },
+    "services": {
+      "type": "object",
+      "description": "Service (`catalog`, `auth`, `content`, `commerce`, others with `x-`) -> state.",
+      "propertyNames": {
+        "anyOf": [
+          {
+            "enum": [
+              "catalog",
+              "auth",
+              "content",
+              "commerce"
+            ]
+          },
+          {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "description": "State.",
+        "enum": [
+          "ok",
+          "degraded",
+          "down"
+        ]
+      },
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "status",
+    "services",
+    "checked_at"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

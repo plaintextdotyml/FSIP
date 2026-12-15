@@ -1,0 +1,22 @@
+#!/bin/sh
+# Fake sudo: needs the password from $SIM/sudo-password on stdin (-S), refuses -n.
+nopw=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -n) nopw=1 ;;
+    -S|-k) ;;
+    -p) shift ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+  shift
+done
+if [ -n "$nopw" ]; then echo "sudo: a password is required" >&2; exit 1; fi
+IFS= read -r pw || pw=
+if [ "$pw" != "$(cat "$SIM/sudo-password")" ]; then
+  echo "Sorry, try again." >&2
+  echo "sudo: 1 incorrect password attempt" >&2
+  exit 1
+fi
+echo "sudo $*" | cut -c1-40 >> "$SIM/state/sudo-calls"
+exec "$@"

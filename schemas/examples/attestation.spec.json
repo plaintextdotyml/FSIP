@@ -1,0 +1,22 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "de.indie.game@42",
+      "digest": {
+        "sha256": "a9b013d7d0cb5a6d393b3699cfdce1b8d1730a8d8a942eec2706ef53d7aa3833"
+      }
+    }
+  ],
+  "predicateType": "urn:fsip:attestation:content-scan",
+  "predicate": {
+    "server": "sha256:4e9ad5ff532e171da475f6b468c4a8e5c8121ed94c6584d66452dc80a816dba6",
+    "issuer": "pruefstelle.example",
+    "result": "pass",
+    "method": "multi-engine-scan+sandbox",
+    "criteria_url": "https://pruefstelle.example/kriterien/v3",
+    "issued_at": "2026-12-10T12:00:00Z",
+    "expires": "2027-12-10T12:00:00Z",
+    "revocation_url": "https://pruefstelle.example/revoked.json"
+  }
+}

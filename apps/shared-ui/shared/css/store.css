@@ -1,0 +1,304 @@
+/* Store home page (shared by the client and the FSIP Studio look preview). */
+
+/* ------------------------------------------------------------------ store */
+
+.store-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.store-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-3xl);
+  line-height: var(--lh-3xl);
+}
+
+.store-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.store-search {
+  width: 240px;
+  flex: none;
+}
+
+.switch-s {
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 var(--s-2);
+  color: var(--c-text-2);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+.store-tabs {
+  margin-top: calc(-1 * var(--s-2));
+}
+
+.store-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.block-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  min-width: 0;
+  font-size: var(--t-xl);
+  line-height: var(--lh-xl);
+  font-weight: var(--w-heavy);
+  letter-spacing: -0.012em;
+}
+
+/* Hero: the first item, large, on a soft tint of the store colour. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 248px;
+  margin-bottom: var(--s-6);
+  padding: var(--s-10) var(--s-12);
+  border-radius: var(--r-4);
+  background: color-mix(in srgb, var(--accent) 9%, var(--c-bg));
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .hero {
+  background: color-mix(in srgb, var(--accent) 18%, var(--c-bg));
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: var(--t-3xl);
+  line-height: var(--lh-3xl);
+  font-weight: var(--w-heavy);
+  letter-spacing: -0.024em;
+}
+
+.hero-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.hero-summary {
+  max-width: 44ch;
+  color: var(--c-text-2);
+  font-size: var(--t-l);
+  line-height: var(--lh-l);
+}
+
+.hero-act {
+  margin-top: var(--s-4);
+}
+
+.hero-art {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.hero-art .tile {
+  width: 168px;
+  height: 168px;
+  font-size: 60px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 16px 40px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Tiles: icon, name, one line, compact button. No frame; hover tints. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-2);
+  margin: 0 calc(-1 * var(--s-2));
+  border-radius: var(--r-3);
+  transition: background var(--fast) var(--ease);
+}
+
+.card:hover {
+  background: var(--c-sunken);
+}
+
+.card-open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  text-align: left;
+}
+
+.card-open:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--r-2);
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--t-s);
+  font-weight: var(--w-strong);
+}
+
+.card-summary {
+  overflow: hidden;
+  color: var(--c-text-2);
+  font-size: var(--t-xs);
+  line-height: var(--lh-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-act {
+  display: inline-flex;
+}
+
+/* Rows scroll sideways in columns of tiles. */
+.card-row-scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, calc((100% - 2 * var(--s-8)) / 3));
+  gap: 0 var(--s-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 0 var(--s-2) var(--s-2);
+  margin: 0 calc(-1 * var(--s-2));
+}
+
+.card-row-scroll > .card {
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--s-1) var(--s-8);
+}
+
+.card-grid > .card {
+  margin: 0;
+}
+
+.card-grid > .card::after {
+  content: "";
+  position: absolute;
+  left: calc(56px + var(--s-3) + var(--s-2));
+  right: var(--s-2);
+  bottom: calc(-1 * var(--s-1) / 2);
+  height: 1px;
+  background: var(--c-line);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.card.card-row {
+  margin: 0;
+  border-bottom: var(--line) solid var(--c-line);
+  border-radius: 0;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  max-width: 260px;
+  height: var(--h-m);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-hover);
+  color: var(--c-text);
+  font-weight: var(--w-medium);
+}
+
+.category:hover {
+  background: var(--c-active);
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.results-head h2 {
+  font-size: var(--t-xl);
+  line-height: var(--lh-xl);
+}
+
+@media (max-width: 1100px) {
+  .store-head {
+    flex-wrap: wrap;
+  }
+
+  .store-search {
+    width: 200px;
+  }
+
+  .hero {
+    padding: var(--s-8);
+  }
+
+  .hero-art .tile {
+    width: 120px;
+    height: 120px;
+    font-size: 44px;
+  }
+}
+

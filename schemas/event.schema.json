@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:event",
+  "title": "Live notice (SSE data)",
+  "description": "`data` line of a server-sent event; only notices, never data (spec §9). Event names in `$defs/eventName`.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "New version (snapshot etc.); in the spec example also with `entitlements.changed` (spec §9).",
+      "minimum": 0
+    },
+    "revision": {
+      "type": "integer",
+      "description": "New `revision` of the entitlements head (assumption; spec §8 calls the field `revision`, spec §9 shows `version`).",
+      "minimum": 0
+    },
+    "order_id": {
+      "type": "string",
+      "description": "With `order.changed` (assumption)."
+    },
+    "status": {
+      "description": "With `status.changed` (assumption).",
+      "enum": [
+        "ok",
+        "degraded",
+        "maintenance"
+      ]
+    }
+  },
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "eventName": {
+      "description": "Value of the SSE line `event:`.",
+      "anyOf": [
+        {
+          "enum": [
+            "snapshot.changed",
+            "entitlements.changed",
+            "order.changed",
+            "session.revoked",
+            "status.changed"
+          ]
+        },
+        {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+        }
+      ]
+    }
+  }
+}

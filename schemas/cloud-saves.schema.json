@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:cloud-saves",
+  "title": "Slot-Manifest (cloud_saves@1, {me}/saves/{item}/{slot})",
+  "description": "Body of `GET`/`PUT {me}/saves/{item}/{slot}` (spec §11). `PUT` MUST carry `If-Match`, for a new slot `If-None-Match: *`; on a mismatch: `409 save_conflict`, if missing: `428 precondition_required`. Chunks via `{me}/saves/{item}/chunks/{hash}`. A slot at most 256 MiB and 1,000 files; `base`/`path` within the item's `save_paths`.",
+  "type": "object",
+  "properties": {
+    "module": {
+      "const": "cloud_saves@1"
+    },
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "slot": {
+      "type": "string",
+      "description": "Slot name.",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "updated": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "device": {
+      "type": "string",
+      "description": "Device name (display)."
+    },
+    "size": {
+      "type": "integer",
+      "description": "Total decompressed size; at most 256 MiB (also checked by `validate.py`).",
+      "minimum": 0,
+      "maximum": 268435456
+    },
+    "files": {
+      "type": "array",
+      "description": "Files.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "description": "Base from `save_paths`.",
+            "enum": [
+              "user_data",
+              "user_config",
+              "user_documents"
+            ]
+          },
+          "path": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/relPath"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunks": {
+            "type": "array",
+            "description": "Chunks in order.",
+            "items": {
+              "type": "object",
+              "description": "Chunk of a save (spec §11).",
+              "properties": {
+                "hash": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+                  "description": "SHA-256 of the transferred bytes."
+                },
+                "plain_hash": {
+                  "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash",
+                  "description": "SHA-256 after decompression."
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Decompressed size; at most 16 MiB.",
+                  "minimum": 0,
+                  "maximum": 16777216
+                },
+                "stored_size": {
+                  "type": "integer",
+                  "description": "Size as transferred.",
+                  "minimum": 0
+                },
+                "encoding": {
+                  "description": "Encoding; no encryption with a server key.",
+                  "enum": [
+                    "identity",
+                    "zstd"
+                  ]
+                }
+              },
+              "required": [
+                "hash",
+                "plain_hash",
+                "size",
+                "encoding"
+              ],
+              "patternProperties": {
+                "^x-[a-z0-9]+-": {
+                  "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "base",
+          "path",
+          "size",
+          "chunks"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "module",
+    "item",
+    "slot",
+    "updated",
+    "size",
+    "files"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

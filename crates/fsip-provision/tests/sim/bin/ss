@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fake ss -H -ltnp: sshd and a running Caddy on 80/443.
+cat <<'OUT'
+LISTEN 0      4096         0.0.0.0:22       0.0.0.0:*    users:(("sshd",pid=900,fd=3))
+LISTEN 0      4096               *:443            *:*    users:(("caddy",pid=812,fd=8))
+LISTEN 0      4096               *:80             *:*    users:(("caddy",pid=812,fd=7))
+LISTEN 0      4096       127.0.0.1:2019     0.0.0.0:*    users:(("caddy",pid=812,fd=3))
+OUT

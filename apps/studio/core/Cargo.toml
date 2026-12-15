@@ -1,0 +1,49 @@
+[package]
+name = "fsip-studio-core"
+description = "FSIP Studio core without UI: project, items, releases, preview, pairing and publishing over admin@1"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+fsip-protocol.workspace = true
+fsip-trust.workspace = true
+fsip-keyfile.workspace = true
+fsip-admin = { workspace = true, features = ["client"] }
+fsip-cli = { path = "../../../crates/fsip-cli" }
+fsip-auth.workspace = true
+fsip-client-core = { path = "../../client/core" }
+fsip-provision = { path = "../../../crates/fsip-provision" }
+fsip-look = { path = "../../../crates/fsip-look" }
+fsip-profiles.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "net"] }
+time.workspace = true
+reqwest.workspace = true
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tar = { version = "0.4", default-features = false }
+flate2 = "1"
+fsip-delivery = { workspace = true, features = ["http"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net"] }
+fsip-server = { path = "../../../crates/fsip-server" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+hex.workspace = true
+fsip-delivery = { workspace = true, features = ["http"] }
+reqwest.workspace = true
+fsip-client-core = { path = "../../client/core", features = ["testkit"] }
+fsip-policy.workspace = true
+
+[lints]
+workspace = true

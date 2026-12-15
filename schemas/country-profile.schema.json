@@ -1,0 +1,934 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:country-profile",
+  "title": "FSIP country profile (country@1) – draft",
+  "description": "Machine-readable country profile for client, Studio, CLI and server. Distributed as a DSSE envelope with payloadType application/vnd.fsip.country-profile+json (signed by the publisher of the client or Studio). Unknown fields must be ignored. Profiles are an offer, not legal advice.",
+  "type": "object",
+  "required": [
+    "fsip_profile",
+    "code",
+    "name",
+    "version",
+    "as_of",
+    "review_by",
+    "status",
+    "not_legal_advice",
+    "risk_level",
+    "rules",
+    "sources"
+  ],
+  "properties": {
+    "fsip_profile": {
+      "const": "country@1"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^([A-Z]{2}|EU)(-[A-Z0-9]{1,3})?$",
+      "description": "ISO 3166-1 alpha-2, group EU or ISO 3166-2 for subdivisions"
+    },
+    "name": {
+      "type": "object",
+      "description": "Text per language (BCP 47)",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Legal status date"
+    },
+    "review_by": {
+      "type": "string",
+      "format": "date",
+      "description": "After this the profile counts as outdated: the client downgrades block_purchase to warn and shows a notice; Studio requires a new profile."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "published",
+        "withdrawn"
+      ]
+    },
+    "not_legal_advice": {
+      "const": true
+    },
+    "disclaimer": {
+      "type": "object",
+      "description": "Text per language (BCP 47)",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "risk_level": {
+      "enum": [
+        "normal",
+        "elevated",
+        "high"
+      ]
+    },
+    "inherits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Base profiles; the country's sections override field by field, rules are merged by id"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subdivision_required": {
+      "type": "boolean",
+      "description": "Client and server additionally need the subdivision (ISO 3166-2), e.g. US-CA, CA-QC"
+    },
+    "summary": {
+      "type": "object",
+      "description": "Text per language (BCP 47)",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "high_risk": {
+      "type": "object",
+      "properties": {
+        "default_excluded": {
+          "type": "boolean"
+        },
+        "requires_operator_acknowledgement": {
+          "type": "boolean"
+        },
+        "notice": {
+          "type": "object",
+          "description": "Text per language (BCP 47)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "sanctions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "regime",
+              "text",
+              "confidence"
+            ],
+            "properties": {
+              "regime": {
+                "type": "string"
+              },
+              "text": {
+                "type": "object",
+                "description": "Text per language (BCP 47)",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "enum": [
+                  "sure",
+                  "likely",
+                  "unclear"
+                ],
+                "description": "certain / likely / unclear"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "operator_must_do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regional": {
+          "type": "object"
+        },
+        "level": {
+          "enum": [
+            "must",
+            "should",
+            "may"
+          ]
+        },
+        "note": {
+          "type": "object",
+          "description": "Text per language (BCP 47)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "properties": {
+        "required_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "level",
+              "when"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "Path in the server manifest, offer or item"
+              },
+              "level": {
+                "enum": [
+                  "must",
+                  "should",
+                  "may"
+                ]
+              },
+              "when": {
+                "type": "string",
+                "description": "Condition from the wizard's answers (checklist.sets) or the fixed value always"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "purchase": {
+      "type": "object",
+      "properties": {
+        "confirm_labels": {
+          "type": "object",
+          "description": "Texts for confirm_label (spec §8) per language",
+          "additionalProperties": {
+            "type": "object",
+            "description": "Text per language (BCP 47)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "label_statutory": {
+          "type": "boolean",
+          "description": "true: wording prescribed by law; the client MUST NOT show any other text"
+        },
+        "label_equivalents_allowed": {
+          "type": "boolean"
+        },
+        "pre_contract_info": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "final_confirmation_screen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "license_disclosure": {
+          "type": "object"
+        },
+        "withdrawal": {
+          "type": "object",
+          "properties": {
+            "right": {
+              "enum": [
+                true,
+                false,
+                "unclear"
+              ]
+            },
+            "period_days": {
+              "type": "integer"
+            },
+            "digital_content_waiver": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                },
+                "consent_type": {
+                  "type": "string"
+                },
+                "consent_text": {
+                  "type": "object",
+                  "description": "Text per language (BCP 47)",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "withdrawal_function": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "enum": [
+                    "must",
+                    "should",
+                    "may"
+                  ]
+                },
+                "since": {
+                  "type": "string"
+                },
+                "two_step": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "object",
+                  "description": "Text per language (BCP 47)",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "confirm_label": {
+                  "type": "object",
+                  "description": "Text per language (BCP 47)",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "label_confidence": {
+                  "enum": [
+                    "sure",
+                    "likely",
+                    "unclear"
+                  ],
+                  "description": "certain / likely / unclear"
+                }
+              }
+            }
+          }
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "subscription": {
+      "type": "object",
+      "properties": {
+        "cancel_function": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "enum": [
+                "must",
+                "should",
+                "may"
+              ]
+            },
+            "label": {
+              "type": "object",
+              "description": "Text per language (BCP 47)",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "confirm_label": {
+              "type": "object",
+              "description": "Text per language (BCP 47)",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "renewal_reminder": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "enum": [
+                "must",
+                "should",
+                "may"
+              ]
+            }
+          }
+        },
+        "consent": {
+          "type": "object"
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tax": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "description": "Text per language (BCP 47)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "consumer_price": {
+          "enum": [
+            "gross",
+            "net_plus_tax_at_checkout"
+          ]
+        },
+        "tax_included_note": {
+          "type": "object",
+          "description": "Text per language (BCP 47)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "standard_rate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reduced_rates": {
+          "type": "object"
+        },
+        "seller_tax_id": {
+          "type": "object",
+          "properties": {
+            "scheme": {
+              "type": "string"
+            },
+            "label": {
+              "type": "object",
+              "description": "Text per language (BCP 47)",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "pattern": {
+              "type": "string"
+            }
+          }
+        },
+        "client_collects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "country",
+              "region",
+              "postal_code",
+              "region_if_special_territory"
+            ]
+          }
+        },
+        "customer_location_evidence": {
+          "type": "object"
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "age_ratings": {
+      "type": "object",
+      "properties": {
+        "preferred_systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fallback_systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "systems": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "levels",
+              "binding"
+            ],
+            "properties": {
+              "levels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "min_ages": {
+                "type": "object"
+              },
+              "content_kinds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "binding": {
+                "enum": [
+                  "legal",
+                  "advisory"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unrated_min_age": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "display": {
+          "enum": [
+            "product_page",
+            "prominent_without_click"
+          ]
+        },
+        "digital_consent_age": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "age_signal": {
+          "type": "object"
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "laws": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privacy_url": {
+          "enum": [
+            "must",
+            "should",
+            "may"
+          ]
+        },
+        "telemetry": {
+          "type": "object",
+          "properties": {
+            "consent": {
+              "enum": [
+                "opt_in",
+                "opt_out_minimum",
+                "notice_or_opt_in"
+              ]
+            }
+          }
+        },
+        "rights_links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "localisation": {
+          "type": "object"
+        },
+        "children": {
+          "type": "object"
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "properties": {
+        "law": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "enum": [
+                "must",
+                "should",
+                "may"
+              ]
+            }
+          }
+        },
+        "confidence": {
+          "enum": [
+            "sure",
+            "likely",
+            "unclear"
+          ],
+          "description": "certain / likely / unclear"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reports": {
+      "type": "object"
+    },
+    "markets": {
+      "type": "object"
+    },
+    "export_control": {
+      "type": "object"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "level",
+          "actor",
+          "text",
+          "basis",
+          "confidence",
+          "client_action",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(\\.[a-z0-9_]+)+$"
+          },
+          "area": {
+            "enum": [
+              "operator_identity",
+              "price",
+              "order",
+              "withdrawal",
+              "subscription",
+              "tax",
+              "age_rating",
+              "age_assurance",
+              "privacy",
+              "accessibility",
+              "reports",
+              "marketplace",
+              "language",
+              "dispute",
+              "export_control",
+              "sanctions",
+              "product_security",
+              "product_info",
+              "install"
+            ]
+          },
+          "level": {
+            "enum": [
+              "must",
+              "should",
+              "may"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "description": "operator, client, server, studio – several joined with +"
+          },
+          "text": {
+            "type": "object",
+            "description": "Text per language (BCP 47)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "basis": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "sure",
+              "likely",
+              "unclear"
+            ],
+            "description": "certain / likely / unclear"
+          },
+          "client_action": {
+            "enum": [
+              "none",
+              "show",
+              "warn",
+              "filter",
+              "block_feature",
+              "block_purchase"
+            ],
+            "description": "What a client with an activated profile does when the rule is violated"
+          },
+          "when": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hint": {
+            "type": "object",
+            "required": [
+              "en",
+              "learn_more"
+            ],
+            "additionalProperties": false,
+            "description": "Note for operators (appendix B4 \"Notes for operators\", change 2027-01-J): one English sentence following the level's pattern, no promise.",
+            "properties": {
+              "en": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^If you ",
+                "description": "One sentence: \"If you …, you need/should …\" or \"check whether …\"; without \"must\", \"legal\", \"compliant\", without exclamation marks."
+              },
+              "do": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "maxLength": 160
+                  }
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "description": "What to do in the tool."
+              },
+              "go": {
+                "type": "string",
+                "description": "Field or view that \"Fix\" leads to."
+              },
+              "learn_more": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Source IDs; the first MUST be official, except with confidence: unclear."
+              },
+              "source_pending": {
+                "type": "boolean",
+                "description": "Official reference not yet documented (Studio shows the \"check whether\" form)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ask"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ask": {
+            "type": "object",
+            "description": "Text per language (BCP 47)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "sets": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocking": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "checked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "checked": {
+            "type": "boolean",
+            "description": "true: retrieved in the research of 12–14 Dec 2026; false: reference to the primary source, not retrieved again"
+          },
+          "official": {
+            "type": "boolean",
+            "description": "Official source (law gazette, official collection, authority); the host MUST be in official_hosts of the index."
+          },
+          "publisher": {
+            "type": "string",
+            "description": "Publisher, e.g. \"EUR-Lex\"."
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language of the source (BCP 47)."
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

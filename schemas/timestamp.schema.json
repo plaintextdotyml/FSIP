@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:timestamp",
+  "title": "Timestamp (timestamp.json)",
+  "description": "Current snapshot, status, maintenance, message of the day; signed with `timestamp` (spec §4).",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "server_time": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime",
+      "description": "Signed server time for the secured time (spec §4)."
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "Current snapshot.",
+      "properties": {
+        "hash": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+        },
+        "version": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/fileVersion"
+        }
+      },
+      "required": [
+        "hash",
+        "version"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "description": "Server status.",
+      "enum": [
+        "ok",
+        "degraded",
+        "maintenance"
+      ]
+    },
+    "motd": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText",
+      "description": "Message of the day."
+    },
+    "maintenance": {
+      "type": "object",
+      "description": "Maintenance window.",
+      "properties": {
+        "from": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        },
+        "to": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        }
+      },
+      "required": [
+        "from"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "poll": {
+      "type": "object",
+      "description": "Polling interval (spec §9).",
+      "properties": {
+        "min_seconds": {
+          "type": "integer",
+          "description": "Minimum interval.",
+          "minimum": 1
+        },
+        "max_seconds": {
+          "type": "integer",
+          "description": "Maximum interval.",
+          "minimum": 1
+        },
+        "background_seconds": {
+          "type": "integer",
+          "description": "Minimum interval for clients in the background (server guide §3); clients use 3,600 to 604,800.",
+          "minimum": 1
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "root_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of the current root."
+    },
+    "manifest_version": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Version of the server manifest."
+    },
+    "realms": {
+      "type": "object",
+      "description": "Pointers to area snapshots (`realms@1`: only `members`); other IDs are reserved.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hash",
+          "version"
+        ]
+      }
+    },
+    "advisory": {
+      "type": "object",
+      "description": "There are security-relevant releases for signed-in accounts (without names).",
+      "properties": {
+        "level": {
+          "enum": [
+            "security"
+          ]
+        },
+        "since": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+        }
+      },
+      "required": [
+        "level"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "expires",
+    "snapshot"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

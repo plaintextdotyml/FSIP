@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:cloud-saves-list",
+  "title": "Slot list (GET {me}/saves/{item})",
+  "description": "List of the slots of an item (spec §11).",
+  "type": "object",
+  "properties": {
+    "slots": {
+      "type": "array",
+      "description": "Slots.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "description": "Slot name.",
+            "pattern": "^[A-Za-z0-9._-]{1,64}$"
+          },
+          "etag": {
+            "type": "string",
+            "description": "Strong ETag (RFC 9110).",
+            "minLength": 1
+          },
+          "updated": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+          },
+          "device": {
+            "type": "string",
+            "description": "Device name."
+          },
+          "size": {
+            "type": "integer",
+            "description": "Total size.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "slot",
+          "etag",
+          "updated",
+          "size"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "slots"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

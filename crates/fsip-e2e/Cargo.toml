@@ -1,0 +1,38 @@
+[package]
+name = "fsip-e2e"
+description = "End-to-end tests: fsip (packaging tool) -> fsip-serverd (static + dynamic) -> client core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+fsip-protocol.workspace = true
+fsip-trust = { workspace = true, features = ["testkit"] }
+fsip-delivery = { workspace = true, features = ["http"] }
+fsip-policy.workspace = true
+fsip-auth.workspace = true
+fsip-cli = { path = "../fsip-cli" }
+fsip-server = { path = "../fsip-server" }
+fsip-conformance = { path = "../fsip-conformance" }
+fsip-admin = { path = "../fsip-admin", features = ["client"] }
+hex.workspace = true
+fsip-client-core = { path = "../../apps/client/core", features = ["testkit"] }
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+sha2.workspace = true
+url.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "time"] }
+reqwest = { workspace = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "form"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+
+[lints]
+workspace = true

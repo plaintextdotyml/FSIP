@@ -1,0 +1,7 @@
+{
+  "order_id": "ord_123",
+  "status": "pending_payment",
+  "action": "hosted_url",
+  "url": "https://pay.example/c/abc",
+  "host": "pay.example"
+}

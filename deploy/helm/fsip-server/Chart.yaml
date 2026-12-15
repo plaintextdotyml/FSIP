@@ -1,0 +1,7 @@
+apiVersion: v2
+name: fsip-server
+description: FSIP server (fsip-serverd) for Kubernetes with multiple instances, Postgres/Redis, object storage and CDN
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords: [fsip, store, software-distribution]

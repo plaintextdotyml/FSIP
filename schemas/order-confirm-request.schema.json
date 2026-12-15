@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:order-confirm-request",
+  "title": "Confirm order (POST {me}/orders/{id}/confirm)",
+  "description": "With `Idempotency-Key`, payment method, consents and `summary_digest` (spec §8). A required consent is missing: `400 invalid_request`; differing digest: `409 price_changed`.",
+  "type": "object",
+  "properties": {
+    "payment_option": {
+      "type": "string",
+      "description": "`id` of an entry from `payment_options`.",
+      "minLength": 1
+    },
+    "cost_center": {
+      "type": "string",
+      "description": "Cost center for `invoice`."
+    },
+    "po_number": {
+      "type": "string",
+      "description": "Order number for `invoice`."
+    },
+    "consents": {
+      "type": "array",
+      "description": "IDs of the given consents.",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "summary_digest": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+    },
+    "return_to": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^http://(127\\.0\\.0\\.1|\\[::1\\]):[0-9]{1,5}/[^?#]*$",
+      "description": "Optional loopback return address of the client; without query and fragment so it carries no secrets (spec §8)."
+    }
+  },
+  "required": [
+    "payment_option",
+    "consents",
+    "summary_digest"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

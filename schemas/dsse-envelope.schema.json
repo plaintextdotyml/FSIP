@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:dsse-envelope",
+  "title": "DSSE envelope",
+  "description": "Dead Simple Signing Envelope (spec §1): unchanged JSON bytes in Base64 plus Ed25519 signatures.",
+  "type": "object",
+  "properties": {
+    "payloadType": {
+      "description": "Fixed media type per file kind `application/vnd.fsip.<kind>+json`; attestations carry the in-toto standard type `application/vnd.in-toto+json`. The client MUST check it (spec §1, spec §11). Mapping to the content schema in `$defs/payloadSchemas`.",
+      "enum": [
+        "application/vnd.fsip.server+json",
+        "application/vnd.fsip.root+json",
+        "application/vnd.fsip.timestamp+json",
+        "application/vnd.fsip.snapshot+json",
+        "application/vnd.fsip.catalog+json",
+        "application/vnd.fsip.item+json",
+        "application/vnd.fsip.releases+json",
+        "application/vnd.fsip.manifest+json",
+        "application/vnd.fsip.layout+json",
+        "application/vnd.fsip.strings+json",
+        "application/vnd.fsip.search-index+json",
+        "application/vnd.fsip.entitlements+json",
+        "application/vnd.fsip.keys+json",
+        "application/vnd.in-toto+json"
+      ]
+    },
+    "payload": {
+      "type": "string",
+      "description": "JSON content as Base64 (standard alphabet, with or without padding).",
+      "pattern": "^[A-Za-z0-9+/_-]*={0,2}$"
+    },
+    "signatures": {
+      "type": "array",
+      "description": "Signatures.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "keyid": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId",
+            "description": "Key ID (spec §1)."
+          },
+          "sig": {
+            "type": "string",
+            "description": "Ed25519 signature in Base64 over the PAE encoding.",
+            "pattern": "^[A-Za-z0-9+/_-]+={0,2}$"
+          }
+        },
+        "required": [
+          "keyid",
+          "sig"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "payloadType",
+    "payload",
+    "signatures"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "payloadSchemas": {
+      "description": "payloadType -> content schema (documentation only; `validate.py` uses the mapping).",
+      "const": {
+        "application/vnd.fsip.server+json": "server-manifest",
+        "application/vnd.fsip.root+json": "root",
+        "application/vnd.fsip.timestamp+json": "timestamp",
+        "application/vnd.fsip.snapshot+json": "snapshot",
+        "application/vnd.fsip.catalog+json": "catalog",
+        "application/vnd.fsip.item+json": "item",
+        "application/vnd.fsip.releases+json": "releases",
+        "application/vnd.fsip.manifest+json": "release-manifest",
+        "application/vnd.fsip.layout+json": "layout",
+        "application/vnd.fsip.strings+json": "strings",
+        "application/vnd.fsip.search-index+json": "search-index",
+        "application/vnd.fsip.entitlements+json": "entitlements",
+        "application/vnd.fsip.keys+json": "keys",
+        "application/vnd.in-toto+json": "attestation"
+      }
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:root",
+  "title": "Root (root/{n}.json)",
+  "description": "Root of trust per TUF (spec §4): keys, roles with thresholds, delegations, origins. Key ID = SHA-256 of the 32 bytes from `public` (checked by `validate.py`). `entitlements` only with profile `entitlements`.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "Sequential from 1, increases by exactly 1.",
+      "minimum": 1
+    },
+    "expires": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "keys": {
+      "type": "object",
+      "description": "Key ID -> public key.",
+      "propertyNames": {
+        "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "alg": {
+            "const": "ed25519",
+            "description": "Algorithm (spec §1)."
+          },
+          "public": {
+            "type": "string",
+            "description": "Raw 32-byte key in Base64, standard alphabet with padding (spec §4).",
+            "pattern": "^[A-Za-z0-9+/]{43}=$"
+          }
+        },
+        "required": [
+          "alg",
+          "public"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "roles": {
+      "type": "object",
+      "description": "Roles (spec §4).",
+      "properties": {
+        "root": {
+          "type": "object",
+          "description": "Role with threshold.",
+          "properties": {
+            "keyids": {
+              "type": "array",
+              "description": "Key IDs of the role.",
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Number of required signatures.",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "keyids",
+            "threshold"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "targets": {
+          "type": "object",
+          "description": "Role with threshold.",
+          "properties": {
+            "keyids": {
+              "type": "array",
+              "description": "Key IDs of the role.",
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Number of required signatures.",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "keyids",
+            "threshold"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "snapshot": {
+          "type": "object",
+          "description": "Role with threshold.",
+          "properties": {
+            "keyids": {
+              "type": "array",
+              "description": "Key IDs of the role.",
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Number of required signatures.",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "keyids",
+            "threshold"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "timestamp": {
+          "type": "object",
+          "description": "Role with threshold.",
+          "properties": {
+            "keyids": {
+              "type": "array",
+              "description": "Key IDs of the role.",
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Number of required signatures.",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "keyids",
+            "threshold"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "entitlements": {
+          "type": "object",
+          "description": "Role with threshold.",
+          "properties": {
+            "keyids": {
+              "type": "array",
+              "description": "Key IDs of the role.",
+              "items": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Number of required signatures.",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "keyids",
+            "threshold"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "root",
+        "targets",
+        "snapshot",
+        "timestamp"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "delegations": {
+      "type": "array",
+      "description": "Delegation of `targets` to publisher keys (spec §4); an item is in at most one delegation (checked by `validate.py`).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Items being delegated.",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+            },
+            "minItems": 1
+          },
+          "keyids": {
+            "type": "array",
+            "description": "Publisher keys.",
+            "items": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/keyId"
+            },
+            "minItems": 1
+          },
+          "threshold": {
+            "type": "integer",
+            "description": "Threshold.",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the publisher.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "keyids",
+          "threshold",
+          "items"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "origins": {
+      "type": "array",
+      "description": "Domains under which the server may appear; the client MUST check that the address of the loaded server card is among them (spec §4).",
+      "items": {
+        "type": "string",
+        "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(:[0-9]{1,5})?$",
+        "description": "Host name in lowercase, without scheme and path, optionally with port (spec §4)."
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "expires",
+    "keys",
+    "roles",
+    "origins"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

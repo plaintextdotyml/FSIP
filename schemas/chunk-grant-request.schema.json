@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:chunk-grant-request",
+  "title": "Request a chunk grant (POST {me}/chunk-grant)",
+  "description": "Optional (MAY): short-lived access token for the CDN for `item` and `seq` (spec §7).",
+  "type": "object",
+  "properties": {
+    "item": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+    },
+    "seq": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/seq"
+    }
+  },
+  "required": [
+    "item",
+    "seq"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true
+}

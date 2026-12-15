@@ -1,0 +1,488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fsip:schema:2027-01:order-create-response",
+  "title": "Order created (response to POST {me}/orders)",
+  "description": "Response with summary and consents (spec §8).",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "Order ID."
+    },
+    "summary": {
+      "type": "object",
+      "description": "Summary (spec §8): exactly one currency, exactly one seller. `summary_digest` = SHA-256 over the JCS (RFC 8785) of this object.",
+      "properties": {
+        "currency": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/currency"
+        },
+        "price_type": {
+          "description": "Price type of `unit_price` and `line_total` per the law of the target country (`gross` in the EU, `net` e.g. in the USA and Canada).",
+          "enum": [
+            "gross",
+            "net"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "description": "Line items.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offer": {
+                "type": "string",
+                "description": "Offer ID.",
+                "minLength": 1
+              },
+              "item": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+              },
+              "name": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "unit_price": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+              },
+              "tax_rate": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+                "description": "Tax rate in percent, e.g. `19`."
+              },
+              "line_total": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+                "description": "`unit_price` x `quantity` (checked by `validate.py`)."
+              }
+            },
+            "required": [
+              "offer",
+              "name",
+              "quantity",
+              "unit_price",
+              "tax_rate",
+              "line_total"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true
+          },
+          "minItems": 1
+        },
+        "totals": {
+          "type": "object",
+          "description": "Totals.",
+          "properties": {
+            "net": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+            },
+            "tax": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+            },
+            "gross": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+              "description": "`net` + `tax` (checked by `validate.py`)."
+            },
+            "tax_lines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+                  },
+                  "jurisdiction": {
+                    "type": "string"
+                  },
+                  "rate": {
+                    "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+                  },
+                  "amount": {
+                    "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+                  }
+                },
+                "required": [
+                  "name",
+                  "jurisdiction",
+                  "rate",
+                  "amount"
+                ]
+              },
+              "description": "Tax lines per region (USA, Canada); sum = `tax` (change 2027-01-I)"
+            }
+          },
+          "required": [
+            "net",
+            "tax",
+            "gross"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "seller": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/seller"
+        },
+        "tax_country": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/countryCode"
+        }
+      },
+      "required": [
+        "currency",
+        "price_type",
+        "lines",
+        "totals",
+        "seller"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "consents": {
+      "type": "array",
+      "description": "Required consents.",
+      "items": {
+        "type": "object",
+        "description": "Consent.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Consent ID."
+          },
+          "text": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "blocks": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Required consent."
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^(terms|privacy|digital_withdrawal_waiver|license_not_ownership|auto_renewal_terms|age_confirmation|parental_approval|x-[a-z0-9_-]+)$",
+            "description": "Kind of consent (change 2027-01-I)"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "payment_options": {
+      "type": "array",
+      "description": "Payment methods.",
+      "items": {
+        "type": "object",
+        "description": "Payment method (spec §8).",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Payment method ID.",
+            "minLength": 1
+          },
+          "type": {
+            "description": "Payment method; others via extensions.",
+            "anyOf": [
+              {
+                "enum": [
+                  "hosted_url",
+                  "invoice",
+                  "free"
+                ]
+              },
+              {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+              }
+            ]
+          },
+          "label": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          },
+          "host": {
+            "type": "string",
+            "description": "Host of the payment page."
+          },
+          "cost_center": {
+            "type": "string",
+            "description": "Cost center for `invoice`."
+          },
+          "po_number": {
+            "type": "string",
+            "description": "Order number for `invoice`."
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "patternProperties": {
+          "^x-[a-z0-9]+-": {
+            "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+          }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "confirm_label": {
+      "description": "Button text.",
+      "enum": [
+        "order_with_obligation_to_pay",
+        "subscribe_with_obligation_to_pay",
+        "get_free",
+        "request_approval"
+      ]
+    },
+    "expires_at": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/dateTime"
+    },
+    "summary_digest": {
+      "$ref": "urn:fsip:schema:2027-01:common#/$defs/hash"
+    },
+    "pre_contract": {
+      "type": "array",
+      "description": "Required details directly before the button (change 2027-01-I)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "text": {
+            "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+          }
+        },
+        "required": [
+          "topic",
+          "text"
+        ]
+      }
+    }
+  },
+  "required": [
+    "order_id",
+    "summary",
+    "consents",
+    "payment_options",
+    "confirm_label",
+    "expires_at",
+    "summary_digest"
+  ],
+  "patternProperties": {
+    "^x-[a-z0-9]+-": {
+      "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "description": "Summary (spec §8): exactly one currency, exactly one seller. `summary_digest` = SHA-256 over the JCS (RFC 8785) of this object.",
+      "properties": {
+        "currency": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/currency"
+        },
+        "price_type": {
+          "description": "Price type of `unit_price` and `line_total`; `gross` for consumers.",
+          "enum": [
+            "gross",
+            "net"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "description": "Line items.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offer": {
+                "type": "string",
+                "description": "Offer ID.",
+                "minLength": 1
+              },
+              "item": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/itemId"
+              },
+              "name": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "unit_price": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+              },
+              "tax_rate": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+                "description": "Tax rate in percent, e.g. `19`."
+              },
+              "line_total": {
+                "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+                "description": "`unit_price` x `quantity` (checked by `validate.py`)."
+              }
+            },
+            "required": [
+              "offer",
+              "name",
+              "quantity",
+              "unit_price",
+              "tax_rate",
+              "line_total"
+            ],
+            "patternProperties": {
+              "^x-[a-z0-9]+-": {
+                "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+              }
+            },
+            "additionalProperties": true
+          },
+          "minItems": 1
+        },
+        "totals": {
+          "type": "object",
+          "description": "Totals.",
+          "properties": {
+            "net": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+            },
+            "tax": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal"
+            },
+            "gross": {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/decimal",
+              "description": "`net` + `tax` (checked by `validate.py`)."
+            }
+          },
+          "required": [
+            "net",
+            "tax",
+            "gross"
+          ],
+          "patternProperties": {
+            "^x-[a-z0-9]+-": {
+              "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+            }
+          },
+          "additionalProperties": true
+        },
+        "seller": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/seller"
+        }
+      },
+      "required": [
+        "currency",
+        "price_type",
+        "lines",
+        "totals",
+        "seller"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "paymentOption": {
+      "type": "object",
+      "description": "Payment method (spec §8).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Payment method ID.",
+          "minLength": 1
+        },
+        "type": {
+          "description": "Payment method; others via extensions.",
+          "anyOf": [
+            {
+              "enum": [
+                "hosted_url",
+                "invoice",
+                "free"
+              ]
+            },
+            {
+              "$ref": "urn:fsip:schema:2027-01:common#/$defs/xName"
+            }
+          ]
+        },
+        "label": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        },
+        "host": {
+          "type": "string",
+          "description": "Host of the payment page."
+        },
+        "cost_center": {
+          "type": "string",
+          "description": "Cost center for `invoice`."
+        },
+        "po_number": {
+          "type": "string",
+          "description": "Order number for `invoice`."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    },
+    "consent": {
+      "type": "object",
+      "description": "Consent.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Consent ID."
+        },
+        "text": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/localizedText"
+        },
+        "blocks": {
+          "$ref": "urn:fsip:schema:2027-01:common#/$defs/blocks"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required consent."
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "patternProperties": {
+        "^x-[a-z0-9]+-": {
+          "description": "Vendor fields per spec §11 (1): prefix `x-<vendor>-`, e.g. `x-company-costcenter`. Clients ignore them unless they know them."
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      rust-dependencies:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: cargo
+    directory: "/apps/client/src-tauri"
+    schedule:
+      interval: weekly
+    groups:
+      tauri-client:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: cargo
+    directory: "/apps/studio/src-tauri"
+    schedule:
+      interval: weekly
+    groups:
+      tauri-studio:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
