@@ -69,7 +69,7 @@ fsip-server = { workspace = true, features = ["jwks-http", "conformance"] }
 tempfile.workspace = true
 fsip-trust = { workspace = true, features = ["testkit"] }
 reqwest = { workspace = true, features = ["http2"] }
-rcgen = "0.13"
+rcgen = "0.14"
 
 [lints]
 workspace = true
